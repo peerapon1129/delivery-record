@@ -481,6 +481,151 @@
     margin-top: 2px;
     line-height: 1.35;
   }
+  .kpi-box.is-pending-alert {
+    border: 1.5px solid #F59E0B !important;
+    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.14);
+    background: linear-gradient(180deg, rgba(245, 158, 11, 0.08), var(--surface));
+  }
+  .pending-global-alert {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    background: rgba(245, 158, 11, 0.14);
+    border: 1.5px solid rgba(245, 158, 11, 0.55);
+    color: var(--text);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .1s, background .15s;
+  }
+  .pending-global-alert:active { transform: scale(0.99); }
+  .hist-filter-btn {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .hist-filter-btn.has-active {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+  .hist-filter-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: var(--primary);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hist-filter-panel {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+  .hist-filter-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .hist-filter-grid .field label {
+    font-size: 11px;
+    margin-bottom: 3px;
+  }
+  .hist-filter-grid .input,
+  .hist-filter-grid select {
+    min-height: 36px;
+    font-size: 12.5px;
+    padding: 6px 8px;
+  }
+  .diff-box {
+    margin: 10px 0 8px;
+    padding: 9px 10px;
+    border-radius: 10px;
+    background: rgba(245, 158, 11, 0.1);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    font-size: 12px;
+  }
+  .diff-box-title {
+    font-weight: 800;
+    color: var(--warn);
+    margin-bottom: 5px;
+  }
+  .diff-row {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    padding: 3px 0;
+    border-bottom: 1px dashed rgba(148, 163, 184, 0.25);
+  }
+  .diff-row:last-child { border-bottom: none; }
+  .diff-label { font-weight: 700; color: var(--text); font-size: 11.5px; }
+  .diff-vals { color: var(--text-muted); font-size: 11.5px; }
+  .diff-vals .old-v { text-decoration: line-through; opacity: 0.78; }
+  .diff-vals .new-v { color: var(--ok); font-weight: 700; }
+  .modal-detail-list {
+    margin: 8px 0;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  .modal-detail-title {
+    font-weight: 700;
+    color: var(--text-muted);
+    font-size: 11px;
+    margin-bottom: 4px;
+    text-transform: none;
+  }
+  .hist-edit-log {
+    margin-top: 8px;
+    padding: 7px 9px;
+    border-radius: 9px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 11.5px;
+  }
+  .hist-edit-log summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--text-muted);
+    user-select: none;
+  }
+  .hist-edit-item {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px dashed var(--border);
+    color: var(--text);
+    line-height: 1.4;
+  }
+  .hist-edit-time {
+    font-size: 10.5px;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
   .welcome-foot {
     font-size: 11.5px;
     color: var(--text-muted);
@@ -1632,6 +1777,421 @@
     gap: 8px;
     margin-top: 8px;
   }
+
+  /* ===== iOS Liquid Glass & Subtle Motion Layer ===== */
+  .topbar {
+    background: rgba(255, 255, 255, 0.68) !important;
+    backdrop-filter: blur(22px) saturate(185%) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(185%) !important;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+    transition: background 0.28s ease, border-color 0.28s ease;
+  }
+  [data-theme="dark"] .topbar {
+    background: rgba(11, 18, 32, 0.66) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09) !important;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  .theme-icon-btn,
+  .clock-pill {
+    background: rgba(255, 255, 255, 0.62) !important;
+    backdrop-filter: blur(14px) saturate(170%);
+    -webkit-backdrop-filter: blur(14px) saturate(170%);
+    border: 1px solid rgba(255, 255, 255, 0.72) !important;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background 0.22s ease, border-color 0.22s ease;
+  }
+  [data-theme="dark"] .theme-icon-btn,
+  [data-theme="dark"] .clock-pill {
+    background: rgba(30, 41, 59, 0.56) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  }
+  .theme-icon-btn:active {
+    transform: scale(0.90);
+  }
+  .theme-icon-btn svg {
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .theme-icon-btn.is-spinning svg {
+    transform: rotate(360deg) scale(1.08);
+  }
+
+  /* Floating Liquid Glass Pill Bottom Dock */
+  .bottom-nav {
+    left: 12px !important;
+    right: 12px !important;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 10px) !important;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 6px 8px !important;
+    border-radius: 999px !important;
+    background: rgba(255, 255, 255, 0.68) !important;
+    backdrop-filter: blur(26px) saturate(190%) !important;
+    -webkit-backdrop-filter: blur(26px) saturate(190%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.85) !important;
+    box-shadow:
+      0 12px 32px rgba(15, 23, 42, 0.14),
+      0 2px 8px rgba(15, 23, 42, 0.06),
+      inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+    transition: background 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+  }
+  [data-theme="dark"] .bottom-nav {
+    background: rgba(15, 23, 42, 0.68) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    box-shadow:
+      0 14px 36px rgba(0, 0, 0, 0.52),
+      0 2px 10px rgba(0, 0, 0, 0.30),
+      inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+  }
+  .bottom-nav .nav-btn {
+    border-radius: 999px !important;
+    padding: 7px 4px !important;
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background 0.24s ease, color 0.2s ease !important;
+  }
+  .bottom-nav .nav-btn:active {
+    transform: scale(0.92);
+  }
+  .bottom-nav .nav-btn.active {
+    background: rgba(6, 199, 85, 0.16) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
+  [data-theme="dark"] .bottom-nav .nav-btn.active {
+    background: rgba(6, 199, 85, 0.20) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  }
+  .bottom-nav .nav-btn.active svg {
+    animation: navIconPop 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes navIconPop {
+    0% { transform: scale(0.84) translateY(1px); }
+    65% { transform: scale(1.10) translateY(-1px); }
+    100% { transform: scale(1) translateY(0); }
+  }
+
+  /* Extra scroll clearance above floating dock */
+  body {
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 102px) !important;
+  }
+
+  /* Subtle view switch entrance */
+  .view.active {
+    animation: viewFadeUp 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes viewFadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Modal spring entrance */
+  .modal-backdrop.open {
+    animation: backdropFade 0.18s ease-out;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .modal-backdrop.open .modal-card,
+  .modal-backdrop.open > div {
+    animation: modalSpring 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes backdropFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes modalSpring {
+    from { opacity: 0; transform: scale(0.94) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  /* Smooth filter panel reveal */
+  .hist-filter-panel {
+    animation: viewFadeUp 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Soft tactile press on buttons & interactive KPI cards */
+  .btn,
+  .plat-btn,
+  .welcome-option,
+  .kpi-box[role="button"],
+  .pending-global-alert {
+    transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.15s ease, box-shadow 0.2s ease;
+  }
+  .btn:active,
+  .plat-btn:active,
+  .kpi-box[role="button"]:active {
+    transform: scale(0.965);
+  }
+
+  /* Glassy welcome card */
+  .welcome-card {
+    background: rgba(255, 255, 255, 0.80) !important;
+    backdrop-filter: blur(26px) saturate(180%);
+    -webkit-backdrop-filter: blur(26px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.9) !important;
+    animation: modalSpring 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  [data-theme="dark"] .welcome-card {
+    background: rgba(17, 24, 39, 0.78) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  }
+
+  /* Glass toast */
+  .toast {
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    background: rgba(15, 23, 42, 0.82) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .view.active,
+    .bottom-nav .nav-btn.active svg,
+    .modal-backdrop.open,
+    .modal-backdrop.open > div,
+    .hist-filter-panel,
+    .welcome-card,
+    .checkin-dot {
+      animation: none !important;
+    }
+    .theme-icon-btn svg,
+    .btn,
+    .plat-btn,
+    .bottom-nav .nav-btn {
+      transition: none !important;
+    }
+  }
+
+  /* ===== True iOS Liquid Glass Crystal & Draggable Lens ===== */
+  .topbar {
+    background: rgba(255, 255, 255, 0.42) !important;
+    backdrop-filter: blur(28px) saturate(210%) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(210%) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.65) !important;
+    box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06), inset 0 -1px 0 rgba(255, 255, 255, 0.5) !important;
+  }
+  [data-theme="dark"] .topbar {
+    background: rgba(11, 18, 32, 0.40) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.34), inset 0 -1px 0 rgba(255, 255, 255, 0.08) !important;
+  }
+
+  .theme-icon-btn,
+  .clock-pill {
+    background: rgba(255, 255, 255, 0.38) !important;
+    border: 1px solid rgba(255, 255, 255, 0.85) !important;
+    box-shadow:
+      0 4px 14px rgba(15, 23, 42, 0.08),
+      inset 0 1px 1px rgba(255, 255, 255, 0.95),
+      inset 0 -1px 1px rgba(15, 23, 42, 0.04) !important;
+  }
+  [data-theme="dark"] .theme-icon-btn,
+  [data-theme="dark"] .clock-pill {
+    background: rgba(30, 41, 59, 0.38) !important;
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    box-shadow:
+      0 4px 16px rgba(0, 0, 0, 0.32),
+      inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+  }
+
+  .bottom-nav {
+    background: rgba(255, 255, 255, 0.34) !important;
+    backdrop-filter: blur(30px) saturate(210%) !important;
+    -webkit-backdrop-filter: blur(30px) saturate(210%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.82) !important;
+    box-shadow:
+      0 14px 38px rgba(15, 23, 42, 0.16),
+      0 2px 10px rgba(15, 23, 42, 0.06),
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+      inset 0 -1px 1px rgba(15, 23, 42, 0.06) !important;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  [data-theme="dark"] .bottom-nav {
+    background: rgba(15, 23, 42, 0.36) !important;
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    box-shadow:
+      0 16px 42px rgba(0, 0, 0, 0.56),
+      0 2px 12px rgba(0, 0, 0, 0.34),
+      inset 0 1px 1px rgba(255, 255, 255, 0.24),
+      inset 0 -1px 1px rgba(0, 0, 0, 0.35) !important;
+  }
+
+  .bottom-nav-inner {
+    position: relative;
+    touch-action: none;
+  }
+  .bottom-nav .nav-btn {
+    position: relative;
+    z-index: 2;
+    background: transparent !important;
+    box-shadow: none !important;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .bottom-nav .nav-btn.active {
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  .bottom-nav .nav-btn.is-hover-preview {
+    color: var(--primary) !important;
+    transform: scale(1.06);
+  }
+
+  .nav-glass-thumb {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 25%;
+    border-radius: 999px;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.36));
+    border: 1px solid rgba(255, 255, 255, 0.96);
+    box-shadow:
+      0 4px 16px rgba(15, 23, 42, 0.12),
+      inset 0 1.5px 1.5px rgba(255, 255, 255, 1),
+      inset 0 -1px 2px rgba(6, 199, 85, 0.14);
+    transform: translate3d(0, 0, 0);
+    transition: transform 0.36s cubic-bezier(0.22, 1.15, 0.36, 1), box-shadow 0.2s ease, background 0.2s ease;
+    will-change: transform;
+  }
+  [data-theme="dark"] .nav-glass-thumb {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.08));
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    box-shadow:
+      0 6px 20px rgba(0, 0, 0, 0.42),
+      inset 0 1px 1.5px rgba(255, 255, 255, 0.42),
+      inset 0 -1px 2px rgba(6, 199, 85, 0.18);
+  }
+  .nav-glass-thumb.is-dragging {
+    transition: box-shadow 0.15s ease, background 0.15s ease !important;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.44));
+    border-color: rgba(255, 255, 255, 1);
+    box-shadow:
+      0 8px 24px rgba(15, 23, 42, 0.18),
+      inset 0 2px 2px rgba(255, 255, 255, 1),
+      inset 0 -1px 2px rgba(6, 199, 85, 0.24);
+  }
+  [data-theme="dark"] .nav-glass-thumb.is-dragging {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.30), rgba(255, 255, 255, 0.12));
+    border-color: rgba(255, 255, 255, 0.55);
+    box-shadow:
+      0 10px 28px rgba(0, 0, 0, 0.55),
+      inset 0 1.5px 2px rgba(255, 255, 255, 0.60);
+  }
+
+  /* ===== Enhanced Full-Height Liquid Glass Lens, Noticeable Motion & No Sticky iOS Hover ===== */
+  .bottom-nav,
+  .bottom-nav-inner {
+    overflow: visible !important;
+  }
+  .nav-glass-thumb {
+    top: -3px !important;
+    bottom: -3px !important;
+    transition: transform 0.36s cubic-bezier(0.22, 1.18, 0.36, 1), top 0.18s cubic-bezier(0.22, 1, 0.36, 1), bottom 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, background 0.18s ease !important;
+  }
+  .nav-glass-thumb.is-dragging {
+    top: -9px !important;
+    bottom: -9px !important;
+    backdrop-filter: blur(18px) saturate(240%) brightness(1.06);
+    -webkit-backdrop-filter: blur(18px) saturate(240%) brightness(1.06);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.30)) !important;
+    border: 1.5px solid rgba(255, 255, 255, 0.98) !important;
+    box-shadow:
+      0 12px 30px rgba(15, 23, 42, 0.22),
+      inset 0 2px 3px rgba(255, 255, 255, 1),
+      inset 0 -2px 4px rgba(6, 199, 85, 0.22) !important;
+  }
+  [data-theme="dark"] .nav-glass-thumb.is-dragging {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.09)) !important;
+    border: 1.5px solid rgba(255, 255, 255, 0.58) !important;
+    box-shadow:
+      0 14px 34px rgba(0, 0, 0, 0.62),
+      inset 0 1.5px 3px rgba(255, 255, 255, 0.65) !important;
+  }
+
+  /* Noticeably livelier tab switch & staggered card pop */
+  .view.active {
+    animation: viewSpringIn 0.34s cubic-bezier(0.22, 1.12, 0.36, 1) both !important;
+  }
+  @keyframes viewSpringIn {
+    0% { opacity: 0; transform: translateY(18px) scale(0.975); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .view.active > .card,
+  .view.active > section,
+  .view.active > .kpi-grid {
+    animation: cardPopIn 0.38s cubic-bezier(0.22, 1.14, 0.36, 1) both;
+  }
+  .view.active > *:nth-child(2) { animation-delay: 0.03s; }
+  .view.active > *:nth-child(3) { animation-delay: 0.06s; }
+  .view.active > *:nth-child(4) { animation-delay: 0.09s; }
+  @keyframes cardPopIn {
+    0% { opacity: 0; transform: translateY(16px) scale(0.97); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Remove sticky hover/tap highlight on iOS touch screens */
+  #themeToggleBtn,
+  .nav-btn,
+  .btn,
+  .plat-btn {
+    -webkit-tap-highlight-color: transparent !important;
+  }
+  #themeToggleBtn:focus:not(:focus-visible),
+  .nav-btn:focus:not(:focus-visible),
+  .btn:focus:not(:focus-visible) {
+    outline: none !important;
+  }
+  @media (hover: none) and (pointer: coarse) {
+    #themeToggleBtn:hover {
+      background: rgba(255, 255, 255, 0.38) !important;
+      filter: none !important;
+    }
+    [data-theme="dark"] #themeToggleBtn:hover {
+      background: rgba(30, 41, 59, 0.38) !important;
+      filter: none !important;
+    }
+    .btn:hover,
+    .plat-btn:hover,
+    .cloud-btn-google:hover {
+      filter: none !important;
+    }
+  }
+
+  /* ===== Fix iOS Safari stale gray tile on #themeToggleBtn / .clock-pill ===== */
+  .theme-icon-btn,
+  .clock-pill {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: rgba(255, 255, 255, 0.90) !important;
+    border: 1px solid rgba(15, 23, 42, 0.12) !important;
+    color: #0F172A !important;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+    transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    -webkit-tap-highlight-color: transparent !important;
+  }
+  [data-theme="dark"] .theme-icon-btn,
+  [data-theme="dark"] .clock-pill {
+    background: rgba(30, 41, 59, 0.92) !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    color: #F8FAFC !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+  }
+  .theme-icon-btn:hover,
+  .theme-icon-btn:focus,
+  .theme-icon-btn:focus-visible {
+    background: rgba(255, 255, 255, 0.90) !important;
+    outline: none !important;
+  }
+  [data-theme="dark"] .theme-icon-btn:hover,
+  [data-theme="dark"] .theme-icon-btn:focus,
+  [data-theme="dark"] .theme-icon-btn:focus-visible {
+    background: rgba(30, 41, 59, 0.92) !important;
+    outline: none !important;
+  }
 </style>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
@@ -1939,6 +2499,8 @@
       <button type="button" data-period="all">ทั้งหมด</button>
     </div>
 
+    <div id="sumPendingGlobalAlert" class="pending-global-alert" style="display:none;" role="button" tabindex="0"></div>
+
     <div id="sumMonthWrap" class="card" style="display:none; padding:10px 12px; margin-bottom:10px;">
       <div class="field">
         <label for="sumMonthPicker">เลือกเดือนที่ต้องการดูสรุป</label>
@@ -1992,14 +2554,14 @@
     </div>
 
     <div class="kpi-grid">
-      <div class="kpi-box"><div class="k">รายได้รวม</div><div class="v" id="kpiGross" style="color:var(--ok);">฿0</div><div class="sub" id="kpiDays">0 วันทำงาน • 0 ออเดอร์</div></div>
+      <div class="kpi-box" id="kpiGrossBox"><div class="k">รายได้รวม</div><div class="v" id="kpiGross" style="color:var(--ok);">฿0</div><div class="sub" id="kpiDays">0 วันทำงาน • 0 ออเดอร์</div></div>
       <div class="kpi-box"><div class="k">รายจ่าย + ค่าเสื่อม</div><div class="v" id="kpiTotalCost" style="color:var(--danger);">฿0</div><div class="sub" id="kpiCostSplit">รายจ่าย ฿0 • เสื่อม ฿0</div></div>
       <div class="kpi-box"><div class="k">ระยะทางรวม</div><div class="v" id="kpiDist">0 กม.</div><div class="sub" id="kpiAvgDist">เฉลี่ย 0 กม./วัน</div></div>
       <div class="kpi-box"><div class="k">เวลาทำงานรวม</div><div class="v" id="kpiHours">0 ชม.</div><div class="sub" id="kpiGrossHr">รายได้ ฿0/ชม.</div></div>
       <div class="kpi-box"><div class="k">เฉลี่ยรายได้/ออเดอร์</div><div class="v" id="kpiAvgOrder" style="color:var(--ok);">฿0.00</div><div class="sub" id="kpiAvgOrderSub">0 ออเดอร์รวม</div></div>
       <div class="kpi-box"><div class="k">เฉลี่ย/ออเดอร์ (หักต้นทุน)</div><div class="v" id="kpiNetOrder">฿0.00</div><div class="sub" id="kpiBaseOrderSub">เฉพาะค่าออเดอร์ ฿0/ออเดอร์</div></div>
       <div class="kpi-box"><div class="k">สัดส่วนต้นทุนรวม</div><div class="v" id="kpiCostRatio">0%</div><div class="sub" id="kpiAvgDaySub">เฉลี่ยต่อวัน ฿0</div></div>
-      <div class="kpi-box" id="sumPendingBox" style="cursor:pointer;" role="button" tabindex="0"><div class="k">⏳ Incentive รอเข้า</div><div class="v" id="kpiPendingAmt" style="color:var(--warn);">฿0</div><div class="sub" id="kpiPendingSub">แตะไปดูในประวัติ ›</div></div>
+      <div class="kpi-box" id="sumPendingBox" style="cursor:pointer;" role="button" tabindex="0"><div class="k">⏳ Incentive รอเงินเข้า</div><div class="v" id="kpiPendingAmt" style="color:var(--warn);">฿0</div><div class="sub" id="kpiPendingSub">แตะไปดูในประวัติ ›</div></div>
     </div>
 
     <!-- Chart -->
@@ -2067,7 +2629,62 @@
     <section class="card" style="padding:12px;">
       <div style="display:flex; gap:8px; align-items:center;">
         <input id="histSearch" class="input" type="search" placeholder="ค้นหาวันที่, ค่าย, โน้ต..." style="min-height:40px; font-size:14px;">
+        <button type="button" class="hist-filter-btn" id="btnHistFilterToggle" aria-label="ตัวกรองประวัติ" title="ตัวกรอง">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+          <span class="hist-filter-badge" id="histFilterBadge" style="display:none;">0</span>
+        </button>
         <button type="button" class="btn btn-outline btn-sm" id="clearHistFilterBtn" style="white-space:nowrap;">ล้างการค้นหา</button>
+      </div>
+      <div class="hist-filter-panel" id="histFilterPanel" style="display:none;">
+        <div class="hist-filter-grid">
+          <div class="field">
+            <label for="hfDate">วันที่เจาะจง</label>
+            <input id="hfDate" class="input" type="date">
+          </div>
+          <div class="field">
+            <label for="hfMonth">เดือน</label>
+            <input id="hfMonth" class="input" type="month">
+          </div>
+          <div class="field">
+            <label for="hfYear">ปี (พ.ศ.)</label>
+            <select id="hfYear" class="input"><option value="">ทั้งหมด</option></select>
+          </div>
+          <div class="field">
+            <label for="hfTimeBand">ช่วงเวลาเริ่มวิ่ง</label>
+            <select id="hfTimeBand" class="input">
+              <option value="">ทั้งหมด</option>
+              <option value="morning">เช้า (05:00–11:59)</option>
+              <option value="afternoon">บ่าย (12:00–17:59)</option>
+              <option value="evening">เย็น–ดึก (18:00–04:59)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="hfPlatform">ค่ายที่วิ่ง</label>
+            <select id="hfPlatform" class="input"><option value="">ทั้งหมด</option></select>
+          </div>
+          <div class="field">
+            <label for="hfIncStatus">สถานะ Incentive</label>
+            <select id="hfIncStatus" class="input">
+              <option value="">ทั้งหมด</option>
+              <option value="pending">⏳ รอเงินเข้า</option>
+              <option value="paid">✅ เข้าแล้ว</option>
+              <option value="none">ไม่มี Incentive</option>
+            </select>
+          </div>
+          <div class="field" style="grid-column: span 2;">
+            <label for="hfVerdict">ผลประเมิน</label>
+            <select id="hfVerdict" class="input">
+              <option value="">ทั้งหมด</option>
+              <option value="great">คุ้มมาก / เกินเป้า</option>
+              <option value="ok">พอใช้ / คุ้มปานกลาง</option>
+              <option value="loss">ต่ำกว่าเป้า</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; margin-top:10px;">
+          <button type="button" class="btn btn-outline btn-sm" id="btnResetAllHistFilters" style="flex:1;">ล้างตัวกรองทั้งหมด</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnCloseHistFilter" style="flex:1;">เสร็จสิ้น</button>
+        </div>
       </div>
     </section>
     <div id="histPendingBanner" style="display:none; margin-bottom:10px;"></div>
@@ -2242,7 +2859,8 @@
 
 <!-- Bottom Navigation -->
 <nav class="bottom-nav">
-  <div class="bottom-nav-inner">
+  <div class="bottom-nav-inner" id="bottomNavInner">
+    <div class="nav-glass-thumb" id="navGlassThumb" aria-hidden="true"></div>
     <button type="button" class="nav-btn active" data-tab="log">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
       <span>บันทึก</span>
@@ -2355,6 +2973,8 @@
     editingIncomeId: null,
     editingExpenseId: null,
     historyPendingOnly: false,
+    histFilterOpen: false,
+    histFilter: { date: '', month: '', year: '', timeBand: '', platform: '', incStatus: '', verdict: '' },
     draft: createEmptyDraft()
   };
 
@@ -2602,7 +3222,8 @@
   }
 
   let pendingConfirm = null;
-  function openConfirm(title, desc, onConfirm, confirmText, confirmBtnClass, bodyHtml) {
+  let pendingCancel = null;
+  function openConfirm(title, desc, onConfirm, confirmText, confirmBtnClass, bodyHtml, onCancel, cancelText) {
     document.getElementById('modalTitle').textContent = title;
     const descEl = document.getElementById('modalDesc');
     const bodyEl = document.getElementById('modalBody');
@@ -2620,13 +3241,19 @@
     const okBtn = document.getElementById('modalConfirmBtn');
     okBtn.textContent = confirmText || 'ยืนยัน';
     okBtn.className = `btn btn-sm ${confirmBtnClass || 'btn-danger'}`;
+    const cancelBtn = document.getElementById('modalCancelBtn');
+    if (cancelBtn) cancelBtn.textContent = cancelText || 'ยกเลิก';
     pendingConfirm = onConfirm;
+    pendingCancel = onCancel || null;
     document.getElementById('confirmModal').classList.add('open');
   }
 
-  function closeConfirm() {
+  function closeConfirm(runCancel) {
     document.getElementById('confirmModal').classList.remove('open');
+    const fn = runCancel ? pendingCancel : null;
     pendingConfirm = null;
+    pendingCancel = null;
+    if (fn) fn();
   }
 
   // Core Calculations
@@ -3241,15 +3868,28 @@
         allPendingDays += 1;
       }
     });
+    // Period-accurate pending card (วันนี้ = today only!)
     const pendEl = document.getElementById('kpiPendingAmt');
     const pendSub = document.getElementById('kpiPendingSub');
-    pendEl.textContent = fmtMoney(allPendingAmt, 0);
-    pendEl.style.color = allPendingAmt > 0 ? 'var(--warn)' : 'var(--ok)';
+    const pendBox = document.getElementById('sumPendingBox');
+    const grossBox = document.getElementById('kpiGrossBox');
+    pendEl.textContent = fmtMoney(totalIncPending, 0);
+    pendEl.style.color = totalIncPending > 0 ? 'var(--warn)' : 'var(--ok)';
     if (pendSub) {
-      if (allPendingDays > 0) {
-        pendSub.textContent = `${allPendingDays} วันค้างอยู่ • แตะดู ›`;
+      pendSub.textContent = totalIncPending > 0 ? 'แตะไปติ๊กในประวัติ ›' : 'ไม่มีรอเงินเข้าในช่วงนี้';
+    }
+    if (pendBox) pendBox.classList.toggle('is-pending-alert', totalIncPending > 0);
+    if (grossBox) grossBox.classList.toggle('is-pending-alert', totalIncPending > 0);
+
+    // Prominent global alert bar right below period tabs whenever ANY day has pending Incentive
+    const globalAlert = document.getElementById('sumPendingGlobalAlert');
+    if (globalAlert) {
+      if (allPendingAmt > 0) {
+        globalAlert.style.display = 'flex';
+        globalAlert.innerHTML = `<span>⏳ มี Incentive รอเงินเข้า <strong>${fmtMoney(allPendingAmt, 0)}</strong> (${allPendingDays} วัน)</span><span style="white-space:nowrap; color:var(--warn);">แตะดู ›</span>`;
       } else {
-        pendSub.textContent = 'ไม่มีรายการรอเงินเข้า';
+        globalAlert.style.display = 'none';
+        globalAlert.innerHTML = '';
       }
     }
 
@@ -3480,26 +4120,83 @@
       return hay.includes(q);
     });
 
+    // Populate dynamic Year & Platform dropdowns
+    const hf = state.histFilter || {};
+    const yearSel = document.getElementById('hfYear');
+    if (yearSel) {
+      const years = Array.from(new Set(state.entries.map(e => (e.date || '').slice(0, 4)).filter(Boolean))).sort((a, b) => b.localeCompare(a));
+      yearSel.innerHTML = '<option value="">ทั้งหมด</option>' + years.map(y => `<option value="${y}">${Number(y) + 543}</option>`).join('');
+      yearSel.value = hf.year || '';
+    }
+    const platSel = document.getElementById('hfPlatform');
+    if (platSel) {
+      const plats = Array.from(new Set(state.entries.flatMap(e => (e.incomes || []).map(i => i.platformName)).filter(Boolean))).sort();
+      platSel.innerHTML = '<option value="">ทั้งหมด</option>' + plats.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('');
+      platSel.value = hf.platform || '';
+    }
+    const incSel = document.getElementById('hfIncStatus');
+    if (incSel) incSel.value = state.historyPendingOnly ? 'pending' : (hf.incStatus || '');
+
+    // Apply multi-criteria filters
+    if (hf.date) filtered = filtered.filter(e => e.date === hf.date);
+    if (hf.month) filtered = filtered.filter(e => (e.date || '').startsWith(hf.month));
+    if (hf.year) filtered = filtered.filter(e => (e.date || '').startsWith(hf.year));
+    if (hf.timeBand) {
+      filtered = filtered.filter(e => {
+        if (!e.startTime) return false;
+        const hh = parseInt(e.startTime.split(':')[0], 10);
+        if (!Number.isFinite(hh)) return false;
+        if (hf.timeBand === 'morning') return hh >= 5 && hh < 12;
+        if (hf.timeBand === 'afternoon') return hh >= 12 && hh < 18;
+        if (hf.timeBand === 'evening') return hh >= 18 || hh < 5;
+        return true;
+      });
+    }
+    if (hf.platform) {
+      filtered = filtered.filter(e => (e.incomes || []).some(i => i.platformName === hf.platform));
+    }
+    if (hf.incStatus === 'paid') {
+      filtered = filtered.filter(e => {
+        const ev = evaluateEntry(e, state.settings);
+        return ev.incentiveGross > 0 && ev.incentivePendingNet === 0;
+      });
+    } else if (hf.incStatus === 'none') {
+      filtered = filtered.filter(e => evaluateEntry(e, state.settings).incentiveGross === 0);
+    }
+    if (hf.verdict) {
+      filtered = filtered.filter(e => evaluateEntry(e, state.settings).verdict.level === hf.verdict);
+    }
+
+    const activeFilterCount = [hf.date, hf.month, hf.year, hf.timeBand, hf.platform, hf.verdict, (state.historyPendingOnly || hf.incStatus) ? '1' : ''].filter(Boolean).length;
+    const fBadge = document.getElementById('histFilterBadge');
+    const fBtn = document.getElementById('btnHistFilterToggle');
+    if (fBadge && fBtn) {
+      fBadge.style.display = activeFilterCount > 0 ? 'inline-flex' : 'none';
+      fBadge.textContent = String(activeFilterCount);
+      fBtn.classList.toggle('has-active', activeFilterCount > 0);
+    }
+
     const pendingBanner = document.getElementById('histPendingBanner');
     const clearBtn = document.getElementById('clearHistFilterBtn');
     if (state.historyPendingOnly) {
       filtered = filtered.filter(e => evaluateEntry(e, state.settings).incentivePendingNet > 0);
       if (pendingBanner) {
         pendingBanner.style.display = 'block';
-        pendingBanner.innerHTML = `<div class="card" style="padding:10px 12px; display:flex; align-items:center; justify-content:space-between; gap:8px; background:var(--warn-soft); border-color:rgba(245,158,11,0.4);">
+        pendingBanner.innerHTML = `<div class="card" style="padding:10px 12px; display:flex; align-items:center; justify-content:space-between; gap:8px; background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.45);">
           <span style="font-size:12.5px; font-weight:700; color:var(--text);">⏳ แสดงเฉพาะรายการรอเงินเข้า Incentive (${filtered.length} วัน)</span>
           <button type="button" class="btn btn-outline btn-sm" id="btnExitPendingFilter" style="white-space:nowrap;">แสดงทั้งหมด</button>
         </div>`;
         const exitBtn = document.getElementById('btnExitPendingFilter');
         if (exitBtn) exitBtn.addEventListener('click', () => {
           state.historyPendingOnly = false;
+          state.histFilter.incStatus = '';
           renderHistoryView();
         });
       }
       if (clearBtn) clearBtn.textContent = 'ล้างตัวกรอง';
     } else {
       if (pendingBanner) { pendingBanner.style.display = 'none'; pendingBanner.innerHTML = ''; }
-      if (clearBtn) clearBtn.textContent = 'ล้างการค้นหา';
+      if (clearBtn) clearBtn.textContent = activeFilterCount > 0 ? 'ล้างตัวกรอง' : 'ล้างการค้นหา';
     }
 
     const el = document.getElementById('historyList');
@@ -3568,6 +4265,17 @@
               เสื่อม ${fmtMoney(snap.depreciationRate, 2)}/กม. • ภาษี Inc ${num(snap.incentiveWhtRate)}% • เป้า ${fmtMoney(snap.targetNetPerKm, 0)}/กม., ${fmtMoney(snap.targetNetPerHour, 0)}/ชม. • ไมล์ ${Number(snap.maxTrip).toLocaleString('th-TH')} กม. • ${fuelLbl}
             </div>`;
           })()}
+          ${Array.isArray(e.editHistory) && e.editHistory.length > 0 ? `
+            <details class="hist-edit-log">
+              <summary>📝 ประวัติการแก้ไข (${e.editHistory.length} ครั้ง)</summary>
+              ${e.editHistory.map(h => `
+                <div class="hist-edit-item">
+                  <div class="hist-edit-time">${esc(fmtDateTimeTh(h.at))}</div>
+                  ${(h.changes || []).map(c => `<div>• <strong>${esc(c.label)}:</strong> <span class="old-v" style="text-decoration:line-through; opacity:0.7;">${esc(c.from)}</span> → <span style="color:var(--ok); font-weight:700;">${esc(c.to)}</span></div>`).join('')}
+                </div>
+              `).join('')}
+            </details>
+          ` : ''}
           <div class="hist-tags">
             <div class="plat-mini-group">${platBadges.join('')}</div>
             <div style="display:flex; gap:6px;">
@@ -3627,11 +4335,26 @@
   function switchTab(tab) {
     state.activeTab = tab;
     document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-    document.getElementById(`view-${tab}`).classList.add('active');
+    const nextView = document.getElementById(`view-${tab}`);
+    if (nextView) {
+      nextView.classList.remove('active');
+      void nextView.offsetWidth;
+      nextView.classList.add('active');
+    }
     document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+    if (typeof positionNavThumb === 'function') positionNavThumb(tab);
     if (tab === 'log') renderLogView();
     if (tab === 'summary') renderSummaryView();
-    if (tab === 'history') renderHistoryView();
+    if (tab === 'history') {
+      if (state.historyPendingOnly) {
+        const hasAnyPending = state.entries.some(ent => evaluateEntry(ent, state.settings).incentivePendingNet > 0);
+        if (!hasAnyPending) {
+          state.historyPendingOnly = false;
+          if (state.histFilter.incStatus === 'pending') state.histFilter.incStatus = '';
+        }
+      }
+      renderHistoryView();
+    }
     if (tab === 'settings') renderSettingsView();
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
@@ -3851,7 +4574,18 @@
     });
 
     // Pending Incentive KPI card shortcut -> go to History
-    document.getElementById('sumPendingBox').addEventListener('click', () => {
+    const openPendingInHistory = () => {
+      state.historyPendingOnly = true;
+      state.histFilter.incStatus = 'pending';
+      const sInput = document.getElementById('histSearch');
+      if (sInput) sInput.value = '';
+      switchTab('history');
+      showToast('กรองแสดงเฉพาะรายการที่รอเงินเข้า Incentive');
+    };
+    const gAlertEl = document.getElementById('sumPendingGlobalAlert');
+    if (gAlertEl) gAlertEl.addEventListener('click', openPendingInHistory);
+    document.getElementById('sumPendingBox').addEventListener('click', openPendingInHistory);
+    if (false) document.getElementById('sumPendingBox').addEventListener('click', () => {
       state.historyPendingOnly = true;
       const sInput = document.getElementById('histSearch');
       if (sInput) sInput.value = '';
@@ -4339,11 +5073,54 @@
           </div>`
         : '';
 
+      const oldEntry = isEditing ? state.entries.find(x => x.id === state.editingEntryId) : null;
+      const editChanges = [];
+      if (oldEntry) {
+        const pushDiff = (label, a, b) => {
+          const sa = String(a === undefined || a === null || a === '' ? '-' : a);
+          const sb = String(b === undefined || b === null || b === '' ? '-' : b);
+          if (sa !== sb) editChanges.push({ label, from: sa, to: sb });
+        };
+        pushDiff('วันที่', fmtDateTh(oldEntry.date), fmtDateTh(targetDate));
+        pushDiff('เวลาทำงาน', `${oldEntry.startTime || '-'}–${oldEntry.endTime || '-'}`, `${state.draft.startTime || '-'}–${state.draft.endTime || '-'}`);
+        pushDiff('เลขไมล์', `${oldEntry.startOdo || '-'} → ${oldEntry.endOdo || '-'}`, `${state.draft.startOdo || '-'} → ${state.draft.endOdo || '-'}`);
+        const oldEv = evaluateEntry(oldEntry, state.settings);
+        pushDiff('รายได้รอบวิ่ง', fmtMoney(oldEv.baseIncome, 2), fmtMoney(ev.baseIncome, 2));
+        pushDiff('Incentive สุทธิ', fmtMoney(oldEv.incentiveNet, 2), fmtMoney(ev.incentiveNet, 2));
+        pushDiff('รายจ่ายรวม (ไม่รวมเสื่อม)', fmtMoney(oldEv.cashExpenses, 2), fmtMoney(ev.cashExpenses, 2));
+        pushDiff('โน้ต', oldEntry.note || '-', state.draft.note || '-');
+        const oldIncSig = (oldEntry.incomes || []).map(i => `${i.platformName} ${i.jobs || 0}ออเดอร์ ${fmtMoney(num(i.amount),0)}${num(i.incentiveGross)>0 ? ` Inc${fmtMoney(num(i.incentiveGross),0)}` : ''}`).join(', ');
+        const newIncSig = (state.draft.incomes || []).map(i => `${i.platformName} ${i.jobs || 0}ออเดอร์ ${fmtMoney(num(i.amount),0)}${num(i.incentiveGross)>0 ? ` Inc${fmtMoney(num(i.incentiveGross),0)}` : ''}`).join(', ');
+        if (oldIncSig !== newIncSig) pushDiff('รายละเอียดรายได้', oldIncSig || '-', newIncSig || '-');
+        const expCatName = c => c === 'fuel' ? 'ค่าน้ำมัน' : (c === 'food' ? 'อาหาร/น้ำ' : (c === 'toll' ? 'ทางด่วน/จอด' : (c === 'repair' ? 'ซ่อมบำรุง' : 'อื่นๆ')));
+        const oldExpSig = (oldEntry.expenses || []).map(x => `${expCatName(x.category)} ${fmtMoney(num(x.amount),0)}${x.note ? `(${x.note})` : ''}`).join(', ');
+        const newExpSig = (state.draft.expenses || []).map(x => `${expCatName(x.category)} ${fmtMoney(num(x.amount),0)}${x.note ? `(${x.note})` : ''}`).join(', ');
+        if (oldExpSig !== newExpSig) pushDiff('รายละเอียดรายจ่าย', oldExpSig || '-', newExpSig || '-');
+      }
+
+      const expCatLbl = c => c === 'fuel' ? 'ค่าน้ำมัน' : (c === 'food' ? 'อาหาร/น้ำ' : (c === 'toll' ? 'ทางด่วน/จอด' : (c === 'repair' ? 'ซ่อมบำรุง' : 'อื่นๆ')));
+      const incDetailsHtml = (state.draft.incomes || []).map(i => {
+        const inc = calcItemIncentive(i, state.settings.incentiveWhtRate);
+        const stTxt = inc.gross > 0 ? (i.incentiveStatus === 'paid' ? ' ✅เข้าแล้ว' : ' ⏳รอเงินเข้า') : '';
+        return `<div>• <strong>${esc(i.platformName)}</strong>${i.jobs ? ` (${i.jobs} ออเดอร์)` : ''}: ${fmtMoney(num(i.amount), 2)}${inc.gross > 0 ? ` + Inc ${fmtMoney(inc.net, 2)}${stTxt}` : ''}</div>`;
+      }).join('');
+      const expDetailsHtml = (state.draft.expenses || []).map(x =>
+        `<div>• ${esc(expCatLbl(x.category))}: <strong>${fmtMoney(num(x.amount), 2)}</strong>${x.note ? ` <span style="color:var(--text-muted);">(${esc(x.note)})</span>` : ''}</div>`
+      ).join('');
+
+      const diffHtml = (isEditing && editChanges.length > 0)
+        ? `<div class="diff-box">
+            <div class="diff-box-title">📝 รายการที่แก้ไข (${editChanges.length} จุด)</div>
+            ${editChanges.map(c => `<div class="diff-row"><span class="diff-label">${esc(c.label)}</span><span class="diff-vals"><span class="old-v">${esc(c.from)}</span> → <span class="new-v">${esc(c.to)}</span></span></div>`).join('')}
+          </div>`
+        : '';
+
       const bodyHtml = `
+        ${diffHtml}
         <div class="confirm-grid">
           <div class="ck">วันที่</div><div class="cv">${esc(fmtDateTh(targetDate))}</div>
-          <div class="ck">เลขไมล์ / ระยะทาง</div><div class="cv">${esc(odoText)}${ev.distInfo.rolledOver ? ' 🔄' : ''}</div>
           <div class="ck">เวลาทำงาน</div><div class="cv">${esc(timeText)}</div>
+          <div class="ck">เลขไมล์ / ระยะทาง</div><div class="cv">${esc(odoText)}${ev.distInfo.rolledOver ? ' 🔄' : ''}</div>
           <div class="csep"></div>
           <div class="ck">รายได้รอบวิ่ง</div><div class="cv" style="color:var(--ok);">${fmtMoney(ev.baseIncome, 2)}</div>
           ${ev.incentiveGross > 0 ? `<div class="ck">Incentive สุทธิ${ev.incentiveWht > 0 ? ` (หักภาษี ${fmtMoney(ev.incentiveWht, 2)})` : ''}${hasPendingInc ? ' <span class="chip warn" style="font-size:10px; padding:1px 5px;">รอยืนยัน</span>' : ''}</div><div class="cv" style="color:${hasPendingInc ? 'var(--warn)' : 'var(--ok)'};">${fmtMoney(ev.incentiveNet, 2)}</div>` : ''}
@@ -4353,7 +5130,10 @@
           <div class="ck" style="font-weight:700; color:var(--text);">รายได้หลังหักต้นทุน${ev.incentiveGross > 0 ? ' (รวม Inc)' : ''}</div><div class="cv" style="font-size:15px; color:${projectedNet >= 0 ? 'var(--ok)' : 'var(--danger)'};">${fmtMoney(projectedNet, 2)}</div>
           ${hasPendingInc ? `<div class="ck" style="font-size:12px;">หลังหักต้นทุน (ไม่รวม Inc รอเข้า)</div><div class="cv" style="font-size:12px; color:var(--text-muted);">${fmtMoney(ev.netProfit, 2)}</div>` : ''}
           <div class="ck">ผลประเมิน</div><div class="cv">${esc(ev.verdict.title)}</div>
+          ${state.draft.note ? `<div class="ck">โน้ต</div><div class="cv">${esc(state.draft.note)}</div>` : ''}
         </div>
+        ${incDetailsHtml ? `<div class="modal-detail-list"><div class="modal-detail-title">รายละเอียดรายได้ทั้งหมด</div>${incDetailsHtml}</div>` : ''}
+        ${expDetailsHtml ? `<div class="modal-detail-list"><div class="modal-detail-title">รายละเอียดรายจ่ายทั้งหมด</div>${expDetailsHtml}</div>` : ''}
         ${pendingNoticeHtml}`;
 
       openConfirm(
@@ -4381,6 +5161,13 @@
 
           const existingIdx = state.entries.findIndex(e => e.id === entry.id);
           if (existingIdx >= 0) {
+            const prevHistory = Array.isArray(state.entries[existingIdx].editHistory)
+              ? state.entries[existingIdx].editHistory.slice()
+              : [];
+            if (editChanges.length > 0) {
+              prevHistory.unshift({ at: new Date().toISOString(), changes: editChanges });
+            }
+            entry.editHistory = prevHistory;
             state.entries[existingIdx] = entry;
             showToast('บันทึกการแก้ไขเรียบร้อยแล้ว');
           } else {
@@ -4438,12 +5225,54 @@
 
     // History Search & Actions
     document.getElementById('histSearch').addEventListener('input', renderHistoryView);
+    const resetHistFilters = () => {
+      state.historyPendingOnly = false;
+      state.histFilter = { date: '', month: '', year: '', timeBand: '', platform: '', incStatus: '', verdict: '' };
+      ['hfDate', 'hfMonth', 'hfYear', 'hfTimeBand', 'hfPlatform', 'hfIncStatus', 'hfVerdict'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+    };
     document.getElementById('clearHistFilterBtn').addEventListener('click', () => {
       document.getElementById('histSearch').value = '';
-      state.historyPendingOnly = false;
+      resetHistFilters();
       renderHistoryView();
       showToast('ล้างการค้นหาและตัวกรองแล้ว');
     });
+    const filterToggleBtn = document.getElementById('btnHistFilterToggle');
+    if (filterToggleBtn) filterToggleBtn.addEventListener('click', () => {
+      state.histFilterOpen = !state.histFilterOpen;
+      const p = document.getElementById('histFilterPanel');
+      if (p) p.style.display = state.histFilterOpen ? 'block' : 'none';
+    });
+    const closeFilterBtn = document.getElementById('btnCloseHistFilter');
+    if (closeFilterBtn) closeFilterBtn.addEventListener('click', () => {
+      state.histFilterOpen = false;
+      const p = document.getElementById('histFilterPanel');
+      if (p) p.style.display = 'none';
+    });
+    const resetAllBtn = document.getElementById('btnResetAllHistFilters');
+    if (resetAllBtn) resetAllBtn.addEventListener('click', () => {
+      resetHistFilters();
+      renderHistoryView();
+      showToast('ล้างตัวกรองทั้งหมดแล้ว');
+    });
+    const bindHf = (id, key) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('change', () => {
+        state.histFilter[key] = el.value || '';
+        if (key === 'incStatus') state.historyPendingOnly = (el.value === 'pending');
+        renderHistoryView();
+      });
+    };
+    bindHf('hfDate', 'date');
+    bindHf('hfMonth', 'month');
+    bindHf('hfYear', 'year');
+    bindHf('hfTimeBand', 'timeBand');
+    bindHf('hfPlatform', 'platform');
+    bindHf('hfIncStatus', 'incStatus');
+    bindHf('hfVerdict', 'verdict');
 
     document.getElementById('historyList').addEventListener('click', e => {
       const histStatusBtn = e.target.closest('button[data-toggle-hist-inc]');
@@ -4552,7 +5381,13 @@
       });
     });
 
-    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+    document.getElementById('themeToggleBtn').addEventListener('click', e => {
+        const tb = e.currentTarget;
+        tb.classList.remove('is-spinning');
+        void tb.offsetWidth;
+        tb.classList.add('is-spinning');
+        tb.blur();
+        setTimeout(() => tb.classList.remove('is-spinning'), 420);
       state.settings.darkMode = !state.settings.darkMode;
       applyThemeUI();
       saveState();
@@ -4673,7 +5508,7 @@
     });
 
     // Modal buttons
-    document.getElementById('modalCancelBtn').addEventListener('click', closeConfirm);
+    document.getElementById('modalCancelBtn').addEventListener('click', () => closeConfirm(true));
     document.getElementById('modalConfirmBtn').addEventListener('click', () => {
       const fn = pendingConfirm;
       closeConfirm();
@@ -4719,10 +5554,30 @@
     }
     const sw = document.getElementById('setDarkMode');
     if (sw) sw.checked = isDark;
-    const metaTheme = document.getElementById('metaThemeColor') || document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0B1220' : '#FFFFFF');
-    document.documentElement.style.backgroundColor = isDark ? '#0B1220' : '#F4F6F9';
-    document.body.style.backgroundColor = isDark ? '#0B1220' : '#F4F6F9';
+    const bgCol = isDark ? '#0B1220' : '#FFFFFF';
+    const pageBg = isDark ? '#0B1220' : '#F4F6F9';
+    document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+    document.documentElement.style.backgroundColor = pageBg;
+    document.body.style.backgroundColor = pageBg;
+    // Recreate theme-color meta tag so iOS Safari repaints the top status bar immediately
+    document.querySelectorAll('meta[name="theme-color"]').forEach(el => el.remove());
+    const newMeta = document.createElement('meta');
+    newMeta.name = 'theme-color';
+    newMeta.id = 'metaThemeColor';
+    newMeta.content = bgCol;
+    document.head.appendChild(newMeta);
+    const tBtn = document.getElementById('themeToggleBtn');
+    const cPill = document.getElementById('liveClockPill');
+    if (tBtn) {
+      tBtn.style.backgroundColor = isDark ? 'rgba(30, 41, 59, 0.92)' : 'rgba(255, 255, 255, 0.90)';
+      tBtn.style.color = isDark ? '#F8FAFC' : '#0F172A';
+      tBtn.blur();
+      void tBtn.offsetHeight;
+    }
+    if (cPill) {
+      cPill.style.backgroundColor = isDark ? 'rgba(30, 41, 59, 0.92)' : 'rgba(255, 255, 255, 0.90)';
+      void cPill.offsetHeight;
+    }
   }
 
   const TH_MONTHS_SHORT = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
@@ -5228,9 +6083,56 @@
       cloudState.name = profile.name || profile.email || '';
 
       let sheetId = await findDbSpreadsheet();
+      const localEntriesBeforeLogin = (!prevEmail && state.entries.length > 0) ? state.entries.slice() : [];
       if (sheetId) {
         cloudState.spreadsheetId = sheetId;
         saveCloudMeta();
+        if (localEntriesBeforeLogin.length > 0) {
+          openConfirm(
+            'พบข้อมูลออฟไลน์ในเครื่อง',
+            `คุณมีข้อมูลในเครื่องอยู่ ${localEntriesBeforeLogin.length} รายการ — ต้องการนำข้อมูลในเครื่องไปต่อท้ายใน Google Sheet ของ ${cloudState.email} หรือไม่นำขึ้น?`,
+            async () => {
+              // Merge: pull remote first, then append local entries whose id isn't already in remote
+              await pullFromCloud(true);
+              const existingIds = new Set(state.entries.map(x => x.id));
+              let added = 0;
+              localEntriesBeforeLogin.forEach(ent => {
+                if (!existingIds.has(ent.id)) {
+                  state.entries.push(ent);
+                  added++;
+                }
+              });
+              state.entries.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+              suppressCloudSync = true;
+              saveState();
+              suppressCloudSync = false;
+              renderLogView();
+              renderSummaryView();
+              renderHistoryView();
+              await pushToCloud(true);
+              showToast(`นำข้อมูลในเครื่องต่อท้าย Sheet แล้ว (+${added} รายการ)`);
+            },
+            'นำขึ้นต่อท้ายใน Sheet',
+            'btn-primary',
+            '',
+            async () => {
+              // Discard local offline entries and pull clean from Sheet
+              state.entries = [];
+              const pulled = await pullFromCloud(true);
+              if (!pulled) {
+                suppressCloudSync = true;
+                saveState();
+                suppressCloudSync = false;
+              }
+              renderLogView();
+              renderSummaryView();
+              renderHistoryView();
+              showToast(`ดึงข้อมูลจาก ${cloudState.email} เรียบร้อยแล้ว`);
+            },
+            'ไม่นำขึ้น (ล้างในเครื่อง)'
+          );
+          return;
+        }
         const pulled = await pullFromCloud(true);
         if (!pulled) {
           if (isSwitchingAccount) {
@@ -5264,15 +6166,31 @@
           renderSettingsView();
           await pushToCloud(true);
           showToast(`สร้างไฟล์ Sheet ใหม่สำหรับ ${cloudState.email} แล้ว`);
-        } else if (state.entries.length > 0) {
+        } else if (localEntriesBeforeLogin.length > 0) {
           openConfirm(
-            'พบข้อมูลเดิมในเครื่อง',
-            `บัญชี ${cloudState.email} ยังไม่เคยมีไฟล์ ${CLOUD_DB_NAME} — ต้องการนำข้อมูลเดิมในเครื่อง (${state.entries.length} รายการ) ขึ้นไปเก็บใน Google Sheet ของบัญชีนี้เลยไหมครับ?`,
+            'พบข้อมูลออฟไลน์ในเครื่อง',
+            `บัญชี ${cloudState.email} ยังไม่เคยมีไฟล์ ${CLOUD_DB_NAME} — ต้องการนำข้อมูลเดิมในเครื่อง (${localEntriesBeforeLogin.length} รายการ) ขึ้นไปเก็บใน Google Sheet ใหม่นี้เลยไหมครับ?`,
             async () => {
               await pushToCloud(false);
             },
             'นำข้อมูลขึ้น Sheet',
-            'btn-primary'
+            'btn-primary',
+            '',
+            async () => {
+              state.entries = [];
+              state.settings = Object.assign({}, DEFAULT_SETTINGS);
+              state.settingsUpdatedAt = null;
+              state.settingsHistory = [];
+              suppressCloudSync = true;
+              saveState();
+              suppressCloudSync = false;
+              renderLogView();
+              renderSummaryView();
+              renderHistoryView();
+              await pushToCloud(true);
+              showToast(`ล้างข้อมูลในเครื่องและสร้าง Sheet ว่างสำหรับ ${cloudState.email} แล้ว`);
+            },
+            'ไม่นำขึ้น (เริ่มใหม่ว่าง)'
           );
           cloudState.status = 'synced';
           renderCloudUI();
@@ -5325,6 +6243,18 @@
 
     const welcomeLocalBtn = document.getElementById('welcomeLocalBtn');
     if (welcomeLocalBtn) welcomeLocalBtn.addEventListener('click', () => {
+      if (cloudState.email) {
+        openConfirm(
+          'ออกจากระบบ Google เพื่อใช้ออฟไลน์?',
+          `ตอนนี้คุณยังเชื่อมต่อกับ ${cloudState.email} อยู่ หากเปลี่ยนไปใช้โหมดในเครื่อง ระบบจะออกจากระบบ Google และเคลียร์ข้อมูลของบัญชีนี้บนเครื่องออก (ข้อมูลใน Google Sheet ยังอยู่ครบ)`,
+          () => {
+            if (window._performFullSignOutToLocal) window._performFullSignOutToLocal();
+          },
+          'ออกจากระบบและใช้ในเครื่อง',
+          'btn-danger'
+        );
+        return;
+      }
       setAppMode('local');
       hideWelcomeOverlay();
       switchTab('log');
@@ -5368,29 +6298,149 @@
       );
     });
 
+    function clearLocalAccountData() {
+      state.entries = [];
+      state.settings = Object.assign({}, DEFAULT_SETTINGS);
+      state.settingsUpdatedAt = null;
+      state.settingsHistory = [];
+      state.editingEntryId = null;
+      state.editingIncomeId = null;
+      state.editingExpenseId = null;
+      state.historyPendingOnly = false;
+      state.draft = createEmptyDraft();
+      suppressCloudSync = true;
+      saveState();
+      suppressCloudSync = false;
+      applyThemeUI();
+      renderLogView();
+      renderSettingsView();
+      renderSummaryView();
+      renderHistoryView();
+    }
+
+    function performFullSignOut(goToWelcome) {
+      if (cloudAccessToken && window.google && google.accounts && google.accounts.oauth2) {
+        try { google.accounts.oauth2.revoke(cloudAccessToken, () => {}); } catch (e) {}
+      }
+      if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
+      cloudAccessToken = null;
+      cloudTokenExpiresAt = 0;
+      cloudState = { email: '', name: '', spreadsheetId: '', lastSyncAt: null, status: 'offline', statusMsg: '' };
+      try { localStorage.removeItem(CLOUD_KEY); } catch (e) {}
+      clearLocalAccountData();
+      setAppMode(goToWelcome ? '' : 'local');
+      renderCloudUI();
+      if (goToWelcome) {
+        showWelcomeOverlay();
+        showToast('ออกจากระบบและเคลียร์ข้อมูลในเครื่องแล้ว');
+      } else {
+        hideWelcomeOverlay();
+        switchTab('log');
+        showToast('ออกจากระบบแล้ว — เริ่มใช้งานในเครื่อง (ออฟไลน์)');
+      }
+    }
+    window._performFullSignOutToLocal = () => performFullSignOut(false);
+
     const signOutBtn = document.getElementById('btnGoogleSignOut');
     if (signOutBtn) signOutBtn.addEventListener('click', () => {
       openConfirm(
-        'ออกจากระบบ Google?',
-        `ข้อมูลใน Google Sheet ของ ${cloudState.email} จะยังอยู่ปลอดภัยครับ เมื่อล็อกอินด้วยบัญชีอื่น ระบบจะสร้างหรือดึงไฟล์ Sheet ของบัญชีนั้นแยกให้เอง`,
-        () => {
-          if (cloudAccessToken && window.google && google.accounts && google.accounts.oauth2) {
-            try { google.accounts.oauth2.revoke(cloudAccessToken, () => {}); } catch (e) {}
-          }
-          if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
-          cloudAccessToken = null;
-          cloudTokenExpiresAt = 0;
-          cloudState = { email: '', name: '', spreadsheetId: '', lastSyncAt: null, status: 'offline', statusMsg: '' };
-          try { localStorage.removeItem(CLOUD_KEY); } catch (e) {}
-          setAppMode('');
-          renderCloudUI();
-          showWelcomeOverlay();
-          showToast('ออกจากระบบ Google แล้ว');
-        },
-        'ออกจากระบบ',
+        'ออกจากระบบและเคลียร์ข้อมูลในเครื่อง?',
+        `ข้อมูลบน Google Sheet ของ ${cloudState.email} จะยังอยู่ปลอดภัยครบทุกอย่างครับ การออกจากระบบจะเคลียร์ข้อมูลบนเครื่องนี้ออก เพื่อไม่ให้ปนกับโหมดออฟไลน์หรือบัญชีอื่น`,
+        () => performFullSignOut(true),
+        'ออกจากระบบและเคลียร์เครื่อง',
         'btn-danger'
       );
     });
+  }
+
+  // Draggable iOS Liquid Glass Bottom Nav Lens
+  const NAV_ORDER = ['log', 'summary', 'history', 'settings'];
+  function positionNavThumb(tab, customX, isDragging) {
+    const inner = document.getElementById('bottomNavInner');
+    const thumb = document.getElementById('navGlassThumb');
+    if (!inner || !thumb) return;
+    const btns = Array.from(inner.querySelectorAll('.nav-btn'));
+    if (!btns.length) return;
+    const innerRect = inner.getBoundingClientRect();
+    if (innerRect.width <= 0) return;
+
+    const gap = 4;
+    const slotW = (innerRect.width - gap * (btns.length - 1)) / btns.length;
+    thumb.style.width = `${slotW}px`;
+
+    if (typeof customX === 'number') {
+      const clamped = Math.max(-2, Math.min(innerRect.width - slotW + 2, customX));
+      thumb.style.transform = `translate3d(${clamped}px, 0, 0) scale(${isDragging ? 1.12 : 1})`;
+    } else {
+      const idx = Math.max(0, NAV_ORDER.indexOf(tab || state.activeTab));
+      const x = idx * (slotW + gap);
+      thumb.style.transform = `translate3d(${x}px, 0, 0) scale(1)`;
+    }
+  }
+
+  function bindLiquidGlassNav() {
+    const inner = document.getElementById('bottomNavInner');
+    const thumb = document.getElementById('navGlassThumb');
+    if (!inner || !thumb) return;
+    const btns = Array.from(inner.querySelectorAll('.nav-btn'));
+    let dragging = false;
+    let moved = false;
+    let startX = 0;
+    let lastTab = state.activeTab;
+
+    const getTabAtClientX = clientX => {
+      const r = inner.getBoundingClientRect();
+      const rel = Math.max(0, Math.min(r.width - 1, clientX - r.left));
+      const idx = Math.min(btns.length - 1, Math.max(0, Math.floor((rel / r.width) * btns.length)));
+      return { idx, tab: btns[idx].dataset.tab, rel, width: r.width };
+    };
+
+    inner.addEventListener('pointerdown', e => {
+      if (e.button && e.button !== 0) return;
+      dragging = true;
+      moved = false;
+      startX = e.clientX;
+      thumb.classList.add('is-dragging');
+      try { inner.setPointerCapture(e.pointerId); } catch (_) {}
+      const hit = getTabAtClientX(e.clientX);
+      const thumbW = thumb.getBoundingClientRect().width || (hit.width / btns.length);
+      positionNavThumb(hit.tab, hit.rel - thumbW / 2, true);
+      lastTab = hit.tab;
+      btns.forEach(b => b.classList.toggle('is-hover-preview', b.dataset.tab === hit.tab));
+    });
+
+    inner.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      if (Math.abs(e.clientX - startX) > 4) moved = true;
+      const hit = getTabAtClientX(e.clientX);
+      const thumbW = thumb.getBoundingClientRect().width || (hit.width / btns.length);
+      positionNavThumb(hit.tab, hit.rel - thumbW / 2, true);
+      if (hit.tab !== lastTab) {
+        lastTab = hit.tab;
+        btns.forEach(b => b.classList.toggle('is-hover-preview', b.dataset.tab === hit.tab));
+      }
+    });
+
+    const finishDrag = e => {
+      if (!dragging) return;
+      dragging = false;
+      thumb.classList.remove('is-dragging');
+      btns.forEach(b => b.classList.remove('is-hover-preview'));
+      const hit = getTabAtClientX(e.clientX);
+      if (hit.tab) {
+        if (hit.tab !== state.activeTab) switchTab(hit.tab);
+        else positionNavThumb(hit.tab);
+      } else {
+        positionNavThumb(state.activeTab);
+      }
+    };
+
+    inner.addEventListener('pointerup', finishDrag);
+    inner.addEventListener('pointercancel', finishDrag);
+    window.addEventListener('resize', () => positionNavThumb(state.activeTab));
+    // Initial position after layout settles
+    requestAnimationFrame(() => positionNavThumb(state.activeTab));
+    setTimeout(() => positionNavThumb(state.activeTab), 180);
   }
 
   // Init
@@ -5401,6 +6451,7 @@
   renderCloudUI();
   maybeShowWelcomeOnBoot();
   initAutoCloudSyncOnBoot();
+  bindLiquidGlassNav();
   updateLiveClock();
   if (liveClockTimer) clearInterval(liveClockTimer);
   liveClockTimer = setInterval(updateLiveClock, 1000);
