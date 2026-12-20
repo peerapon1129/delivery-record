@@ -303,6 +303,190 @@
     background: var(--danger);
     color: #fff;
   }
+  .cloud-btn-google {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    transition: background .15s, transform .1s;
+  }
+  .cloud-btn-google:active { transform: scale(0.985); }
+  .cloud-btn-google:hover { background: var(--surface-2); }
+  .cloud-account-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    margin-bottom: 10px;
+  }
+  .cloud-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+  .cloud-meta { min-width: 0; flex: 1; }
+  .cloud-name {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .cloud-email {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .cloud-status-line {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .cloud-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #94a3b8;
+    flex-shrink: 0;
+  }
+  .cloud-dot.ok { background: var(--primary); }
+  .cloud-dot.syncing { background: #3b82f6; }
+  .cloud-dot.warn { background: #f59e0b; }
+  .cloud-dot.err { background: var(--danger); }
+  .cloud-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .welcome-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .welcome-card {
+    width: 100%;
+    max-width: 400px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 26px 22px;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+    text-align: center;
+  }
+  .welcome-logo {
+    width: 72px;
+    height: 72px;
+    border-radius: 18px;
+    margin: 0 auto 14px;
+    overflow: hidden;
+    background: #06C755;
+    box-shadow: 0 6px 18px rgba(6, 199, 85, 0.25);
+  }
+  .welcome-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .welcome-title {
+    font-size: 22px;
+    font-weight: 800;
+    margin: 0 0 6px;
+    color: var(--text);
+  }
+  .welcome-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin: 0 0 22px;
+    line-height: 1.45;
+  }
+  .welcome-option {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    padding: 14px 14px;
+    border-radius: 14px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    cursor: pointer;
+    margin-bottom: 10px;
+    transition: transform .1s, border-color .15s, background .15s;
+  }
+  .welcome-option:active { transform: scale(0.985); }
+  .welcome-option.is-primary {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+  .welcome-opt-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    font-size: 19px;
+  }
+  .welcome-opt-body { min-width: 0; flex: 1; }
+  .welcome-opt-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .welcome-opt-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+    line-height: 1.35;
+  }
+  .welcome-foot {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-top: 12px;
+    line-height: 1.4;
+  }
 
   /* Views */
   .view {
@@ -1362,7 +1546,7 @@
     border-radius: 999px;
     font-size: 13px;
     font-weight: 700;
-    z-index: 100;
+    z-index: 300;
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.2s, transform 0.2s;
@@ -1380,7 +1564,7 @@
     display: none;
     position: fixed;
     inset: 0;
-    z-index: 90;
+    z-index: 120;
     background: rgba(15, 23, 42, 0.52);
     align-items: center;
     justify-content: center;
@@ -1449,8 +1633,43 @@
     margin-top: 8px;
   }
 </style>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
+  <div id="welcomeOverlay" class="welcome-overlay" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <div class="welcome-card">
+      <div class="welcome-logo">
+        <img src="data:image/jpeg;base64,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" alt="Delivery Record">
+      </div>
+      <h1 class="welcome-title" id="welcomeTitle">Delivery Record</h1>
+      <p class="welcome-sub">เลือกวิธีเก็บข้อมูลก่อนเริ่มใช้งาน<br>เปลี่ยนโหมดทีหลังได้ตลอดในหน้าตั้งค่า</p>
+
+      <button type="button" class="welcome-option is-primary" id="welcomeGoogleBtn">
+        <div class="welcome-opt-icon">
+          <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">
+            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+            <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+            <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+          </svg>
+        </div>
+        <div class="welcome-opt-body">
+          <div class="welcome-opt-title">เข้าสู่ระบบด้วย Google <span class="chip ok" style="font-size:10.5px; padding:1px 6px;">แนะนำ</span></div>
+          <div class="welcome-opt-desc">ซิงค์ลง Google Sheet แยกไฟล์ตามบัญชี<br>เปลี่ยนหรือล้างเครื่องข้อมูลไม่หาย</div>
+        </div>
+      </button>
+
+      <button type="button" class="welcome-option" id="welcomeLocalBtn">
+        <div class="welcome-opt-icon">📱</div>
+        <div class="welcome-opt-body">
+          <div class="welcome-opt-title">ใช้งานในเครื่อง (ออฟไลน์)</div>
+          <div class="welcome-opt-desc">ไม่ต้องล็อกอิน บันทึกไว้ในเครื่องนี้เท่านั้น<br>สำรองข้อมูลเองได้ที่ปุ่ม Export JSON</div>
+        </div>
+      </button>
+
+      <div class="welcome-foot">แอปจะจำตัวเลือกนี้ไว้ ครั้งต่อไปจะเข้าหน้าบันทึกทันที</div>
+    </div>
+  </div>
 <div class="app-shell">
   <!-- Header -->
   <header class="topbar">
@@ -1461,7 +1680,7 @@
       </div>
       <div>
         <h1>Delivery Record</h1>
-        <div class="brand-sub"><span class="offline-dot"></span>ออฟไลน์ • แนะนำเปิดใน Safari</div>
+        <div class="brand-sub" id="topbarSyncSub"><span class="offline-dot"></span>ในเครื่อง • ยังไม่เชื่อม Google</div>
       </div>
     </div>
     <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
@@ -1843,6 +2062,61 @@
 
   <!-- VIEW 4: ตั้งค่า -->
   <main id="view-settings" class="view">
+    <section class="card" id="cloudSyncCard">
+      <div class="card-head">
+        <h2 class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+          บัญชี Google & Google Sheet DB
+        </h2>
+        <span class="chip" id="cloudBadge">ในเครื่อง</span>
+      </div>
+
+      <div id="cloudSignedOut">
+        <p style="font-size:12.5px; color:var(--text-muted); margin:0 0 10px; line-height:1.45;">
+          เข้าสู่ระบบด้วย Google เพื่อสร้างหรือดึงไฟล์ <strong>Delivery Record DB</strong> ใน Google Drive ของบัญชีนั้นอัตโนมัติ (เข้าถึงเฉพาะไฟล์ที่แอปสร้างเองเท่านั้น)
+        </p>
+        <button type="button" class="cloud-btn-google" id="btnGoogleSignIn">
+          <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+            <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+            <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+          </svg>
+          เข้าสู่ระบบด้วย Google
+        </button>
+        <div id="cloudHint" style="font-size:11.5px; color:var(--text-muted); margin-top:8px; line-height:1.4;">
+          หมายเหตุ: ใช้งานผ่านลิงก์ <code>https://</code> (เช่น GitHub Pages) เพื่อล็อกอินได้
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="btnChooseModeAgain" style="width:100%; margin-top:10px;">
+          กลับไปหน้าเลือกโหมดใช้งาน
+        </button>
+      </div>
+
+      <div id="cloudSignedIn" style="display:none;">
+        <div class="cloud-account-row">
+          <div class="cloud-avatar" id="cloudAvatar">G</div>
+          <div class="cloud-meta">
+            <div class="cloud-name" id="cloudName">-</div>
+            <div class="cloud-email" id="cloudEmail">-</div>
+          </div>
+        </div>
+        <div class="cloud-status-line" id="cloudStatusLine">
+          <span class="cloud-dot" id="cloudStatusDot"></span>
+          <span id="cloudStatusText">พร้อมซิงค์ข้อมูล</span>
+        </div>
+        <div class="cloud-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="btnCloudSyncNow">ซิงค์เดี๋ยวนี้</button>
+          <a class="btn btn-outline btn-sm" id="btnOpenSheet" href="#" target="_blank" rel="noopener" style="text-decoration:none; display:flex; align-items:center; justify-content:center;">เปิด Google Sheet</a>
+        </div>
+        <div style="display:flex; gap:8px; margin-top:8px;">
+          <button type="button" class="btn btn-outline btn-sm" id="btnCloudPull" style="flex:1;">ดึงข้อมูลล่าสุดจาก Sheet</button>
+          <button type="button" class="btn btn-danger-outline btn-sm" id="btnGoogleSignOut" style="flex:1;">ออกจากระบบ</button>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="btnChooseModeAgainSigned" style="width:100%; margin-top:8px;">
+          กลับไปหน้าเลือกโหมดใช้งาน
+        </button>
+      </div>
+    </section>
     <section class="card">
       <div class="card-head"><h2 class="card-title">ตั้งค่าอัตรา & เกณฑ์ความคุ้มค่า</h2></div>
 
@@ -2296,6 +2570,9 @@
       }));
     } catch (e) {
       // Ignore quota/sandbox errors silently
+    }
+    if (!suppressCloudSync && typeof scheduleCloudSync === 'function') {
+      scheduleCloudSync();
     }
   }
 
@@ -4362,9 +4639,532 @@
     }
   }
 
+  // =========================================================================
+  // Google Sign-In & Google Sheets DB Auto-Sync (drive.file scope)
+  // =========================================================================
+  const GOOGLE_CLIENT_ID = '274410693190-9tifb47sl5sh38n5erkn6dh6r1vohu6d.apps.googleusercontent.com';
+  const GOOGLE_SCOPES = 'https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/userinfo.profile';
+  const CLOUD_KEY = 'riderlog_th_cloud_v1';
+  const MODE_KEY = 'riderlog_th_mode_v1';
+  const CLOUD_DB_NAME = 'Delivery Record DB';
+  const CLOUD_TAB_VIEW = 'บันทึกวิ่งงาน';
+  const CLOUD_TAB_DATA = '_AppData';
+  const CLOUD_CHUNK_SIZE = 45000;
+
+  let suppressCloudSync = false;
+  let cloudSyncTimer = null;
+  let cloudSyncInFlight = false;
+  let cloudTokenClient = null;
+  let cloudAccessToken = null;
+  let cloudState = {
+    email: '',
+    name: '',
+    spreadsheetId: '',
+    lastSyncAt: null,
+    status: 'offline', // offline | needs_token | syncing | synced | error
+    statusMsg: ''
+  };
+
+  function loadCloudMeta() {
+    try {
+      const raw = localStorage.getItem(CLOUD_KEY);
+      if (raw) {
+        const p = JSON.parse(raw);
+        cloudState.email = p.email || '';
+        cloudState.name = p.name || '';
+        cloudState.spreadsheetId = p.spreadsheetId || '';
+        cloudState.lastSyncAt = p.lastSyncAt || null;
+        if (cloudState.email) {
+          cloudState.status = 'needs_token';
+          cloudState.statusMsg = 'แตะ "ซิงค์เดี๋ยวนี้" เพื่อเชื่อมต่อใหม่';
+        }
+      }
+    } catch (e) {}
+  }
+
+  function saveCloudMeta() {
+    try {
+      localStorage.setItem(CLOUD_KEY, JSON.stringify({
+        email: cloudState.email,
+        name: cloudState.name,
+        spreadsheetId: cloudState.spreadsheetId,
+        lastSyncAt: cloudState.lastSyncAt
+      }));
+    } catch (e) {}
+  }
+
+  function renderCloudUI() {
+    const outBox = document.getElementById('cloudSignedOut');
+    const inBox = document.getElementById('cloudSignedIn');
+    const badge = document.getElementById('cloudBadge');
+    const dot = document.getElementById('cloudStatusDot');
+    const text = document.getElementById('cloudStatusText');
+    const openBtn = document.getElementById('btnOpenSheet');
+    const sub = document.getElementById('topbarSyncSub');
+    if (!outBox || !inBox) return;
+
+    const isSigned = !!cloudState.email;
+    outBox.style.display = isSigned ? 'none' : '';
+    inBox.style.display = isSigned ? '' : 'none';
+
+    if (!isSigned) {
+      if (badge) { badge.textContent = 'ในเครื่อง'; badge.className = 'chip'; }
+      if (sub) sub.innerHTML = '<span class="offline-dot"></span>ในเครื่อง • ยังไม่เชื่อม Google';
+      return;
+    }
+
+    document.getElementById('cloudName').textContent = cloudState.name || cloudState.email;
+    document.getElementById('cloudEmail').textContent = cloudState.email;
+    document.getElementById('cloudAvatar').textContent = (cloudState.name || cloudState.email).charAt(0).toUpperCase();
+
+    if (openBtn) {
+      if (cloudState.spreadsheetId) {
+        openBtn.href = `https://docs.google.com/spreadsheets/d/${cloudState.spreadsheetId}/edit`;
+        openBtn.style.pointerEvents = '';
+        openBtn.style.opacity = '';
+      } else {
+        openBtn.href = '#';
+        openBtn.style.pointerEvents = 'none';
+        openBtn.style.opacity = '0.5';
+      }
+    }
+
+    const lastStr = cloudState.lastSyncAt ? fmtDateTimeTh(cloudState.lastSyncAt) : 'ยังไม่เคยซิงค์';
+    if (cloudState.status === 'syncing') {
+      if (badge) { badge.textContent = 'กำลังซิงค์...'; badge.className = 'chip warn'; }
+      if (dot) dot.className = 'cloud-dot syncing';
+      if (text) text.textContent = cloudState.statusMsg || 'กำลังซิงค์กับ Google Sheet...';
+      if (sub) sub.innerHTML = '<span class="cloud-dot syncing"></span>กำลังซิงค์ Sheet...';
+    } else if (cloudState.status === 'synced') {
+      if (badge) { badge.textContent = 'ซิงค์แล้ว'; badge.className = 'chip ok'; }
+      if (dot) dot.className = 'cloud-dot ok';
+      if (text) text.textContent = `ซิงค์ล่าสุด: ${lastStr}`;
+      if (sub) sub.innerHTML = '<span class="cloud-dot ok"></span>ซิงค์ Google Sheet แล้ว';
+    } else if (cloudState.status === 'needs_token') {
+      if (badge) { badge.textContent = 'รอเชื่อมต่อใหม่'; badge.className = 'chip warn'; }
+      if (dot) dot.className = 'cloud-dot warn';
+      if (text) text.textContent = cloudState.statusMsg || `แตะ "ซิงค์เดี๋ยวนี้" เพื่อเชื่อมต่อใหม่ (ล่าสุด: ${lastStr})`;
+      if (sub) sub.innerHTML = '<span class="cloud-dot warn"></span>รอเชื่อมต่อ Google ใหม่';
+    } else if (cloudState.status === 'error') {
+      if (badge) { badge.textContent = 'ซิงค์ไม่สำเร็จ'; badge.className = 'chip bad'; }
+      if (dot) dot.className = 'cloud-dot err';
+      if (text) text.textContent = cloudState.statusMsg || 'ซิงค์ไม่สำเร็จ ลองกดใหม่อีกครั้ง';
+      if (sub) sub.innerHTML = '<span class="cloud-dot err"></span>ซิงค์ Sheet ไม่สำเร็จ';
+    } else {
+      if (badge) { badge.textContent = 'เชื่อมต่อแล้ว'; badge.className = 'chip'; }
+      if (dot) dot.className = 'cloud-dot';
+      if (text) text.textContent = `ล่าสุด: ${lastStr}`;
+      if (sub) sub.innerHTML = '<span class="offline-dot"></span>เชื่อม Google แล้ว';
+    }
+  }
+
+  function ensureGisReady() {
+    if (!window.google || !google.accounts || !google.accounts.oauth2) {
+      showToast('ยังโหลดระบบล็อกอิน Google ไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ต');
+      return false;
+    }
+    if (window.location.protocol !== 'https:' && window.location.hostname !== 'localhost') {
+      showToast('การล็อกอิน Google ต้องเปิดผ่านลิงก์ https:// (เช่น GitHub Pages)');
+      return false;
+    }
+    if (!cloudTokenClient) {
+      cloudTokenClient = google.accounts.oauth2.initTokenClient({
+        client_id: GOOGLE_CLIENT_ID,
+        scope: GOOGLE_SCOPES,
+        callback: async resp => {
+          if (resp.error) {
+            cloudState.status = cloudState.email ? 'needs_token' : 'offline';
+            cloudState.statusMsg = 'ยกเลิกหรือเชื่อมต่อ Google ไม่สำเร็จ';
+            renderCloudUI();
+            return;
+          }
+          cloudAccessToken = resp.access_token;
+          await handleCloudConnected();
+        }
+      });
+    }
+    return true;
+  }
+
+  function requestGoogleSignIn(hintEmail) {
+    if (!ensureGisReady()) return;
+    cloudState.status = 'syncing';
+    cloudState.statusMsg = 'กำลังเปิดหน้าล็อกอิน Google...';
+    renderCloudUI();
+    const opts = hintEmail ? { login_hint: hintEmail } : { prompt: 'select_account' };
+    cloudTokenClient.requestAccessToken(opts);
+  }
+
+  async function gFetch(url, opts = {}) {
+    if (!cloudAccessToken) throw new Error('NO_TOKEN');
+    const headers = Object.assign({}, opts.headers || {}, {
+      'Authorization': `Bearer ${cloudAccessToken}`
+    });
+    const res = await fetch(url, Object.assign({}, opts, { headers }));
+    if (res.status === 401) {
+      cloudAccessToken = null;
+      cloudState.status = 'needs_token';
+      cloudState.statusMsg = 'เซสชันหมดอายุ แตะ "ซิงค์เดี๋ยวนี้" เพื่อต่ออายุ';
+      renderCloudUI();
+      throw new Error('TOKEN_EXPIRED');
+    }
+    if (!res.ok) {
+      const txt = await res.text().catch(() => '');
+      throw new Error(`HTTP_${res.status}: ${txt.slice(0, 140)}`);
+    }
+    return res.json();
+  }
+
+  async function findDbSpreadsheet() {
+    const q = encodeURIComponent(`name = '${CLOUD_DB_NAME}' and mimeType = 'application/vnd.google-apps.spreadsheet' and trashed = false`);
+    const data = await gFetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name,modifiedTime)&orderBy=modifiedTime desc&pageSize=5`);
+    return (data.files && data.files[0]) ? data.files[0].id : null;
+  }
+
+  async function createDbSpreadsheet() {
+    const body = {
+      properties: { title: CLOUD_DB_NAME, locale: 'th_TH' },
+      sheets: [
+        { properties: { title: CLOUD_TAB_VIEW, gridProperties: { frozenRowCount: 1 } } },
+        { properties: { title: CLOUD_TAB_DATA, hidden: true } }
+      ]
+    };
+    const data = await gFetch('https://sheets.googleapis.com/v4/spreadsheets', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+    return data.spreadsheetId;
+  }
+
+  async function ensureDbTabs(spreadsheetId) {
+    const meta = await gFetch(`https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}?fields=sheets.properties.title`);
+    const titles = (meta.sheets || []).map(s => s.properties.title);
+    const requests = [];
+    if (!titles.includes(CLOUD_TAB_VIEW)) {
+      requests.push({ addSheet: { properties: { title: CLOUD_TAB_VIEW, gridProperties: { frozenRowCount: 1 } } } });
+    }
+    if (!titles.includes(CLOUD_TAB_DATA)) {
+      requests.push({ addSheet: { properties: { title: CLOUD_TAB_DATA, hidden: true } } });
+    }
+    if (requests.length > 0) {
+      await gFetch(`https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}:batchUpdate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ requests })
+      });
+    }
+  }
+
+  function buildCloudPayloadChunks() {
+    const payload = JSON.stringify({
+      version: 1,
+      updatedAt: new Date().toISOString(),
+      email: cloudState.email,
+      settings: state.settings,
+      settingsUpdatedAt: state.settingsUpdatedAt,
+      settingsHistory: state.settingsHistory,
+      entries: state.entries
+    });
+    const rows = [];
+    for (let i = 0; i < payload.length; i += CLOUD_CHUNK_SIZE) {
+      rows.push([payload.slice(i, i + CLOUD_CHUNK_SIZE)]);
+    }
+    return rows.length ? rows : [['{}']];
+  }
+
+  async function pushToCloud(silent) {
+    if (!cloudAccessToken || !cloudState.spreadsheetId) return;
+    if (cloudSyncInFlight) return;
+    cloudSyncInFlight = true;
+    cloudState.status = 'syncing';
+    cloudState.statusMsg = 'กำลังบันทึกขึ้น Google Sheet...';
+    renderCloudUI();
+    try {
+      await ensureDbTabs(cloudState.spreadsheetId);
+      const viewRows = buildRows();
+      const dataRows = buildCloudPayloadChunks();
+
+      await gFetch(`https://sheets.googleapis.com/v4/spreadsheets/${cloudState.spreadsheetId}/values:batchClear`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ranges: [`'${CLOUD_TAB_VIEW}'!A:Z`, `'${CLOUD_TAB_DATA}'!A:A`] })
+      });
+
+      await gFetch(`https://sheets.googleapis.com/v4/spreadsheets/${cloudState.spreadsheetId}/values:batchUpdate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          valueInputOption: 'USER_ENTERED',
+          data: [
+            { range: `'${CLOUD_TAB_VIEW}'!A1`, values: viewRows }
+          ]
+        })
+      });
+
+      // Write _AppData with RAW so Sheets never parses JSON as formula/number
+      await gFetch(`https://sheets.googleapis.com/v4/spreadsheets/${cloudState.spreadsheetId}/values/${encodeURIComponent(`'${CLOUD_TAB_DATA}'!A1`)}?valueInputOption=RAW`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ values: dataRows })
+      });
+
+      cloudState.lastSyncAt = new Date().toISOString();
+      cloudState.status = 'synced';
+      cloudState.statusMsg = '';
+      saveCloudMeta();
+      renderCloudUI();
+      if (!silent) showToast('ซิงค์ขึ้น Google Sheet สำเร็จแล้ว');
+    } catch (e) {
+      if (e.message !== 'TOKEN_EXPIRED') {
+        cloudState.status = 'error';
+        cloudState.statusMsg = 'ซิงค์ไม่สำเร็จ กรุณาลองอีกครั้ง';
+        renderCloudUI();
+        if (!silent) showToast('ซิงค์ไม่สำเร็จ กรุณาลองใหม่อีกครั้ง');
+      }
+    } finally {
+      cloudSyncInFlight = false;
+    }
+  }
+
+  async function pullFromCloud(silent) {
+    if (!cloudAccessToken || !cloudState.spreadsheetId) return false;
+    cloudState.status = 'syncing';
+    cloudState.statusMsg = 'กำลังดึงข้อมูลจาก Google Sheet...';
+    renderCloudUI();
+    try {
+      const range = encodeURIComponent(`'${CLOUD_TAB_DATA}'!A:A`);
+      const res = await gFetch(`https://sheets.googleapis.com/v4/spreadsheets/${cloudState.spreadsheetId}/values/${range}`);
+      const rows = res.values || [];
+      if (!rows.length) return false;
+      const joined = rows.map(r => (r && r[0]) ? r[0] : '').join('');
+      if (!joined || joined === '{}') return false;
+      const parsed = JSON.parse(joined);
+      if (parsed.settings) state.settings = Object.assign({}, DEFAULT_SETTINGS, parsed.settings);
+      if (parsed.settingsUpdatedAt !== undefined) state.settingsUpdatedAt = parsed.settingsUpdatedAt;
+      if (Array.isArray(parsed.settingsHistory)) state.settingsHistory = parsed.settingsHistory;
+      if (Array.isArray(parsed.entries)) state.entries = parsed.entries;
+
+      suppressCloudSync = true;
+      saveState();
+      suppressCloudSync = false;
+
+      cloudState.lastSyncAt = new Date().toISOString();
+      cloudState.status = 'synced';
+      cloudState.statusMsg = '';
+      saveCloudMeta();
+      applyThemeUI();
+      renderLogView();
+      renderSettingsView();
+      if (state.activeTab === 'summary') renderSummaryView();
+      if (state.activeTab === 'history') renderHistoryView();
+      renderCloudUI();
+      if (!silent) showToast(`ดึงข้อมูลล่าสุดจาก Google Sheet แล้ว (${state.entries.length} รายการ)`);
+      return true;
+    } catch (e) {
+      if (e.message !== 'TOKEN_EXPIRED') {
+        cloudState.status = 'error';
+        cloudState.statusMsg = 'อ่านข้อมูลจาก Sheet ไม่สำเร็จ';
+        renderCloudUI();
+        if (!silent) showToast('อ่านข้อมูลจาก Google Sheet ไม่สำเร็จ');
+      }
+      return false;
+    }
+  }
+
+  function scheduleCloudSync() {
+    if (!cloudAccessToken || !cloudState.spreadsheetId) return;
+    if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
+    cloudSyncTimer = setTimeout(() => {
+      pushToCloud(true);
+    }, 1800);
+  }
+
+  async function handleCloudConnected() {
+    try {
+      cloudState.status = 'syncing';
+      cloudState.statusMsg = 'กำลังตรวจสอบไฟล์ฐานข้อมูลใน Drive...';
+      renderCloudUI();
+
+      const profile = await gFetch('https://www.googleapis.com/oauth2/v3/userinfo');
+      setAppMode('google');
+      hideWelcomeOverlay();
+      const prevEmail = cloudState.email;
+      const isSwitchingAccount = !!(prevEmail && prevEmail !== profile.email);
+      cloudState.email = profile.email || '';
+      cloudState.name = profile.name || profile.email || '';
+
+      let sheetId = await findDbSpreadsheet();
+      if (sheetId) {
+        cloudState.spreadsheetId = sheetId;
+        saveCloudMeta();
+        const pulled = await pullFromCloud(true);
+        if (!pulled) {
+          if (isSwitchingAccount) {
+            state.entries = [];
+            state.settings = Object.assign({}, DEFAULT_SETTINGS);
+            state.settingsUpdatedAt = null;
+            state.settingsHistory = [];
+            suppressCloudSync = true;
+            saveState();
+            suppressCloudSync = false;
+            renderLogView();
+            renderSettingsView();
+          }
+          await pushToCloud(true);
+        }
+        showToast(`เชื่อมต่อ ${cloudState.email} แล้ว (${state.entries.length} รายการ)`);
+      } else {
+        sheetId = await createDbSpreadsheet();
+        cloudState.spreadsheetId = sheetId;
+        saveCloudMeta();
+
+        if (isSwitchingAccount) {
+          state.entries = [];
+          state.settings = Object.assign({}, DEFAULT_SETTINGS);
+          state.settingsUpdatedAt = null;
+          state.settingsHistory = [];
+          suppressCloudSync = true;
+          saveState();
+          suppressCloudSync = false;
+          renderLogView();
+          renderSettingsView();
+          await pushToCloud(true);
+          showToast(`สร้างไฟล์ Sheet ใหม่สำหรับ ${cloudState.email} แล้ว`);
+        } else if (state.entries.length > 0) {
+          openConfirm({
+            title: 'พบข้อมูลเดิมในเครื่อง',
+            body: `บัญชี <strong>${esc(cloudState.email)}</strong> ยังไม่เคยมีไฟล์ <strong>${CLOUD_DB_NAME}</strong><br><br>ต้องการนำข้อมูลเดิมในเครื่อง (${state.entries.length} รายการ) ขึ้นไปเก็บใน Google Sheet ของบัญชีนี้เลยไหมครับ?`,
+            okText: 'นำข้อมูลขึ้น Sheet',
+            cancelText: 'เริ่มใหม่ (ว่าง)',
+            onOk: async () => {
+              await pushToCloud(false);
+            }
+          });
+          cloudState.status = 'synced';
+          renderCloudUI();
+        } else {
+          await pushToCloud(true);
+          showToast(`สร้างไฟล์ ${CLOUD_DB_NAME} ใน Drive เรียบร้อย`);
+        }
+      }
+    } catch (e) {
+      if (e.message !== 'TOKEN_EXPIRED') {
+        cloudState.status = 'error';
+        cloudState.statusMsg = 'เชื่อมต่อ Google Drive/Sheets ไม่สำเร็จ';
+        renderCloudUI();
+        showToast('เชื่อมต่อ Google ไม่สำเร็จ ลองใหม่อีกครั้ง');
+      }
+    }
+  }
+
+  function getAppMode() {
+    try { return localStorage.getItem(MODE_KEY) || ''; } catch (e) { return ''; }
+  }
+  function setAppMode(mode) {
+    try {
+      if (mode) localStorage.setItem(MODE_KEY, mode);
+      else localStorage.removeItem(MODE_KEY);
+    } catch (e) {}
+  }
+  function showWelcomeOverlay() {
+    const el = document.getElementById('welcomeOverlay');
+    if (el) el.style.display = 'flex';
+  }
+  function hideWelcomeOverlay() {
+    const el = document.getElementById('welcomeOverlay');
+    if (el) el.style.display = 'none';
+  }
+  function maybeShowWelcomeOnBoot() {
+    const mode = getAppMode();
+    if (!mode && !cloudState.email) {
+      showWelcomeOverlay();
+    } else {
+      hideWelcomeOverlay();
+    }
+  }
+
+  function bindCloudEvents() {
+    const welcomeGoogleBtn = document.getElementById('welcomeGoogleBtn');
+    if (welcomeGoogleBtn) welcomeGoogleBtn.addEventListener('click', () => {
+      requestGoogleSignIn('');
+    });
+
+    const welcomeLocalBtn = document.getElementById('welcomeLocalBtn');
+    if (welcomeLocalBtn) welcomeLocalBtn.addEventListener('click', () => {
+      setAppMode('local');
+      hideWelcomeOverlay();
+      switchTab('log');
+      showToast('เริ่มใช้งานในเครื่อง (ออฟไลน์) แล้ว');
+    });
+
+    const chooseModeBtns = [
+      document.getElementById('btnChooseModeAgain'),
+      document.getElementById('btnChooseModeAgainSigned')
+    ].filter(Boolean);
+    chooseModeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        showWelcomeOverlay();
+      });
+    });
+
+    const signInBtn = document.getElementById('btnGoogleSignIn');
+    if (signInBtn) signInBtn.addEventListener('click', () => requestGoogleSignIn(''));
+
+    const syncNowBtn = document.getElementById('btnCloudSyncNow');
+    if (syncNowBtn) syncNowBtn.addEventListener('click', () => {
+      if (!cloudAccessToken) {
+        requestGoogleSignIn(cloudState.email);
+      } else {
+        pushToCloud(false);
+      }
+    });
+
+    const pullBtn = document.getElementById('btnCloudPull');
+    if (pullBtn) pullBtn.addEventListener('click', () => {
+      if (!cloudAccessToken) {
+        requestGoogleSignIn(cloudState.email);
+        return;
+      }
+      openConfirm({
+        title: 'ดึงข้อมูลล่าสุดจาก Google Sheet?',
+        body: 'ข้อมูลในเครื่องจะถูกแทนที่ด้วยข้อมูลล่าสุดจากไฟล์ <strong>Delivery Record DB</strong> ในบัญชีนี้',
+        okText: 'ดึงข้อมูล',
+        onOk: () => pullFromCloud(false)
+      });
+    });
+
+    const signOutBtn = document.getElementById('btnGoogleSignOut');
+    if (signOutBtn) signOutBtn.addEventListener('click', () => {
+      openConfirm({
+        title: 'ออกจากระบบ Google?',
+        body: `ข้อมูลใน Google Sheet ของ <strong>${esc(cloudState.email)}</strong> จะยังอยู่ปลอดภัยครับ<br><br>เมื่อล็อกอินด้วยบัญชีอื่น ระบบจะสร้าง/ดึงไฟล์ Sheet ของบัญชีนั้นแยกให้เอง`,
+        okText: 'ออกจากระบบ',
+        danger: true,
+        onOk: () => {
+          if (cloudAccessToken && window.google && google.accounts && google.accounts.oauth2) {
+            try { google.accounts.oauth2.revoke(cloudAccessToken, () => {}); } catch (e) {}
+          }
+          if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
+          cloudAccessToken = null;
+          cloudState = { email: '', name: '', spreadsheetId: '', lastSyncAt: null, status: 'offline', statusMsg: '' };
+          try { localStorage.removeItem(CLOUD_KEY); } catch (e) {}
+          setAppMode('');
+          renderCloudUI();
+          showWelcomeOverlay();
+          showToast('ออกจากระบบ Google แล้ว');
+        }
+      });
+    });
+  }
+
   // Init
   loadState();
+  loadCloudMeta();
   applyThemeUI();
+  bindCloudEvents();
+  renderCloudUI();
+  maybeShowWelcomeOnBoot();
   updateLiveClock();
   if (liveClockTimer) clearInterval(liveClockTimer);
   liveClockTimer = setInterval(updateLiveClock, 1000);
