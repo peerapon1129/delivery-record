@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Delivery Record">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
@@ -2196,23 +2196,22 @@
     outline: none !important;
   }
 
-  /* ===== v2.1: Real-Time iOS Status Bar + Exact-Fit Smooth Bottom Nav ===== */
+  /* ===== v2.3: Crisp Solid Topbar (No Blur Scrim, Instant Theme Switch) + Smooth Bottom Nav ===== */
   .topbar {
-    background: linear-gradient(
-      180deg,
-      rgba(15, 23, 42, 0.78) 0%,
-      rgba(15, 23, 42, 0.72) env(safe-area-inset-top, 0px),
-      rgba(255, 255, 255, 0.88) calc(env(safe-area-inset-top, 0px) + 0.5px),
-      rgba(255, 255, 255, 0.84) 100%
-    ) !important;
-    backdrop-filter: blur(20px) saturate(180%) !important;
-    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
-    border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
+    background: #FFFFFF !important;
+    background-image: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border-bottom: 1px solid #E5EAF0 !important;
     transition: none !important;
   }
   [data-theme="dark"] .topbar {
-    background: rgba(11, 18, 32, 0.90) !important;
+    background: #0B1220 !important;
+    background-image: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
     border-bottom: 1px solid rgba(255, 255, 255, 0.10) !important;
+    transition: none !important;
   }
 
   .bottom-nav,
@@ -2926,7 +2925,7 @@
     <section class="card" id="appVersionCard">
       <div class="card-head">
         <h2 class="card-title">เวอร์ชันแอป & อัปเดต</h2>
-        <span class="chip ok" id="appVersionChip">v2.2</span>
+        <span class="chip ok" id="appVersionChip">v2.3</span>
       </div>
       <p style="font-size:12px; color:var(--text-muted); margin:0 0 10px; line-height:1.45;">
         หากอัปโหลด <code>index.html</code> ตัวใหม่ขึ้น GitHub Pages แล้วหน้าจอบน iPhone ยังไม่เปลี่ยน กดปุ่มด้านล่างเพื่อดึงเวอร์ชันล่าสุดได้ทันทีโดยไม่ต้องลบไอคอน (ข้อมูลไม่หาย)
@@ -5692,16 +5691,25 @@
     newMeta.id = 'metaThemeColor';
     newMeta.content = bgCol;
     document.head.appendChild(newMeta);
+    const topbarEl = document.querySelector('.topbar');
+    if (topbarEl) {
+      topbarEl.style.backgroundColor = bgCol;
+      topbarEl.style.backgroundImage = 'none';
+      topbarEl.style.borderBottomColor = isDark ? 'rgba(255, 255, 255, 0.10)' : '#E5EAF0';
+      void topbarEl.offsetHeight;
+    }
     const tBtn = document.getElementById('themeToggleBtn');
     const cPill = document.getElementById('liveClockPill');
     if (tBtn) {
-      tBtn.style.backgroundColor = isDark ? 'rgba(30, 41, 59, 0.92)' : 'rgba(255, 255, 255, 0.90)';
+      tBtn.style.backgroundColor = isDark ? '#1E293B' : '#F8FAFC';
+      tBtn.style.borderColor = isDark ? '#334155' : '#E2E8F0';
       tBtn.style.color = isDark ? '#F8FAFC' : '#0F172A';
       tBtn.blur();
       void tBtn.offsetHeight;
     }
     if (cPill) {
-      cPill.style.backgroundColor = isDark ? 'rgba(30, 41, 59, 0.92)' : 'rgba(255, 255, 255, 0.90)';
+      cPill.style.backgroundColor = isDark ? '#1E293B' : '#F8FAFC';
+      cPill.style.borderColor = isDark ? '#334155' : '#E2E8F0';
       void cPill.offsetHeight;
     }
   }
@@ -6496,7 +6504,7 @@
     });
   }
 
-  const APP_VERSION = 'v2.2';
+  const APP_VERSION = 'v2.3';
   function bindForceReloadBtn() {
     const chip = document.getElementById('appVersionChip');
     if (chip) chip.textContent = APP_VERSION;
