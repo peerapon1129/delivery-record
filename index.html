@@ -1,0 +1,4376 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Delivery Record">
+<meta name="theme-color" content="#06C755">
+<link rel="apple-touch-icon" href="data:image/jpeg;base64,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">
+<link rel="icon" type="image/jpeg" href="data:image/jpeg;base64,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">
+<title>Delivery Record — บันทึกรายได้ขับ Delivery</title>
+<style>
+  :root {
+    --bg: #F4F6F9;
+    --surface: #FFFFFF;
+    --surface-2: #F8FAFC;
+    --border: #E5EAF0;
+    --text: #0F172A;
+    --text-muted: #64748B;
+    --text-soft: #94A3B8;
+    --primary: #06C755;
+    --primary-dark: #059E43;
+    --accent: #0F172A;
+    --danger: #DC2626;
+    --danger-bg: #FEF2F2;
+    --warn: #D97706;
+    --warn-bg: #FFFBEB;
+    --ok: #059669;
+    --ok-bg: #ECFDF5;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 4px 14px rgba(15, 23, 42, 0.03);
+    --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.09);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --nav-h: 68px;
+  }
+
+  [data-theme="dark"] .topbar,
+  [data-theme="dark"] .bottom-nav {
+    background: rgba(17, 24, 39, 0.90);
+  }
+
+  [data-theme="dark"] {
+    --bg: #0B1120;
+    --surface: #111827;
+    --surface-2: #1E293B;
+    --border: #334155;
+    --text: #F1F5F9;
+    --text-muted: #94A3B8;
+    --text-soft: #64748B;
+    --accent: #F8FAFC;
+    --danger-bg: #3B1219;
+    --warn-bg: #3A2506;
+    --ok-bg: #063024;
+    --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.5);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Thonburi", "Sukhumvit Set", "Sarabun", "Noto Sans Thai", system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.45;
+    overflow-x: hidden;
+  }
+
+  .app-shell {
+    max-width: 560px;
+    margin: 0 auto;
+    min-height: 100vh;
+    padding-top: calc(env(safe-area-inset-top, 0px) + 64px);
+    padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 20px);
+  }
+
+  /* Header (frozen fixed top bar for iOS Safari) */
+  .topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding: calc(env(safe-area-inset-top, 0px) + 10px) 14px 10px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .topbar-inner {
+    width: 100%;
+    max-width: 532px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .theme-icon-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 0.1s, background 0.15s;
+  }
+
+  .theme-icon-btn:active {
+    transform: scale(0.94);
+  }
+
+  .theme-icon-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+    transition: opacity 0.15s, transform 0.1s;
+  }
+
+  .brand:active {
+    opacity: 0.78;
+    transform: scale(0.98);
+  }
+
+  .brand-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #06C755, #00B14F);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 16px;
+    flex-shrink: 0;
+    box-shadow: 0 3px 8px rgba(6, 199, 85, 0.3);
+  }
+
+  .brand h1 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  .brand-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .offline-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #06C755;
+    display: inline-block;
+  }
+
+  .clock-pill {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 4px 9px;
+    line-height: 1.18;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+    font-variant-numeric: tabular-nums;
+    min-width: 96px;
+  }
+  .clock-date {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .clock-time {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .date-select-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .date-select-hint {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--primary);
+    background: var(--primary-soft);
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .date-input-wrap input[type="date"] {
+    width: 100%;
+    min-width: 0;
+    font-weight: 600;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .checkin-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 10px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    transition: background .2s, border-color .2s;
+  }
+  .checkin-bar.is-running {
+    background: var(--primary-soft);
+    border-color: rgba(6, 199, 85, 0.35);
+  }
+  .checkin-bar.is-done {
+    padding: 6px 10px;
+    background: var(--surface-2);
+    border-style: dashed;
+  }
+  .checkin-status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    line-height: 1.3;
+  }
+  .checkin-bar.is-running .checkin-status {
+    color: var(--text);
+  }
+  .checkin-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--primary);
+    flex-shrink: 0;
+    box-shadow: 0 0 0 0 rgba(6, 199, 85, 0.55);
+    animation: checkinPulse 1.8s infinite;
+  }
+  @keyframes checkinPulse {
+    0% { box-shadow: 0 0 0 0 rgba(6, 199, 85, 0.55); }
+    70% { box-shadow: 0 0 0 6px rgba(6, 199, 85, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(6, 199, 85, 0); }
+  }
+  .checkin-btn {
+    border: none;
+    border-radius: 9px;
+    padding: 7px 11px;
+    font-size: 12.5px;
+    font-weight: 700;
+    font-family: inherit;
+    white-space: nowrap;
+    flex-shrink: 0;
+    cursor: pointer;
+    background: var(--primary);
+    color: #fff;
+    transition: opacity .15s, transform .1s;
+  }
+  .checkin-btn:active {
+    transform: scale(0.97);
+    opacity: 0.9;
+  }
+  .checkin-btn.is-stop {
+    background: var(--danger);
+    color: #fff;
+  }
+
+  /* Views */
+  .view {
+    display: none;
+    padding: 14px 14px 18px;
+    animation: fadeIn 0.18s ease-out;
+  }
+
+  .view.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 15px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+  }
+
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .card-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .card-title svg {
+    width: 17px;
+    height: 17px;
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  .chip.ok { background: var(--ok-bg); color: var(--ok); border-color: transparent; }
+  .chip.warn { background: var(--warn-bg); color: var(--warn); border-color: transparent; }
+  .chip.danger { background: var(--danger-bg); color: var(--danger); border-color: transparent; }
+
+  .inc-status-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: transform 0.1s, opacity 0.15s;
+  }
+  .inc-status-btn:active { transform: scale(0.95); }
+  .inc-status-btn.pending { background: var(--warn-bg); color: var(--warn); border-color: rgba(217, 119, 6, 0.25); }
+  .inc-status-btn.paid { background: var(--ok-bg); color: var(--ok); border-color: rgba(5, 150, 105, 0.25); }
+
+  /* Verdict Banner */
+  .verdict-card {
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 12px;
+    color: #fff;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .verdict-card.great { background: linear-gradient(135deg, #059669, #10B981); }
+  .verdict-card.fair { background: linear-gradient(135deg, #D97706, #F59E0B); }
+  .verdict-card.low { background: linear-gradient(135deg, #EA580C, #F97316); }
+  .verdict-card.loss { background: linear-gradient(135deg, #B91C1C, #EF4444); }
+  .verdict-card.idle { background: linear-gradient(135deg, #334155, #475569); }
+
+  .verdict-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .verdict-label {
+    font-size: 12px;
+    font-weight: 600;
+    opacity: 0.9;
+  }
+
+  .verdict-title {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 2px 0 0;
+    line-height: 1.2;
+  }
+
+  .verdict-net {
+    text-align: right;
+  }
+
+  .verdict-net .amt {
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .verdict-net .lbl {
+    font-size: 11px;
+    opacity: 0.88;
+  }
+
+  .verdict-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255,255,255,0.22);
+  }
+
+  .vm-item .v {
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .vm-item .k {
+    font-size: 10.5px;
+    opacity: 0.85;
+  }
+
+  /* Forms */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .field {
+    min-width: 0;
+  }
+
+  .field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+  }
+
+  .input, .select, .textarea {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 9px 11px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    outline: none;
+    display: block;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+
+  input[type="time"].input,
+  input[type="date"].input,
+  input[type="month"].input {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: 44px;
+    line-height: 24px;
+    padding: 9px 10px;
+    text-align: center;
+    background: var(--surface-2);
+  }
+
+  input[type="time"].input::-webkit-date-and-time-value {
+    text-align: center;
+    min-height: 1.4em;
+    margin: 0;
+  }
+
+  .time-wrap {
+    position: relative;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .time-wrap .time-ph {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-soft);
+    pointer-events: none;
+  }
+
+  .time-wrap.has-val .time-ph {
+    display: none;
+  }
+
+  .field-error {
+    border-color: var(--danger) !important;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.22) !important;
+    background: var(--danger-bg) !important;
+  }
+
+  .card-error {
+    border-color: var(--danger) !important;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.16) !important;
+  }
+
+  .err-msg {
+    color: var(--danger);
+    font-size: 11.5px;
+    font-weight: 700;
+    margin-top: 4px;
+    display: none;
+  }
+
+  .err-msg.show {
+    display: block;
+  }
+
+  .input:focus, .select:focus, .textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(6, 199, 85, 0.16);
+    background: var(--surface);
+  }
+
+  .textarea {
+    min-height: 68px;
+    resize: vertical;
+    font-weight: 500;
+    font-size: 14px;
+  }
+
+  .calc-strip {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    border: 1px dashed var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 13px;
+  }
+
+  .calc-strip strong {
+    font-size: 16px;
+    font-weight: 800;
+  }
+
+  .loop-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .stepper {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 2px;
+  }
+
+  .stepper button {
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+  }
+
+  .stepper span {
+    min-width: 24px;
+    text-align: center;
+    font-weight: 700;
+    color: var(--text);
+    font-size: 13px;
+  }
+
+  /* Platform Buttons */
+  .platform-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .plat-btn {
+    border: 2px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: var(--radius-sm);
+    padding: 9px 4px;
+    min-height: 46px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    transition: transform 0.1s, border-color 0.15s, background 0.15s, color 0.15s;
+    text-align: center;
+    line-height: 1.15;
+  }
+
+  .plat-btn:active { transform: scale(0.97); }
+
+  .plat-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    border: 1px solid rgba(0,0,0,0.12);
+  }
+
+  .plat-btn.selected {
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.16);
+  }
+
+  /* Custom Colored Dropdown */
+  .other-plat-wrap {
+    display: none;
+    margin-bottom: 10px;
+    padding: 10px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+
+  .other-plat-wrap.open {
+    display: block;
+    animation: fadeIn 0.15s ease-out;
+  }
+
+  .plat-dropdown-trigger {
+    width: 100%;
+    min-height: 44px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .plat-dropdown-menu {
+    display: none;
+    margin-top: 6px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    max-height: 260px;
+    overflow-y: auto;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .plat-dropdown-menu.open {
+    display: block;
+  }
+
+  .plat-opt {
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    background: transparent;
+    color: var(--text);
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .plat-opt:last-child { border-bottom: none; }
+  .plat-opt:hover, .plat-opt:active { background: var(--surface-2); }
+
+  .plat-opt-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .plat-swatch {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    flex-shrink: 0;
+    border: 1px solid rgba(0,0,0,0.12);
+  }
+
+  .plat-opt-tag {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .selected-brand-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 10px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+
+  /* Buttons */
+  .btn {
+    border: none;
+    border-radius: var(--radius-sm);
+    min-height: 44px;
+    padding: 10px 14px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: opacity 0.15s, transform 0.1s;
+  }
+
+  .btn:active { transform: scale(0.98); }
+  .btn-block { width: 100%; }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-dark { background: var(--accent); color: var(--surface); }
+  .btn-outline { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+  .btn-danger { background: var(--danger-bg); color: var(--danger); border: 1px solid rgba(220,38,38,0.2); }
+  .btn-sm { min-height: 36px; padding: 6px 10px; font-size: 12.5px; border-radius: 10px; }
+
+  .quick-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .qchip {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 6px 11px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .qchip:active { background: var(--border); }
+
+  /* Entry Lists */
+  .item-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-top: 10px;
+  }
+
+  .item-row.editing-item {
+    border: 2px solid var(--warn);
+    background: var(--warn-bg);
+  }
+
+  .item-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 11px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+
+  .item-left {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+  }
+
+  .item-badge {
+    padding: 4px 8px;
+    border-radius: 8px;
+    font-size: 11.5px;
+    font-weight: 800;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .item-meta {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .item-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .item-amt {
+    font-size: 15px;
+    font-weight: 800;
+  }
+
+  .item-amt.in { color: var(--ok); }
+  .item-amt.out { color: var(--danger); }
+
+  .icon-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0;
+  }
+
+  .icon-btn:active { color: var(--danger); border-color: var(--danger); }
+
+  .empty-hint {
+    text-align: center;
+    color: var(--text-soft);
+    font-size: 12.5px;
+    padding: 14px 8px;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-sm);
+    margin-top: 8px;
+  }
+
+  /* Summary KPI Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .kpi-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    box-shadow: var(--shadow);
+  }
+
+  .kpi-box .k {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .kpi-box .v {
+    font-size: 20px;
+    font-weight: 800;
+    margin-top: 2px;
+    letter-spacing: -0.02em;
+  }
+
+  .kpi-box .sub {
+    font-size: 11px;
+    color: var(--text-soft);
+    margin-top: 2px;
+  }
+
+  /* Segmented Control */
+  .seg {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 3px;
+    gap: 3px;
+    margin-bottom: 12px;
+  }
+
+  .seg button {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 7px 4px;
+    border-radius: 9px;
+    cursor: pointer;
+  }
+
+  .seg button.active {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  }
+
+  /* Breakdown Bars */
+  .bar-row {
+    margin-bottom: 10px;
+  }
+
+  .bar-row:last-child { margin-bottom: 0; }
+
+  .bar-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .bar-track {
+    height: 9px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.3s ease;
+  }
+
+  /* History Cards */
+  .hist-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 13px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .hist-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .hist-date {
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  .hist-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    padding: 8px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    font-size: 11.5px;
+  }
+
+  .hist-stats .val {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  .hist-stats .lbl {
+    color: var(--text-muted);
+    font-size: 10.5px;
+  }
+
+  .hist-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 8px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .plat-mini-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .plat-mini {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 6px;
+  }
+
+  /* Toggle Switch */
+  .switch-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 0;
+  }
+
+  .switch {
+    position: relative;
+    width: 48px;
+    height: 28px;
+    flex-shrink: 0;
+  }
+
+  .switch input { opacity: 0; width: 0; height: 0; }
+
+  .slider {
+    position: absolute;
+    inset: 0;
+    background: var(--border);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .slider::before {
+    content: "";
+    position: absolute;
+    height: 22px;
+    width: 22px;
+    left: 3px;
+    top: 3px;
+    background: #fff;
+    border-radius: 50%;
+    transition: 0.2s;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  }
+
+  .switch input:checked + .slider { background: var(--primary); }
+  .switch input:checked + .slider::before { transform: translateX(20px); }
+
+  /* Bottom Navigation */
+  .bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid var(--border);
+    padding: 6px 8px calc(env(safe-area-inset-bottom, 0px) + 6px);
+    display: flex;
+    justify-content: center;
+  }
+
+  .bottom-nav-inner {
+    width: 100%;
+    max-width: 560px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  /* Dashboard Styles */
+  .dash-hero {
+    background: linear-gradient(135deg, #0F172A 0%, #1E293B 65%, #064E3B 100%);
+    color: #FFFFFF;
+    border-radius: 20px;
+    padding: 18px;
+    margin-bottom: 12px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.22);
+    position: relative;
+    overflow: hidden;
+  }
+  .dash-hero::after {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(6, 199, 85, 0.28) 0%, rgba(6, 199, 85, 0) 70%);
+    top: -60px;
+    right: -50px;
+    pointer-events: none;
+  }
+  .dash-hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    position: relative;
+    z-index: 1;
+  }
+  .dash-hero-lbl {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.72);
+    font-weight: 600;
+  }
+  .dash-hero-amt {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    margin: 4px 0 6px;
+  }
+  .dash-hero-sub {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.76);
+  }
+  .dash-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    background: rgba(255, 255, 255, 0.14);
+    color: #FFFFFF;
+    white-space: nowrap;
+  }
+  .dash-pill.great { background: rgba(16, 185, 129, 0.28); color: #6EE7B7; }
+  .dash-pill.fair { background: rgba(245, 158, 11, 0.28); color: #FCD34D; }
+  .dash-pill.loss { background: rgba(239, 68, 68, 0.28); color: #FCA5A5; }
+
+  .dash-rings {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .ring-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 13px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .ring-svg {
+    width: 92px;
+    height: 92px;
+  }
+  .ring-title {
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 6px;
+    color: var(--text);
+  }
+  .ring-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .bento-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .bento-tile {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+  }
+  .bento-tile .bk {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  .bento-tile .bv {
+    font-size: 19px;
+    font-weight: 800;
+    margin-top: 3px;
+    letter-spacing: -0.02em;
+  }
+  .bento-tile .bs {
+    font-size: 11px;
+    color: var(--text-soft);
+    margin-top: 2px;
+  }
+  .bento-tile.clickable {
+    cursor: pointer;
+    transition: transform 0.1s, border-color 0.15s;
+  }
+  .bento-tile.clickable:active { transform: scale(0.98); }
+
+  .donut-wrap {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .donut-legend {
+    flex: 1;
+    min-width: 160px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .dl-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12.5px;
+  }
+  .dl-left {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    font-weight: 700;
+  }
+  .dl-right {
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .insight-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 11px;
+    border-radius: 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 12.5px;
+  }
+  .insight-row .ik { color: var(--text-muted); font-weight: 600; }
+  .insight-row .iv { font-weight: 800; text-align: right; }
+
+  .nav-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px 2px;
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .nav-btn svg { width: 21px; height: 21px; }
+
+  .nav-btn.active {
+    color: var(--primary);
+    background: rgba(6, 199, 85, 0.08);
+  }
+
+  /* Toast & Modal */
+  .toast {
+    position: fixed;
+    top: calc(env(safe-area-inset-top, 0px) + 70px);
+    left: 50%;
+    transform: translateX(-50%) translateY(-16px);
+    background: #0F172A;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+    max-width: 90vw;
+    text-align: center;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background: rgba(15, 23, 42, 0.52);
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .modal-backdrop.open { display: flex; }
+
+  .modal-box {
+    width: 100%;
+    max-width: 360px;
+    background: var(--surface);
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border);
+  }
+
+  .modal-box h3 { margin: 0 0 8px; font-size: 16px; }
+  .modal-box p { margin: 0 0 14px; font-size: 13.5px; color: var(--text-muted); white-space: pre-line; }
+  .confirm-grid {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin: 6px 0 14px;
+    font-size: 13px;
+  }
+  .confirm-grid .ck { color: var(--text-muted); }
+  .confirm-grid .cv { font-weight: 700; text-align: right; color: var(--text); }
+  .confirm-grid .csep { grid-column: 1 / -1; height: 1px; background: var(--border); margin: 2px 0; }
+
+  .modal-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+
+  .chart-wrap {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .ios-tip {
+    font-size: 12px;
+    color: var(--text-muted);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    line-height: 1.5;
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 12px 0;
+  }
+
+  .save-sticky {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+    <div class="brand" id="brandHomeBtn" role="button" tabindex="0" aria-label="กลับหน้าแรก">
+      <div class="brand-badge" style="padding:0; overflow:hidden; background:#06C755;">
+        <img src="data:image/jpeg;base64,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" alt="Delivery Record" style="width:100%; height:100%; object-fit:cover; display:block;">
+      </div>
+      <div>
+        <h1>Delivery Record</h1>
+        <div class="brand-sub"><span class="offline-dot"></span>ออฟไลน์ • แนะนำเปิดใน Safari</div>
+      </div>
+    </div>
+    <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+      <button type="button" class="theme-icon-btn" id="themeToggleBtn" aria-label="สลับโหมดมืด/สว่าง" title="สลับโหมดมืด/สว่าง"></button>
+      <div class="clock-pill" id="liveClockPill" aria-label="วันที่และเวลาปัจจุบัน" aria-live="off">
+        <span class="clock-date" id="liveClockDate">-- --- ----</span>
+        <span class="clock-time" id="liveClockTime">--:--:-- น.</span>
+      </div>
+    </div>
+    </div>
+  </header>
+
+  <!-- VIEW 1: บันทึกวันนี้ -->
+  <main id="view-log" class="view active">
+    <!-- Live Verdict Card -->
+    <section id="liveVerdict" class="verdict-card idle">
+      <div class="verdict-top">
+        <div>
+          <div class="verdict-label">สรุปวันนี้ (คำนวณสดทันที)</div>
+          <div class="verdict-title" id="lvTitle">เริ่มกรอกข้อมูลรอบวิ่ง</div>
+        </div>
+        <div class="verdict-net">
+          <div class="amt" id="lvNet">฿0.00</div>
+          <div class="lbl">รายได้หลังหักต้นทุน</div>
+        </div>
+      </div>
+      <div class="verdict-metrics">
+        <div class="vm-item"><div class="v" id="lvGross">฿0</div><div class="k">รายได้รวม</div></div>
+        <div class="vm-item"><div class="v" id="lvCost">฿0</div><div class="k">ต้นทุนรวม</div></div>
+        <div class="vm-item"><div class="v" id="lvPerKm">฿0.00</div><div class="k">รายได้/กม. (หักต้นทุน)</div></div>
+        <div class="vm-item"><div class="v" id="lvPerHr">฿0</div><div class="k">รายได้/ชม. (หักต้นทุน)</div></div>
+      </div>
+      <div id="lvIncentiveBar" style="display:none; margin-top:8px; padding-top:7px; border-top:1px dashed rgba(255,255,255,0.28); font-size:11.5px; opacity:0.95;"></div>
+    </section>
+
+    <!-- Mileage & Hours -->
+    <section class="card" id="odoTimeCard">
+      <div class="card-head">
+        <h2 class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          วันที่, เวลาทำงาน & เลขไมล์ (Trip)
+        </h2>
+        <span class="chip" id="tripMaxBadge">วนรอบ 1,000 กม.</span>
+      </div>
+
+      <div class="checkin-bar" id="checkinBar">
+        <div class="checkin-status" id="checkinStatus"></div>
+        <button type="button" class="checkin-btn" id="checkinActionBtn"></button>
+      </div>
+
+      <div class="field date-input-wrap">
+        <div class="date-select-label">
+          <label for="entryDate" style="margin:0;">📅 เลือกวันที่บันทึก <span style="color:var(--danger);">*</span></label>
+          <span class="date-select-hint">แตะเพื่อเปลี่ยนวันที่</span>
+        </div>
+        <input id="entryDate" class="input" type="date" aria-label="เลือกวันที่บันทึก">
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="startTime">เวลาเริ่มออกจากบ้าน <span style="color:var(--danger);">*</span></label>
+          <div class="time-wrap" id="startTimeWrap">
+            <input id="startTime" class="input" type="time">
+            <span class="time-ph">--:-- น.</span>
+          </div>
+          <div id="errStartTime" class="err-msg">กรุณาเลือกเวลาเริ่ม</div>
+        </div>
+        <div class="field">
+          <label for="endTime">เวลากลับถึงบ้าน <span style="color:var(--danger);">*</span></label>
+          <div class="time-wrap" id="endTimeWrap">
+            <input id="endTime" class="input" type="time">
+            <span class="time-ph">--:-- น.</span>
+          </div>
+          <div id="errEndTime" class="err-msg">กรุณาเลือกเวลากลับบ้าน</div>
+        </div>
+      </div>
+
+      <div class="calc-strip">
+        <div>
+          เวลาทำงาน: <strong id="calcHours">0 ชม. 0 นาที</strong>
+          <span id="overnightChip" class="chip warn" style="display:none; margin-left:4px;">ข้ามคืน</span>
+        </div>
+        <div style="font-size:12px; color:var(--text-muted);">รายได้/ชม.: <strong id="calcGrossHr" style="font-size:13.5px;">฿0</strong></div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="startOdo">ไมล์เริ่ม (ออกจากบ้าน) <span style="color:var(--danger);">*</span></label>
+          <input id="startOdo" class="input" type="number" inputmode="decimal" step="0.1" placeholder="เช่น 899">
+          <div id="errStartOdo" class="err-msg">กรุณากรอกไมล์เริ่ม</div>
+        </div>
+        <div class="field">
+          <label for="endOdo">ไมล์จบ (กลับถึงบ้าน) <span style="color:var(--danger);">*</span></label>
+          <input id="endOdo" class="input" type="number" inputmode="decimal" step="0.1" placeholder="เช่น 15">
+          <div id="errEndOdo" class="err-msg">กรุณากรอกไมล์จบ</div>
+        </div>
+      </div>
+
+      <div class="calc-strip">
+        <div>
+          ระยะทางรวม: <strong id="calcDist">0.0</strong> กม.
+          <span id="rolloverChip" class="chip warn" style="display:none; margin-left:4px;">วนรอบอัตโนมัติ</span>
+        </div>
+        <div style="font-size:12px; color:var(--text-muted);">ค่าเสื่อม: <strong id="calcDepr" style="font-size:13.5px;">฿0.00</strong></div>
+      </div>
+    </section>
+
+    <!-- Income Section -->
+    <section class="card" id="incomeCard">
+      <div class="card-head">
+        <h2 class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
+          บันทึกรายได้ตามค่าย
+        </h2>
+        <span class="chip ok" id="incomeTotalChip">รวม ฿0</span>
+      </div>
+
+      <div class="platform-grid" id="primaryPlatGrid"></div>
+
+      <!-- Other Platform Dropdown -->
+      <div class="other-plat-wrap" id="otherPlatWrap">
+        <label style="display:block; font-size:12px; font-weight:600; color:var(--text-muted); margin-bottom:5px;">เลือกค่ายอื่นๆ ในไทย (แสดงสีตามแบรนด์)</label>
+        <button type="button" class="plat-dropdown-trigger" id="platDropTrigger">
+          <span id="platDropSelected" style="display:flex; align-items:center; gap:8px;"></span>
+          <span>▾</span>
+        </button>
+        <div class="plat-dropdown-menu" id="platDropMenu"></div>
+        <div id="customPlatWrap" style="display:none; margin-top:8px;">
+          <input id="customPlatName" class="input" type="text" placeholder="พิมพ์ชื่อค่ายหรือช่องทางงานตรง เช่น งานเหมา">
+        </div>
+      </div>
+
+      <div id="selectedBrandBar" class="selected-brand-bar"></div>
+
+      <div class="grid-2" style="margin-bottom:8px;">
+        <div class="field">
+          <label for="incAmount">ยอดรายได้รอบวิ่ง (บาท) <span style="color:var(--danger);">*</span></label>
+          <input id="incAmount" class="input" type="number" inputmode="decimal" step="0.01" placeholder="เช่น 550">
+          <div id="errIncAmount" class="err-msg">กรุณากรอกรายได้รอบวิ่งก่อน</div>
+        </div>
+        <div class="field">
+          <label for="incJobs">จำนวนออเดอร์ <span style="color:var(--danger);">*</span></label>
+          <input id="incJobs" class="input" type="number" inputmode="numeric" placeholder="เช่น 12">
+          <div id="errIncJobs" class="err-msg">กรุณากรอกจำนวนออเดอร์</div>
+        </div>
+      </div>
+
+      <div class="field" style="margin-bottom:8px;">
+        <label for="incIncentive" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+          <span>🎁 Incentive ก่อนหักภาษี (บาท, ไม่บังคับ)</span>
+          <span class="chip warn" id="incWhtBadge" style="font-size:10.5px; padding:2px 8px;">หักภาษี 3%</span>
+        </label>
+        <input id="incIncentive" class="input" type="number" inputmode="decimal" step="0.01" placeholder="เช่น 200 (ยังไม่หักภาษี ณ ที่จ่าย)">
+        <div class="switch-row" style="padding:8px 10px; margin-top:8px; background:var(--surface-2); border:1px solid var(--border); border-radius:12px;">
+          <div style="min-width:0;">
+            <div style="font-size:12.5px; font-weight:700;" id="incWhtSwitchLabel">หักภาษี ณ ที่จ่าย 3%</div>
+            <div style="font-size:11px; color:var(--text-muted); line-height:1.35;">ปิดได้ถ้าค่ายนี้แสดงยอดที่หักภาษีมาแล้ว</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="incApplyWht" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div id="incPreviewStrip" style="display:none; margin-top:5px; font-size:12px; color:var(--text-muted); background:var(--surface-2); border:1px dashed var(--border); padding:6px 10px; border-radius:9px;"></div>
+      </div>
+
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn btn-primary" style="flex:1;" id="addIncomeBtn">+ เพิ่มรายได้ค่ายนี้</button>
+        <button type="button" class="btn btn-outline" id="cancelEditIncomeBtn" style="display:none;">ยกเลิก</button>
+      </div>
+
+      <div id="errIncome" class="err-msg">กรุณาเพิ่มรายได้รอบวิ่งอย่างน้อย 1 รายการก่อนบันทึก</div>
+      <div id="incomeList" class="item-list"></div>
+    </section>
+
+    <!-- Expense Section -->
+    <section class="card" id="expenseCard">
+      <div class="card-head">
+        <h2 class="card-title">
+          <span style="display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:6px;background:var(--danger-bg);color:var(--danger);font-size:13px;font-weight:800;flex-shrink:0;">฿</span>
+          รายจ่าย (น้ำมัน, ค่าข้าว, ค่าน้ำ, อื่นๆ)
+        </h2>
+        <span class="chip danger" id="expenseTotalChip">รวม ฿0</span>
+      </div>
+
+      <div class="quick-chips" id="expenseQuickChips">
+        <button type="button" class="qchip" data-cat="fuel">⛽ ค่าน้ำมัน</button>
+        <button type="button" class="qchip" data-cat="food">🍚 ค่าข้าว</button>
+        <button type="button" class="qchip" data-cat="drink">💧 ค่าน้ำ</button>
+        <button type="button" class="qchip" data-cat="toll_park">🛣️ ทางด่วน/จอดรถ</button>
+        <button type="button" class="qchip" data-cat="maintenance">🔧 ซ่อมบำรุง</button>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:8px;">
+        <div class="field">
+          <label for="expCategory">ประเภทรายจ่าย</label>
+          <select id="expCategory" class="select">
+            <option value="fuel">⛽ ค่าน้ำมัน</option>
+            <option value="food">🍚 ค่าข้าว / อาหาร</option>
+            <option value="drink">💧 ค่าน้ำ / เครื่องดื่ม</option>
+            <option value="toll_park">🛣️ ค่าทางด่วน / ค่าจอดรถ</option>
+            <option value="maintenance">🔧 ซ่อมบำรุง / ยาง / น้ำมันเครื่อง</option>
+            <option value="phone">📱 ค่าโทรศัพท์ / เน็ต</option>
+            <option value="gear">🧤 อุปกรณ์ / ชุดไรเดอร์</option>
+            <option value="other">📌 อื่นๆ</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="expAmount">จำนวนเงิน (บาท) <span style="color:var(--danger);">*</span></label>
+          <input id="expAmount" class="input" type="number" inputmode="decimal" step="0.01" placeholder="เช่น 60">
+          <div id="errExpAmount" class="err-msg">กรุณากรอกจำนวนรายจ่าย</div>
+        </div>
+      </div>
+
+      <div class="field" style="margin-bottom:8px;">
+        <label for="expNote">หมายเหตุ (ไม่บังคับ)</label>
+        <input id="expNote" class="input" type="text" placeholder="เช่น แก๊สโซฮอล์ 95 เต็มถัง, ข้าวมันไก่">
+      </div>
+
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn btn-dark" style="flex:1;" id="addExpenseBtn">+ เพิ่มรายการรายจ่าย</button>
+        <button type="button" class="btn btn-outline" id="cancelEditExpenseBtn" style="display:none;">ยกเลิก</button>
+      </div>
+
+      <div id="fuelEstHint" style="display:none; margin-top:8px; font-size:12px; color:var(--warn); background:var(--warn-bg); padding:8px 10px; border-radius:10px;"></div>
+
+      <div id="errExpense" class="err-msg">กรุณาเพิ่มรายการรายจ่ายอย่างน้อย 1 รายการก่อนบันทึก</div>
+      <div id="expenseList" class="item-list"></div>
+    </section>
+
+    <!-- Notes & Save -->
+    <section class="card">
+      <div class="field">
+        <label for="shiftNote">โน้ตประจำวัน (โซนวิ่ง, สภาพอากาศ, ปัญหา)</label>
+        <textarea id="shiftNote" class="textarea" placeholder="เช่น ฝนตกช่วงเย็น งานโซนบางพลีเด้งดี..."></textarea>
+      </div>
+      <div class="save-sticky">
+        <button type="button" class="btn btn-primary" style="flex:1;" id="saveShiftBtn">💾 บันทึกข้อมูลวันนี้</button>
+        <button type="button" class="btn btn-outline" id="clearDraftBtn">ล้างฟอร์ม</button>
+      </div>
+      <div id="editingBanner" style="display:none; margin-top:8px; font-size:12px; color:var(--warn); text-align:center; font-weight:700;"></div>
+    </section>
+  </main>
+
+  <!-- VIEW 2: สรุปผล -->
+  <main id="view-summary" class="view">
+    <div class="seg" id="periodSeg">
+      <button type="button" data-period="today" class="active">วันนี้</button>
+      <button type="button" data-period="7d">7 วัน</button>
+      <button type="button" data-period="month">เดือน</button>
+      <button type="button" data-period="custom">กำหนด</button>
+      <button type="button" data-period="all">ทั้งหมด</button>
+    </div>
+
+    <div id="sumMonthWrap" class="card" style="display:none; padding:10px 12px; margin-bottom:10px;">
+      <div class="field">
+        <label for="sumMonthPicker">เลือกเดือนที่ต้องการดูสรุป</label>
+        <input id="sumMonthPicker" class="input" type="month">
+      </div>
+    </div>
+
+    <div id="sumCustomWrap" class="card" style="display:none; padding:10px 12px; margin-bottom:10px;">
+      <div class="grid-2">
+        <div class="field">
+          <label for="sumDateFrom">ตั้งแต่วันที่</label>
+          <input id="sumDateFrom" class="input" type="date">
+        </div>
+        <div class="field">
+          <label for="sumDateTo">ถึงวันที่</label>
+          <input id="sumDateTo" class="input" type="date">
+        </div>
+      </div>
+    </div>
+
+    <section id="sumVerdict" class="verdict-card idle">
+      <div class="verdict-top">
+        <div>
+          <div class="verdict-label" id="sumPeriodLabel">สรุปผลช่วง 7 วันล่าสุด</div>
+          <div class="verdict-title" id="sumTitle">ยังไม่มีข้อมูลในช่วงนี้</div>
+        </div>
+        <div class="verdict-net">
+          <div class="amt" id="sumNet">฿0</div>
+          <div class="lbl">รายได้รวมหลังหักต้นทุน</div>
+        </div>
+      </div>
+      <div class="verdict-metrics">
+        <div class="vm-item"><div class="v" id="sumGrossPerKm">฿0.00</div><div class="k">รายได้/กม.</div></div>
+        <div class="vm-item"><div class="v" id="sumCostPerKm">฿0.00</div><div class="k">ต้นทุน/กม.</div></div>
+        <div class="vm-item"><div class="v" id="sumNetPerKm">฿0.00</div><div class="k">รายได้/กม. (หักต้นทุน)</div></div>
+        <div class="vm-item"><div class="v" id="sumNetPerHr">฿0</div><div class="k">รายได้/ชม. (หักต้นทุน)</div></div>
+      </div>
+    </section>
+
+    <div class="dash-rings">
+      <div class="ring-card">
+        <div id="sumRingKm"></div>
+        <div class="ring-title">รายได้/กม. (หักต้นทุน)</div>
+        <div class="ring-sub" id="sumRingKmSub">เป้า ฿0/กม.</div>
+      </div>
+      <div class="ring-card">
+        <div id="sumRingHr"></div>
+        <div class="ring-title">รายได้/ชม. (หักต้นทุน)</div>
+        <div class="ring-sub" id="sumRingHrSub">เป้า ฿0/ชม.</div>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-box"><div class="k">รายได้รวม</div><div class="v" id="kpiGross" style="color:var(--ok);">฿0</div><div class="sub" id="kpiDays">0 วันทำงาน • 0 ออเดอร์</div></div>
+      <div class="kpi-box"><div class="k">รายจ่าย + ค่าเสื่อม</div><div class="v" id="kpiTotalCost" style="color:var(--danger);">฿0</div><div class="sub" id="kpiCostSplit">รายจ่าย ฿0 • เสื่อม ฿0</div></div>
+      <div class="kpi-box"><div class="k">ระยะทางรวม</div><div class="v" id="kpiDist">0 กม.</div><div class="sub" id="kpiAvgDist">เฉลี่ย 0 กม./วัน</div></div>
+      <div class="kpi-box"><div class="k">เวลาทำงานรวม</div><div class="v" id="kpiHours">0 ชม.</div><div class="sub" id="kpiGrossHr">รายได้ ฿0/ชม.</div></div>
+      <div class="kpi-box"><div class="k">เฉลี่ยรายได้/ออเดอร์</div><div class="v" id="kpiAvgOrder" style="color:var(--ok);">฿0.00</div><div class="sub" id="kpiAvgOrderSub">0 ออเดอร์รวม</div></div>
+      <div class="kpi-box"><div class="k">เฉลี่ย/ออเดอร์ (หักต้นทุน)</div><div class="v" id="kpiNetOrder">฿0.00</div><div class="sub" id="kpiBaseOrderSub">เฉพาะค่าออเดอร์ ฿0/ออเดอร์</div></div>
+      <div class="kpi-box"><div class="k">สัดส่วนต้นทุนรวม</div><div class="v" id="kpiCostRatio">0%</div><div class="sub" id="kpiAvgDaySub">เฉลี่ยต่อวัน ฿0</div></div>
+      <div class="kpi-box" id="sumPendingBox" style="cursor:pointer;" role="button" tabindex="0"><div class="k">⏳ Incentive รอเข้า</div><div class="v" id="kpiPendingAmt" style="color:var(--warn);">฿0</div><div class="sub">แตะไปติ๊กในประวัติ ›</div></div>
+    </div>
+
+    <!-- Chart -->
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title">กราฟรายได้ / ต้นทุนรวม / หลังหักต้นทุน</h2>
+        <span class="chip" id="chartCountChip">0 วัน</span>
+      </div>
+      <div class="chart-wrap" id="svgChartBox"></div>
+    </section>
+
+    <!-- Platform Breakdown (with Donut Chart) -->
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title">แยกตามค่าย (สีตามแบรนด์)</h2>
+      </div>
+      <div id="sumDonutBox" style="margin-bottom:12px;"></div>
+      <div id="platBreakdown"></div>
+    </section>
+
+    <!-- Highlights & Insights -->
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title">สถิติเด่นในช่วงนี้</h2>
+      </div>
+      <div id="sumInsights" style="display:flex; flex-direction:column; gap:7px;"></div>
+    </section>
+
+    <!-- Expense Breakdown -->
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title">แยกรายจ่าย & ค่าเสื่อมสภาพ</h2>
+      </div>
+      <div id="expBreakdown"></div>
+    </section>
+
+    <!-- Quick Google Sheets / CSV -->
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title">ส่งออกไป Google Sheets / Excel</h2>
+      </div>
+      <div class="grid-2">
+        <button type="button" class="btn btn-primary" id="copyTsvBtn">📋 คัดลอกลง Sheets</button>
+        <button type="button" class="btn btn-outline" id="exportCsvBtn">⬇️ โหลดไฟล์ CSV</button>
+      </div>
+      <p style="font-size:12px; color:var(--text-muted); margin:8px 0 0;">กด "คัดลอกลง Sheets" แล้วไปกดวาง (Paste) ใน Google Sheets ได้ทันที หรือดาวน์โหลด CSV (รองรับภาษาไทยครบ)</p>
+    </section>
+  </main>
+
+  <!-- VIEW 3: ประวัติ -->
+  <main id="view-history" class="view">
+    <section class="card" style="padding:12px;">
+      <div style="display:flex; gap:8px; align-items:center;">
+        <input id="histSearch" class="input" type="search" placeholder="ค้นหาวันที่, ค่าย, โน้ต..." style="min-height:40px; font-size:14px;">
+        <button type="button" class="btn btn-outline btn-sm" id="loadDemoBtn" style="white-space:nowrap;">ลองข้อมูลตัวอย่าง</button>
+      </div>
+    </section>
+    <div id="historyList"></div>
+  </main>
+
+  <!-- VIEW 4: ตั้งค่า -->
+  <main id="view-settings" class="view">
+    <section class="card">
+      <div class="card-head"><h2 class="card-title">ตั้งค่าอัตรา & เกณฑ์ความคุ้มค่า</h2></div>
+
+      <div class="field" style="margin-bottom:10px;">
+        <label>ชุดค่าเริ่มต้นตามประเภทรถ (กดเลือกได้)</label>
+        <div class="grid-2">
+          <button type="button" class="btn btn-outline btn-sm preset-btn" data-type="moto">🏍️ มอเตอร์ไซค์ (1.50/กม.)</button>
+          <button type="button" class="btn btn-outline btn-sm preset-btn" data-type="ev_moto">⚡ EV ไบค์ (0.80/กม.)</button>
+          <button type="button" class="btn btn-outline btn-sm preset-btn" data-type="car">🚗 รถยนต์ (3.50/กม.)</button>
+          <button type="button" class="btn btn-outline btn-sm preset-btn" data-type="ev_car">🔋 รถ EV (2.00/กม.)</button>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div class="field">
+          <label for="setDeprRate">ค่าเสื่อมสภาพ (บาท/กม.)</label>
+          <input id="setDeprRate" class="input" type="number" inputmode="decimal" step="0.1">
+        </div>
+        <div class="field">
+          <label for="setMaxTrip">เพดาน Trip Meter (กม.)</label>
+          <input id="setMaxTrip" class="input" type="number" inputmode="numeric" step="1">
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div class="field">
+          <label for="setTargetKm">เป้ารายได้หลังหักต้นทุน (บาท/กม.)</label>
+          <input id="setTargetKm" class="input" type="number" inputmode="decimal" step="0.5">
+        </div>
+        <div class="field">
+          <label for="setTargetHr">เป้ารายได้หลังหักต้นทุน (บาท/ชม.)</label>
+          <input id="setTargetHr" class="input" type="number" inputmode="decimal" step="5">
+        </div>
+      </div>
+
+      <div class="field" style="margin-bottom:10px;">
+        <label for="setIncentiveWht">ภาษี ณ ที่จ่าย Incentive (%)</label>
+        <input id="setIncentiveWht" class="input" type="number" inputmode="decimal" step="0.1" min="0" max="35" placeholder="เช่น 3">
+        <div style="font-size:11.5px; color:var(--text-muted); margin-top:4px;">การตั้งค่าทั้งหมดในหน้านี้จะใช้เฉพาะรายการที่บันทึกใหม่ ไม่มีผลย้อนหลังกับข้อมูลเก่า</div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="field" style="margin-bottom:10px;">
+        <label for="setFuelMode">วิธีคำนวณค่าน้ำมัน</label>
+        <select id="setFuelMode" class="select">
+          <option value="actual">ใช้เฉพาะค่าน้ำมันที่กรอกจริงในวันนั้น</option>
+          <option value="auto">ถ้าวันไหนไม่ได้กรอก ให้ประมาณจากระยะทางอัตโนมัติ</option>
+        </select>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div class="field">
+          <label for="setKmPerLiter">อัตราสิ้นเปลือง (กม./ลิตร)</label>
+          <input id="setKmPerLiter" class="input" type="number" inputmode="decimal" step="1">
+        </div>
+        <div class="field">
+          <label for="setFuelPrice">ราคาน้ำมันอ้างอิง (บาท/ลิตร)</label>
+          <input id="setFuelPrice" class="input" type="number" inputmode="decimal" step="0.1">
+        </div>
+      </div>
+
+      <div class="switch-row">
+        <div>
+          <div style="font-weight:700; font-size:14px;">โหมดกลางคืน (Dark Mode)</div>
+          <div style="font-size:12px; color:var(--text-muted);">ถนอมสายตาเวลาวิ่งงานกะดึก</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="setDarkMode">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-block" id="saveSettingsBtn" style="margin-top:8px;">บันทึกการตั้งค่า</button>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title">ประวัติการแก้ไขการตั้งค่า</h2>
+        <span class="chip" id="settingsHistoryCount">0 ครั้ง</span>
+      </div>
+      <div id="settingsLastUpdated" style="font-size:12px; color:var(--text-muted); margin-bottom:8px;">ยังไม่มีประวัติการแก้ไขการตั้งค่า</div>
+      <div id="settingsHistoryList" style="display:flex; flex-direction:column; gap:8px;"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2 class="card-title">สำรองข้อมูล & กู้คืน</h2></div>
+      <div class="grid-2" style="margin-bottom:8px;">
+        <button type="button" class="btn btn-outline" id="exportJsonBtn">สำรองไฟล์ JSON</button>
+        <label class="btn btn-outline" style="cursor:pointer;">
+          นำเข้าไฟล์ JSON
+          <input type="file" id="importJsonInput" accept="application/json" style="display:none;">
+        </label>
+      </div>
+      <button type="button" class="btn btn-danger btn-block" id="resetAllBtn">ล้างข้อมูลที่บันทึกทั้งหมด</button>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2 class="card-title">วิธีติดตั้งไว้หน้าจอ iPhone (ใช้ออฟไลน์ได้ 100%)</h2></div>
+      <div class="ios-tip">
+        1. เปิดไฟล์นี้ใน <strong>Safari</strong> บน iPhone<br>
+        2. กดปุ่ม <strong>แชร์ (Share)</strong> ด้านล่างจอ<br>
+        3. เลือก <strong>"เพิ่มไปยังหน้าจอโฮม" (Add to Home Screen)</strong><br>
+        4. แอพจะทำงานได้เหมือนแอพจริงโดยไม่ต้องต่อเน็ต และข้อมูลทั้งหมดเก็บในเครื่องผ่าน <code>localStorage</code>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav">
+  <div class="bottom-nav-inner">
+    <button type="button" class="nav-btn active" data-tab="log">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      <span>บันทึก</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="summary">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16v-5"/><path d="M12 16V8"/><path d="M17 16v-3"/></svg>
+      <span>สรุปผล</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="history">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+      <span>ประวัติ</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>ตั้งค่า</span>
+    </button>
+  </div>
+</nav>
+
+<!-- Toast -->
+<div id="toast" class="toast"></div>
+
+<!-- Confirm Modal -->
+<div id="confirmModal" class="modal-backdrop">
+  <div class="modal-box">
+    <h3 id="modalTitle">ยืนยันการดำเนินการ</h3>
+    <p id="modalDesc">คุณแน่ใจหรือไม่?</p>
+    <div id="modalBody" style="display:none;"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-outline btn-sm" id="modalCancelBtn">ยกเลิก</button>
+      <button type="button" class="btn btn-danger btn-sm" id="modalConfirmBtn">ยืนยัน</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  'use strict';
+
+  const STORAGE_KEY = 'riderlog_th_v1';
+
+  // Verified Thai delivery / rider / courier platforms with brand colors
+  const PRIMARY_PLATFORMS = [
+    { id: 'lineman', name: 'LINE MAN', color: '#06C755', text: '#FFFFFF', tag: 'อาหาร/ของ/รับส่ง' },
+    { id: 'grab', name: 'Grab', color: '#00B14F', text: '#FFFFFF', tag: 'อาหาร/ของ/รับส่ง' },
+    { id: 'shopeefood', name: 'ShopeeFood', color: '#EE4D2D', text: '#FFFFFF', tag: 'ส่งอาหาร' },
+    { id: 'lalamove', name: 'Lalamove', color: '#F26722', text: '#FFFFFF', tag: 'ส่งด่วน/พัสดุ/รถขนของ' },
+    { id: 'robinhood', name: 'Robinhood', color: '#7A1FA2', text: '#FFFFFF', tag: 'ส่งอาหาร (รีลอนช์ ก.ย. 2569)' }
+  ];
+
+  const OTHER_PLATFORMS = [
+    { id: 'skootar', name: 'SKOOTAR', color: '#1565C0', text: '#FFFFFF', tag: 'ส่งเอกสาร/พัสดุ/อาหาร' },
+    { id: 'deliveree', name: 'Deliveree', color: '#1B5E20', text: '#FFFFFF', tag: 'ส่งของด่วน/ขนย้าย' },
+    { id: 'bolt', name: 'Bolt', color: '#34D186', text: '#052E16', tag: 'รับส่งผู้โดยสาร' },
+    { id: 'indrive', name: 'inDrive', color: '#C0F11C', text: '#141414', tag: 'รับส่งคน/ส่งของ' },
+    { id: 'maxim', name: 'Maxim', color: '#FFC107', text: '#141414', tag: 'รับส่งคน/เดลิเวอรี่' },
+    { id: 'tada', name: 'TADA', color: '#00A8E8', text: '#FFFFFF', tag: 'รับส่งผู้โดยสาร' },
+    { id: '7delivery', name: '7-Delivery', color: '#00843D', text: '#FFFFFF', tag: 'เซเว่นเดลิเวอรี่' },
+    { id: 'yindii', name: 'Yindii', color: '#2E7D32', text: '#FFFFFF', tag: 'ส่งอาหารส่วนเกิน' },
+    { id: 'foodpanda', name: 'foodpanda', color: '#D70F64', text: '#FFFFFF', tag: 'ปิดบริการ พ.ค. 2568 (บันทึกย้อนหลัง)' },
+    { id: 'custom', name: 'รับงานตรง / LINE OA / อื่นๆ', color: '#64748B', text: '#FFFFFF', tag: 'พิมพ์ชื่อเองได้' }
+  ];
+
+  const ALL_PLATFORMS = PRIMARY_PLATFORMS.concat(OTHER_PLATFORMS);
+
+  const EXPENSE_CATS = {
+    fuel: { label: 'ค่าน้ำมัน', icon: '⛽', color: '#EF4444' },
+    food: { label: 'ค่าข้าว / อาหาร', icon: '🍚', color: '#F59E0B' },
+    drink: { label: 'ค่าน้ำ / เครื่องดื่ม', icon: '💧', color: '#0EA5E9' },
+    toll_park: { label: 'ค่าทางด่วน / ค่าจอดรถ', icon: '🛣️', color: '#8B5CF6' },
+    maintenance: { label: 'ซ่อมบำรุง / ยาง / น้ำมันเครื่อง', icon: '🔧', color: '#6366F1' },
+    phone: { label: 'ค่าโทรศัพท์ / เน็ต', icon: '📱', color: '#14B8A6' },
+    gear: { label: 'อุปกรณ์ / ชุดไรเดอร์', icon: '🧤', color: '#EC4899' },
+    other: { label: 'อื่นๆ', icon: '📌', color: '#64748B' }
+  };
+
+  const VEHICLE_PRESETS = {
+    moto: { depr: 1.5, kmPerL: 40, label: 'มอเตอร์ไซค์' },
+    ev_moto: { depr: 0.8, kmPerL: 999, label: 'มอเตอร์ไซค์ไฟฟ้า' },
+    car: { depr: 3.5, kmPerL: 14, label: 'รถยนต์' },
+    ev_car: { depr: 2.0, kmPerL: 999, label: 'รถยนต์ไฟฟ้า' }
+  };
+
+  const DEFAULT_SETTINGS = {
+    maxTrip: 1000,
+    depreciationRate: 1.5,
+    fuelMode: 'actual',
+    kmPerLiter: 40,
+    fuelPrice: 35.0,
+    targetNetPerKm: 5.0,
+    targetNetPerHour: 60.0,
+    incentiveWhtRate: 3.0,
+    vehicleType: 'moto',
+    darkMode: false
+  };
+
+  let state = {
+    settings: Object.assign({}, DEFAULT_SETTINGS),
+    settingsUpdatedAt: null,
+    settingsHistory: [],
+    entries: [],
+    activeTab: 'log',
+    summaryPeriod: 'today',
+    summaryMonth: getTodayStr().slice(0, 7),
+    summaryFrom: '',
+    summaryTo: getTodayStr(),
+    selectedPlatId: 'lineman',
+    isOtherOpen: false,
+    editingEntryId: null,
+    editingIncomeId: null,
+    editingExpenseId: null,
+    draft: createEmptyDraft()
+  };
+
+  function getTodayStr() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  function clearFieldError(inputId, errId) {
+    const inp = document.getElementById(inputId);
+    const err = document.getElementById(errId);
+    if (inp) inp.classList.remove('field-error');
+    if (err) err.classList.remove('show');
+  }
+
+  function setFieldError(inputId, errId, msg) {
+    const inp = document.getElementById(inputId);
+    const err = document.getElementById(errId);
+    if (inp) inp.classList.add('field-error');
+    if (err) {
+      if (msg) err.textContent = msg;
+      err.classList.add('show');
+    }
+  }
+
+  function checkClearOdoTimeCardError() {
+    const oc = document.getElementById('odoTimeCard');
+    if (!oc) return;
+    if (
+      state.draft.startOdo !== '' && state.draft.startOdo != null &&
+      state.draft.endOdo !== '' && state.draft.endOdo != null &&
+      state.draft.startTime &&
+      state.draft.endTime
+    ) {
+      oc.classList.remove('card-error');
+    }
+  }
+
+  function clearAllValidationErrors() {
+    clearFieldError('startOdo', 'errStartOdo');
+    clearFieldError('endOdo', 'errEndOdo');
+    clearFieldError('startTime', 'errStartTime');
+    clearFieldError('endTime', 'errEndTime');
+    clearFieldError('incAmount', 'errIncAmount');
+    clearFieldError('incJobs', 'errIncJobs');
+    clearFieldError('expAmount', 'errExpAmount');
+    const oc = document.getElementById('odoTimeCard');
+    if (oc) oc.classList.remove('card-error');
+    const ic = document.getElementById('incomeCard');
+    if (ic) ic.classList.remove('card-error');
+    const ei = document.getElementById('errIncome');
+    if (ei) ei.classList.remove('show');
+    const ec = document.getElementById('expenseCard');
+    if (ec) ec.classList.remove('card-error');
+    const ee = document.getElementById('errExpense');
+    if (ee) ee.classList.remove('show');
+  }
+
+  function clearItemInputs() {
+    clearAllValidationErrors();
+    ['incAmount', 'incJobs', 'incIncentive', 'expAmount', 'expNote'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+    const strip = document.getElementById('incPreviewStrip');
+    if (strip) strip.style.display = 'none';
+    const sw = document.getElementById('incApplyWht');
+    if (sw) sw.checked = true;
+    state.editingIncomeId = null;
+    state.editingExpenseId = null;
+  }
+
+  function createEmptyDraft(dateStr) {
+    return {
+      date: dateStr || getTodayStr(),
+      startOdo: '',
+      endOdo: '',
+      extraLoops: 0,
+      startTime: '',
+      endTime: '',
+      incomes: [],
+      expenses: [],
+      note: ''
+    };
+  }
+
+  function uid() {
+    return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  }
+
+  function num(v) {
+    const n = parseFloat(v);
+    return Number.isFinite(n) ? n : 0;
+  }
+
+  function fmtMoney(v, decimals) {
+    const n = Number.isFinite(v) ? v : 0;
+    const dec = decimals === undefined ? 0 : decimals;
+    const abs = Math.abs(n).toLocaleString('th-TH', {
+      minimumFractionDigits: dec,
+      maximumFractionDigits: dec
+    });
+    return (n < 0 ? '-฿' : '฿') + abs;
+  }
+
+  function getNextDayStr(iso) {
+    if (!iso) return '';
+    const d = new Date(iso + 'T12:00:00');
+    if (isNaN(d.getTime())) return '';
+    d.setDate(d.getDate() + 1);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  function calcItemIncentive(item, defaultRate) {
+    const gross = num(item.incentiveGross);
+    if (gross <= 0) return { gross: 0, rate: num(defaultRate), wht: 0, net: 0 };
+    const rate = item.incentiveWhtRate !== undefined && item.incentiveWhtRate !== null
+      ? num(item.incentiveWhtRate)
+      : num(defaultRate);
+    const wht = Math.round(gross * (rate / 100) * 100) / 100;
+    const net = Math.round((gross - wht) * 100) / 100;
+    return { gross, rate, wht, net };
+  }
+
+  function cloneSettingsSnapshot(s) {
+    const srcS = s || state.settings;
+    return {
+      maxTrip: num(srcS.maxTrip) || 1000,
+      depreciationRate: num(srcS.depreciationRate),
+      fuelMode: srcS.fuelMode || 'actual',
+      kmPerLiter: num(srcS.kmPerLiter) || 40,
+      fuelPrice: num(srcS.fuelPrice) || 35,
+      targetNetPerKm: num(srcS.targetNetPerKm),
+      targetNetPerHour: num(srcS.targetNetPerHour),
+      incentiveWhtRate: srcS.incentiveWhtRate !== undefined ? num(srcS.incentiveWhtRate) : 3
+    };
+  }
+
+  function snapshotsDiffer(a, b) {
+    if (!a || !b) return false;
+    return (
+      num(a.depreciationRate) !== num(b.depreciationRate) ||
+      num(a.maxTrip) !== num(b.maxTrip) ||
+      num(a.targetNetPerKm) !== num(b.targetNetPerKm) ||
+      num(a.targetNetPerHour) !== num(b.targetNetPerHour) ||
+      num(a.incentiveWhtRate) !== num(b.incentiveWhtRate) ||
+      (a.fuelMode || 'actual') !== (b.fuelMode || 'actual') ||
+      num(a.kmPerLiter) !== num(b.kmPerLiter) ||
+      num(a.fuelPrice) !== num(b.fuelPrice)
+    );
+  }
+
+  function fmtDateTimeTh(isoStr) {
+    if (!isoStr) return '-';
+    const dt = new Date(isoStr);
+    if (isNaN(dt.getTime())) return isoStr;
+    const months = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+    const d = dt.getDate();
+    const m = months[dt.getMonth()] || '';
+    const y = dt.getFullYear() + 543;
+    const hh = String(dt.getHours()).padStart(2, '0');
+    const mm = String(dt.getMinutes()).padStart(2, '0');
+    return `${d} ${m} ${y} เวลา ${hh}:${mm} น.`;
+  }
+
+  function fmtDateTh(iso) {
+    if (!iso) return '-';
+    const parts = iso.split('-');
+    if (parts.length !== 3) return iso;
+    const months = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+    const d = parseInt(parts[2], 10);
+    const m = parseInt(parts[1], 10) - 1;
+    const y = parseInt(parts[0], 10) + 543;
+    return `${d} ${months[m] || ''} ${y}`;
+  }
+
+  function esc(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  // Storage helpers
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed.settings) {
+          state.settings = Object.assign({}, DEFAULT_SETTINGS, parsed.settings);
+        }
+        if (parsed.settingsUpdatedAt) {
+          state.settingsUpdatedAt = parsed.settingsUpdatedAt;
+        }
+        if (Array.isArray(parsed.settingsHistory)) {
+          state.settingsHistory = parsed.settingsHistory;
+        }
+        if (Array.isArray(parsed.entries)) {
+          state.entries = parsed.entries.map(e => {
+            if (!e.settingsSnapshot) {
+              e.settingsSnapshot = cloneSettingsSnapshot(state.settings);
+            }
+            return e;
+          });
+        }
+        if (parsed.draft && typeof parsed.draft === 'object') {
+          state.draft = Object.assign(createEmptyDraft(), parsed.draft);
+        }
+      }
+    } catch (e) {
+      // Safe fallback when storage is unavailable
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        settings: state.settings,
+        settingsUpdatedAt: state.settingsUpdatedAt,
+        settingsHistory: state.settingsHistory,
+        entries: state.entries,
+        draft: state.draft
+      }));
+    } catch (e) {
+      // Ignore quota/sandbox errors silently
+    }
+  }
+
+  // Toast & Confirm Modal
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+  }
+
+  let pendingConfirm = null;
+  function openConfirm(title, desc, onConfirm, confirmText, confirmBtnClass, bodyHtml) {
+    document.getElementById('modalTitle').textContent = title;
+    const descEl = document.getElementById('modalDesc');
+    const bodyEl = document.getElementById('modalBody');
+    if (bodyHtml) {
+      descEl.style.display = desc ? 'block' : 'none';
+      descEl.textContent = desc || '';
+      bodyEl.innerHTML = bodyHtml;
+      bodyEl.style.display = 'block';
+    } else {
+      descEl.style.display = 'block';
+      descEl.textContent = desc || '';
+      bodyEl.innerHTML = '';
+      bodyEl.style.display = 'none';
+    }
+    const okBtn = document.getElementById('modalConfirmBtn');
+    okBtn.textContent = confirmText || 'ยืนยัน';
+    okBtn.className = `btn btn-sm ${confirmBtnClass || 'btn-danger'}`;
+    pendingConfirm = onConfirm;
+    document.getElementById('confirmModal').classList.add('open');
+  }
+
+  function closeConfirm() {
+    document.getElementById('confirmModal').classList.remove('open');
+    pendingConfirm = null;
+  }
+
+  // Core Calculations
+  function calcDistanceInfo(startVal, endVal, extraLoops, maxTrip) {
+    const maxT = maxTrip > 0 ? maxTrip : 1000;
+    const loops = Math.max(0, parseInt(extraLoops, 10) || 0);
+    if (startVal === '' || endVal === '' || startVal == null || endVal == null) {
+      return { distance: 0, rolledOver: false, valid: false };
+    }
+    const s = num(startVal);
+    const e = num(endVal);
+    if (s < 0 || e < 0) return { distance: 0, rolledOver: false, valid: false };
+    let dist = 0;
+    let rolledOver = false;
+    if (e >= s) {
+      dist = (e - s) + loops * maxT;
+    } else {
+      dist = (maxT - s) + e + loops * maxT;
+      rolledOver = true;
+    }
+    if (dist < 0) dist = 0;
+    return { distance: Math.round(dist * 100) / 100, rolledOver, valid: true };
+  }
+
+  function calcTimeInfo(startStr, endStr) {
+    if (!startStr || !endStr) return { minutes: 0, hours: 0, overnight: false, valid: false };
+    const sp = startStr.split(':');
+    const ep = endStr.split(':');
+    if (sp.length < 2 || ep.length < 2) return { minutes: 0, hours: 0, overnight: false, valid: false };
+    const sm = parseInt(sp[0], 10) * 60 + parseInt(sp[1], 10);
+    const em = parseInt(ep[0], 10) * 60 + parseInt(ep[1], 10);
+    if (!Number.isFinite(sm) || !Number.isFinite(em)) return { minutes: 0, hours: 0, overnight: false, valid: false };
+    let diff = em - sm;
+    let overnight = false;
+    if (diff < 0) {
+      diff += 1440;
+      overnight = true;
+    }
+    return { minutes: diff, hours: diff / 60, overnight, valid: true };
+  }
+
+  function formatDuration(minutes) {
+    const m = Math.max(0, Math.round(minutes));
+    const h = Math.floor(m / 60);
+    const r = m % 60;
+    return `${h} ชม. ${r} นาที`;
+  }
+
+  function evaluateEntry(entry, settings) {
+    const st = (entry && entry.settingsSnapshot) ? entry.settingsSnapshot : (settings || state.settings);
+    const distInfo = calcDistanceInfo(entry.startOdo, entry.endOdo, entry.extraLoops, st.maxTrip);
+    const distance = distInfo.valid ? distInfo.distance : (num(entry.distance) || 0);
+    const timeInfo = calcTimeInfo(entry.startTime, entry.endTime);
+    const minutes = timeInfo.valid ? timeInfo.minutes : Math.round((num(entry.hours) || 0) * 60);
+    const hours = minutes / 60;
+
+    let baseIncome = 0;
+    let incentiveGross = 0;
+    let incentiveWht = 0;
+    let incentiveNet = 0;
+    let incentivePaidNet = 0;
+    let incentivePendingNet = 0;
+    (entry.incomes || []).forEach(i => {
+      baseIncome += num(i.amount);
+      const inc = calcItemIncentive(i, st.incentiveWhtRate);
+      incentiveGross += inc.gross;
+      incentiveWht += inc.wht;
+      incentiveNet += inc.net;
+      if (inc.gross > 0) {
+        if (i.incentiveStatus === 'paid') {
+          incentivePaidNet += inc.net;
+        } else {
+          incentivePendingNet += inc.net;
+        }
+      }
+    });
+    // Hold pending Incentive out of realized income & profit until marked as paid
+    const grossIncome = Math.round((baseIncome + incentivePaidNet) * 100) / 100;
+    const totalJobs = (entry.incomes || []).reduce((sum, i) => sum + (parseInt(i.jobs, 10) || 0), 0);
+
+    let fuelActual = 0;
+    let otherExpenses = 0;
+    (entry.expenses || []).forEach(ex => {
+      if (ex.category === 'fuel') fuelActual += num(ex.amount);
+      else otherExpenses += num(ex.amount);
+    });
+
+    let fuelEstimated = false;
+    let fuelCost = fuelActual;
+    if (st.fuelMode === 'auto' && fuelActual === 0 && distance > 0 && num(st.kmPerLiter) > 0 && num(st.fuelPrice) > 0) {
+      fuelCost = (distance / num(st.kmPerLiter)) * num(st.fuelPrice);
+      fuelEstimated = true;
+    }
+
+    const deprCost = distance * num(st.depreciationRate);
+    const cashExpenses = fuelCost + otherExpenses;
+    const totalAllCost = cashExpenses + deprCost;
+    const netProfit = grossIncome - totalAllCost;
+
+    const grossPerKm = distance > 0 ? grossIncome / distance : 0;
+    const costPerKm = distance > 0 ? totalAllCost / distance : 0;
+    const netPerKm = distance > 0 ? netProfit / distance : 0;
+    const grossPerHr = hours > 0 ? grossIncome / hours : 0;
+    const netPerHr = hours > 0 ? netProfit / hours : 0;
+
+    const hasData = grossIncome > 0 || distance > 0 || cashExpenses > 0;
+    let verdict = { level: 'idle', title: 'เริ่มกรอกข้อมูลรอบวิ่ง' };
+    if (hasData) {
+      if (netProfit < 0) {
+        verdict = { level: 'loss', title: 'ไม่คุ้ม (ขาดทุนสุทธิ)' };
+      } else {
+        const hitKm = distance > 0 ? netPerKm >= num(st.targetNetPerKm) : true;
+        const hitHr = hours > 0 ? netPerHr >= num(st.targetNetPerHour) : true;
+        if (hitKm && hitHr) {
+          verdict = { level: 'great', title: 'คุ้มมาก! เกินเป้าที่ตั้งไว้' };
+        } else if (hitKm || hitHr) {
+          verdict = { level: 'fair', title: 'พอใช้ / คุ้มปานกลาง' };
+        } else {
+          verdict = { level: 'low', title: 'ต่ำกว่าเป้า ควรพิจารณาโซน/เวลา' };
+        }
+      }
+    }
+
+    return {
+      distInfo,
+      timeInfo,
+      distance,
+      minutes,
+      hours,
+      baseIncome,
+      incentiveGross,
+      incentiveWht,
+      incentiveNet,
+      incentivePaidNet,
+      incentivePendingNet,
+      grossIncome,
+      totalJobs,
+      fuelActual,
+      fuelCost,
+      fuelEstimated,
+      otherExpenses,
+      deprCost,
+      cashExpenses,
+      totalAllCost,
+      netProfit,
+      grossPerKm,
+      costPerKm,
+      netPerKm,
+      grossPerHr,
+      netPerHr,
+      verdict,
+      hasData
+    };
+  }
+
+  function getPlatformById(id) {
+    return ALL_PLATFORMS.find(p => p.id === id) || OTHER_PLATFORMS[OTHER_PLATFORMS.length - 1];
+  }
+
+  // Render Platform Selector
+  function renderPlatformSelector() {
+    const grid = document.getElementById('primaryPlatGrid');
+    const isOtherSelected = OTHER_PLATFORMS.some(p => p.id === state.selectedPlatId);
+    const curPlat = getPlatformById(state.selectedPlatId);
+
+    let html = PRIMARY_PLATFORMS.map(p => {
+      const active = state.selectedPlatId === p.id;
+      const style = active ? `background:${p.color}; color:${p.text}; border-color:${p.color};` : '';
+      return `<button type="button" class="plat-btn ${active ? 'selected' : ''}" data-plat="${p.id}" style="${style}">
+        <span class="plat-dot" style="background:${active ? '#FFFFFF' : p.color};"></span>
+        <span>${esc(p.name)}</span>
+      </button>`;
+    }).join('');
+
+    const otherActiveStyle = isOtherSelected ? `background:${curPlat.color}; color:${curPlat.text}; border-color:${curPlat.color};` : '';
+    const otherLabel = isOtherSelected ? curPlat.name.split(' ')[0] : 'อื่นๆ';
+    html += `<button type="button" class="plat-btn ${isOtherSelected ? 'selected' : ''}" data-plat="__other__" style="${otherActiveStyle}">
+      <span class="plat-dot" style="background:${isOtherSelected ? curPlat.text : '#64748B'};"></span>
+      <span>${esc(otherLabel)} ▾</span>
+    </button>`;
+
+    grid.innerHTML = html;
+
+    // Show/hide dropdown wrap
+    const wrap = document.getElementById('otherPlatWrap');
+    wrap.classList.toggle('open', state.isOtherOpen || isOtherSelected);
+
+    // Trigger text
+    const selDisp = document.getElementById('platDropSelected');
+    if (isOtherSelected) {
+      selDisp.innerHTML = `<span class="plat-swatch" style="background:${curPlat.color};"></span><span>${esc(curPlat.name)}</span>`;
+    } else {
+      selDisp.innerHTML = `<span class="plat-swatch" style="background:#64748B;"></span><span>เลือกค่ายอื่นจากรายการ...</span>`;
+    }
+
+    // Menu items
+    const menu = document.getElementById('platDropMenu');
+    menu.innerHTML = OTHER_PLATFORMS.map(p => `
+      <button type="button" class="plat-opt" data-opt-plat="${p.id}">
+        <span class="plat-opt-left">
+          <span class="plat-swatch" style="background:${p.color};"></span>
+          <span>${esc(p.name)}</span>
+        </span>
+        <span class="plat-opt-tag">${esc(p.tag)}</span>
+      </button>
+    `).join('');
+
+    // Custom input
+    document.getElementById('customPlatWrap').style.display = state.selectedPlatId === 'custom' ? 'block' : 'none';
+
+    // Selected Brand Preview Bar
+    const bar = document.getElementById('selectedBrandBar');
+    bar.style.background = curPlat.color;
+    bar.style.color = curPlat.text;
+    const displayName = state.selectedPlatId === 'custom'
+      ? (document.getElementById('customPlatName').value.trim() || 'รับงานตรง / อื่นๆ')
+      : curPlat.name;
+    bar.innerHTML = `<span>กำลังเพิ่มรายได้ให้: ${esc(displayName)}</span><span style="opacity:0.9;">${esc(curPlat.tag)}</span>`;
+  }
+
+  // Render Log View
+  function renderLogView() {
+    const d = state.draft;
+    document.getElementById('entryDate').value = d.date;
+    const activeId = document.activeElement ? document.activeElement.id : '';
+    if (activeId !== 'startOdo') document.getElementById('startOdo').value = d.startOdo != null ? d.startOdo : '';
+    if (activeId !== 'endOdo') document.getElementById('endOdo').value = d.endOdo != null ? d.endOdo : '';
+    document.getElementById('startTime').value = d.startTime || '';
+    document.getElementById('endTime').value = d.endTime || '';
+    document.getElementById('startTimeWrap').classList.toggle('has-val', !!d.startTime);
+    document.getElementById('endTimeWrap').classList.toggle('has-val', !!d.endTime);
+    if (activeId !== 'shiftNote') document.getElementById('shiftNote').value = d.note || '';
+
+    document.getElementById('tripMaxBadge').textContent = `วนรอบ ${Number(state.settings.maxTrip).toLocaleString('th-TH')} กม.`;
+    updateCheckinBar();
+
+    const ev = evaluateEntry(d, state.settings);
+
+    // Trip & Time strips
+    document.getElementById('calcDist').textContent = ev.distance.toFixed(1);
+    document.getElementById('rolloverChip').style.display = ev.distInfo.rolledOver ? 'inline-flex' : 'none';
+    document.getElementById('calcDepr').textContent = fmtMoney(ev.deprCost, 2);
+
+    document.getElementById('calcHours').textContent = formatDuration(ev.minutes);
+    document.getElementById('overnightChip').style.display = ev.timeInfo.overnight ? 'inline-flex' : 'none';
+    document.getElementById('calcGrossHr').textContent = fmtMoney(ev.grossPerHr, 0);
+
+    // Live Verdict Card
+    const lv = document.getElementById('liveVerdict');
+    lv.className = `verdict-card ${ev.verdict.level}`;
+    document.getElementById('lvTitle').textContent = ev.verdict.title;
+    document.getElementById('lvNet').textContent = fmtMoney(ev.netProfit, 2);
+    document.getElementById('lvGross').textContent = fmtMoney(ev.grossIncome, 0);
+    document.getElementById('lvCost').textContent = fmtMoney(ev.totalAllCost, 0);
+    document.getElementById('lvPerKm').textContent = fmtMoney(ev.netPerKm, 2);
+    document.getElementById('lvPerHr').textContent = fmtMoney(ev.netPerHr, 0);
+
+    const lvIncBar = document.getElementById('lvIncentiveBar');
+    if (ev.incentiveGross > 0) {
+      lvIncBar.style.display = 'block';
+      const parts = [];
+      if (ev.incentivePaidNet > 0) parts.push(`✅ เข้าแล้ว ${fmtMoney(ev.incentivePaidNet, 2)}`);
+      if (ev.incentivePendingNet > 0) parts.push(`⏳ พักรอเข้า ${fmtMoney(ev.incentivePendingNet, 2)} (ยังไม่รวมยอด)`);
+      lvIncBar.textContent = `🎁 Incentive: ${parts.join(' • ')}`;
+    } else {
+      lvIncBar.style.display = 'none';
+    }
+
+    // Update WHT badge & live preview (use entry snapshot if editing old record)
+    const activeSettings = d.settingsSnapshot || state.settings;
+    const whtRate = num(activeSettings.incentiveWhtRate);
+    const applyWhtEl = document.getElementById('incApplyWht');
+    const applyWht = applyWhtEl ? applyWhtEl.checked : true;
+    document.getElementById('incWhtSwitchLabel').textContent = applyWht
+      ? `หักภาษี ณ ที่จ่าย ${whtRate}%`
+      : 'ไม่หักภาษีซ้ำ (ยอดสุทธิแล้ว)';
+    document.getElementById('incWhtBadge').textContent = applyWht
+      ? `หักภาษี ${whtRate}%`
+      : 'ยอดสุทธิแล้ว';
+    updateIncentivePreview();
+
+    // Income List
+    document.getElementById('incomeTotalChip').textContent = `รวม ${fmtMoney(ev.grossIncome, 0)}`;
+    const incList = document.getElementById('incomeList');
+    if (d.incomes.length === 0) {
+      incList.innerHTML = `<div class="empty-hint">ยังไม่มีรายการรายได้ กดเลือกค่ายด้านบนแล้วเพิ่มยอดได้เลย</div>`;
+    } else {
+      incList.innerHTML = d.incomes.map(item => {
+        const inc = calcItemIncentive(item, state.settings.incentiveWhtRate);
+        const isPaidInc = inc.gross > 0 && item.incentiveStatus === 'paid';
+        const totalItem = num(item.amount) + (isPaidInc ? inc.net : 0);
+        const payDate = item.incentivePayDate || getNextDayStr(d.date);
+        const metaParts = [];
+        if (item.jobs) metaParts.push(`${item.jobs} ออเดอร์`);
+        if (num(item.amount) > 0 && inc.gross > 0) metaParts.push(`รอบวิ่ง ${fmtMoney(item.amount, 0)}`);
+        if (inc.gross > 0) {
+          metaParts.push(`🎁 Inc ${fmtMoney(inc.net, 2)} (หัก ${inc.rate}%)`);
+        }
+        const isEd = state.editingIncomeId === item.id;
+        return `
+        <div class="item-row ${isEd ? 'editing-item' : ''}" style="flex-direction:column; align-items:stretch; gap:6px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%;">
+            <div class="item-left" style="flex-wrap:wrap; min-width:0;">
+              <span class="item-badge" style="background:${item.color}; color:${item.text || '#FFFFFF'};">${esc(item.platformName)}</span>
+              ${item.jobs ? `<span class="item-meta">${item.jobs} ออเดอร์</span>` : ''}
+              ${isEd ? `<span class="chip warn" style="font-size:10px; padding:1px 6px;">กำลังแก้ไข</span>` : ''}
+            </div>
+            <div class="item-right">
+              <span class="item-amt in">+${fmtMoney(totalItem, 2)}</span>
+              <button type="button" class="icon-btn" data-edit-inc="${item.id}" aria-label="แก้ไขรายการนี้" title="แก้ไข">✎</button>
+              <button type="button" class="icon-btn" data-del-inc="${item.id}" aria-label="ลบ">✕</button>
+            </div>
+          </div>
+          ${inc.gross > 0 ? (() => {
+            const stKey = item.incentiveStatus === 'paid' ? 'paid' : 'pending';
+            const stLbl = stKey === 'paid' ? '✅ เข้าแล้ว' : '⏳ รอเงินเข้า';
+            return `<div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px; font-size:11.5px; color:var(--warn); font-weight:600; white-space:normal; line-height:1.45; word-break:break-word; padding-top:5px; border-top:1px dashed var(--border);">
+              <span>${inc.rate > 0 ? `🎁 Incentive ${fmtMoney(inc.gross, 0)} − ภาษี ${inc.rate}% (${fmtMoney(inc.wht, 2)}) = สุทธิ ${fmtMoney(inc.net, 2)}` : `🎁 Incentive ${fmtMoney(inc.net, 2)} (ไม่หักภาษีซ้ำ)`}</span>
+              <button type="button" class="inc-status-btn ${stKey}" data-toggle-draft-inc-status="${item.id}">${stLbl}</button>
+            </div>`;
+          })() : ''}
+        </div>`;
+      }).join('');
+    }
+
+    // Expense List
+    document.getElementById('expenseTotalChip').textContent = `รวม ${fmtMoney(ev.cashExpenses, 0)}`;
+    const fuelHint = document.getElementById('fuelEstHint');
+    if (ev.fuelEstimated) {
+      fuelHint.style.display = 'block';
+      fuelHint.textContent = `💡 ยังไม่ได้กรอกค่าน้ำมัน ระบบประมาณให้ ${fmtMoney(ev.fuelCost, 2)} จากระยะทาง ${ev.distance.toFixed(1)} กม. (เปลี่ยนโหมดได้ในตั้งค่า)`;
+    } else {
+      fuelHint.style.display = 'none';
+    }
+
+    const expList = document.getElementById('expenseList');
+    if (d.expenses.length === 0) {
+      expList.innerHTML = `<div class="empty-hint">ยังไม่มีรายจ่าย (กดชิป ค่าน้ำมัน / ค่าข้าว / ค่าน้ำ เพื่อเลือกเร็วได้)</div>`;
+    } else {
+      expList.innerHTML = d.expenses.map(ex => {
+        const cat = EXPENSE_CATS[ex.category] || EXPENSE_CATS.other;
+        const isEd = state.editingExpenseId === ex.id;
+        return `
+          <div class="item-row ${isEd ? 'editing-item' : ''}">
+            <div class="item-left" style="flex-wrap:wrap;">
+              <span class="item-badge" style="background:${cat.color}; color:#FFFFFF;">${cat.icon} ${esc(cat.label)}</span>
+              ${ex.note ? `<span class="item-meta">${esc(ex.note)}</span>` : ''}
+              ${isEd ? `<span class="chip warn" style="font-size:10px; padding:1px 6px;">กำลังแก้ไข</span>` : ''}
+            </div>
+            <div class="item-right">
+              <span class="item-amt out">-${fmtMoney(ex.amount, 2)}</span>
+              <button type="button" class="icon-btn" data-edit-exp="${ex.id}" aria-label="แก้ไขรายการรายจ่ายนี้" title="แก้ไข">✎</button>
+              <button type="button" class="icon-btn" data-del-exp="${ex.id}" aria-label="ลบ">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    const editBanner = document.getElementById('editingBanner');
+    const clearBtn = document.getElementById('clearDraftBtn');
+    if (state.editingEntryId) {
+      editBanner.style.display = 'block';
+      editBanner.textContent = `กำลังแก้ไขข้อมูลวันที่ ${fmtDateTh(d.date)} (กดบันทึกเพื่ออัปเดต)`;
+      document.getElementById('saveShiftBtn').textContent = '💾 บันทึกการแก้ไข';
+      clearBtn.textContent = 'ยกเลิกการแก้ไข';
+      clearBtn.className = 'btn btn-danger';
+    } else {
+      editBanner.style.display = 'none';
+      document.getElementById('saveShiftBtn').textContent = '💾 บันทึกข้อมูลวันนี้';
+      clearBtn.textContent = 'ล้างฟอร์ม';
+      clearBtn.className = 'btn btn-outline';
+    }
+
+    // Toggle Add/Save-Edit buttons for Income & Expense
+    const addIncBtn = document.getElementById('addIncomeBtn');
+    const cancelIncBtn = document.getElementById('cancelEditIncomeBtn');
+    if (state.editingIncomeId) {
+      addIncBtn.textContent = '💾 บันทึกแก้ไขรายได้';
+      addIncBtn.className = 'btn btn-dark';
+      cancelIncBtn.style.display = 'inline-flex';
+    } else {
+      addIncBtn.textContent = '+ เพิ่มรายได้ค่ายนี้';
+      addIncBtn.className = 'btn btn-primary';
+      cancelIncBtn.style.display = 'none';
+    }
+
+    const addExpBtn = document.getElementById('addExpenseBtn');
+    const cancelExpBtn = document.getElementById('cancelEditExpenseBtn');
+    if (state.editingExpenseId) {
+      addExpBtn.textContent = '💾 บันทึกแก้ไขรายจ่าย';
+      cancelExpBtn.style.display = 'inline-flex';
+    } else {
+      addExpBtn.textContent = '+ เพิ่มรายการรายจ่าย';
+      cancelExpBtn.style.display = 'none';
+    }
+
+    renderPlatformSelector();
+  }
+
+  // Filter entries by period
+  function fmtMonthTh(ym) {
+    if (!ym || !ym.includes('-')) return ym || '-';
+    const months = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+    const parts = ym.split('-');
+    const y = parseInt(parts[0], 10) + 543;
+    const m = parseInt(parts[1], 10) - 1;
+    return `${months[m] || ''} ${y}`;
+  }
+
+  function getFilteredEntries(period) {
+    const today = getTodayStr();
+    const todayDt = new Date(today + 'T00:00:00');
+    if (period === 'today') {
+      const saved = state.entries.filter(e => e.date === today);
+      if (saved.length > 0) return saved;
+      const draftEv = evaluateEntry(state.draft, state.settings);
+      return draftEv.hasData ? [state.draft] : [];
+    }
+    if (period === 'all') return state.entries.slice();
+    if (period === 'month') {
+      const ym = state.summaryMonth || today.slice(0, 7);
+      return state.entries.filter(e => (e.date || '').startsWith(ym));
+    }
+    if (period === 'custom') {
+      const from = state.summaryFrom || '';
+      const to = state.summaryTo || '';
+      return state.entries.filter(e => {
+        if (!e.date) return false;
+        if (from && e.date < from) return false;
+        if (to && e.date > to) return false;
+        return true;
+      });
+    }
+    const days = 7;
+    return state.entries.filter(e => {
+      const dt = new Date(e.date + 'T00:00:00');
+      const diff = (todayDt - dt) / 86400000;
+      return diff >= -1 && diff < days;
+    });
+  }
+
+  function buildProgressRingSvg(value, target, color, displayText) {
+    const r = 36;
+    const c = 2 * Math.PI * r;
+    const pct = target > 0 ? Math.min(1, Math.max(0, value / target)) : (value > 0 ? 1 : 0);
+    const offset = c * (1 - pct);
+    const pctText = target > 0 ? `${Math.round((value / target) * 100)}%` : '—';
+    return `<svg class="ring-svg" viewBox="0 0 92 92">
+      <circle cx="46" cy="46" r="${r}" fill="none" stroke="var(--border)" stroke-width="8"/>
+      <circle cx="46" cy="46" r="${r}" fill="none" stroke="${color}" stroke-width="8" stroke-linecap="round"
+        stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}" transform="rotate(-90 46 46)"/>
+      <text x="46" y="44" text-anchor="middle" font-size="15" font-weight="800" fill="var(--text)">${esc(displayText)}</text>
+      <text x="46" y="60" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-muted)">${esc(pctText)} เป้า</text>
+    </svg>`;
+  }
+
+  // Render Summary View
+  function renderSummaryView() {
+    const period = state.summaryPeriod;
+    document.querySelectorAll('#periodSeg button').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.period === period);
+    });
+
+    document.getElementById('sumMonthWrap').style.display = period === 'month' ? 'block' : 'none';
+    document.getElementById('sumCustomWrap').style.display = period === 'custom' ? 'block' : 'none';
+
+    if (!state.summaryMonth) state.summaryMonth = getTodayStr().slice(0, 7);
+    if (!state.summaryFrom) {
+      const d = new Date();
+      d.setDate(d.getDate() - 30);
+      state.summaryFrom = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    if (!state.summaryTo) state.summaryTo = getTodayStr();
+
+    document.getElementById('sumMonthPicker').value = state.summaryMonth;
+    document.getElementById('sumDateFrom').value = state.summaryFrom;
+    document.getElementById('sumDateTo').value = state.summaryTo;
+
+    let pText = 'ทั้งหมดที่บันทึก';
+    if (period === 'today') pText = 'วันนี้';
+    else if (period === '7d') pText = '7 วันล่าสุด';
+    else if (period === 'month') pText = `เดือน ${fmtMonthTh(state.summaryMonth)}`;
+    else if (period === 'custom') pText = `${fmtDateTh(state.summaryFrom)} – ${fmtDateTh(state.summaryTo)}`;
+    document.getElementById('sumPeriodLabel').textContent = `สรุปผลช่วง ${pText}`;
+
+    const list = getFilteredEntries(period).sort((a, b) => a.date.localeCompare(b.date));
+
+    let totalGross = 0, totalBase = 0, totalIncNet = 0, totalIncPaid = 0, totalIncWht = 0, totalIncPending = 0, totalFuel = 0, totalOther = 0, totalDepr = 0, totalDist = 0, totalMin = 0, totalJobs = 0;
+    const platMap = {};
+    const expMap = {};
+    const chartPoints = [];
+    let bestDay = null;
+    let farthestDay = null;
+
+    list.forEach(entry => {
+      const ev = evaluateEntry(entry, state.settings);
+      totalGross += ev.grossIncome;
+      totalBase += ev.baseIncome;
+      totalIncNet += ev.incentiveNet;
+      totalIncPaid += ev.incentivePaidNet;
+      totalIncWht += ev.incentiveWht;
+      totalIncPending += ev.incentivePendingNet;
+      totalFuel += ev.fuelCost;
+      totalOther += ev.otherExpenses;
+      totalDepr += ev.deprCost;
+      totalDist += ev.distance;
+      totalMin += ev.minutes;
+      totalJobs += ev.totalJobs;
+
+      (entry.incomes || []).forEach(i => {
+        const key = i.platformName;
+        if (!platMap[key]) platMap[key] = { name: key, color: i.color || '#64748B', amount: 0, jobs: 0 };
+        const inc = calcItemIncentive(i, (entry.settingsSnapshot || state.settings).incentiveWhtRate);
+        const addInc = (inc.gross > 0 && i.incentiveStatus === 'paid') ? inc.net : 0;
+        platMap[key].amount += num(i.amount) + addInc;
+        platMap[key].jobs += parseInt(i.jobs, 10) || 0;
+      });
+
+      (entry.expenses || []).forEach(ex => {
+        const catKey = ex.category || 'other';
+        expMap[catKey] = (expMap[catKey] || 0) + num(ex.amount);
+      });
+      if (ev.fuelEstimated) {
+        expMap['fuel'] = (expMap['fuel'] || 0) + ev.fuelCost;
+      }
+
+      if (!bestDay || ev.netProfit > bestDay.net) bestDay = { date: entry.date, net: ev.netProfit };
+      if (!farthestDay || ev.distance > farthestDay.dist) farthestDay = { date: entry.date, dist: ev.distance };
+
+      chartPoints.push({
+        date: entry.date,
+        label: entry.date.slice(8) + '/' + entry.date.slice(5, 7),
+        gross: ev.grossIncome,
+        cost: ev.totalAllCost,
+        net: ev.netProfit
+      });
+    });
+
+    const totalCash = totalFuel + totalOther;
+    const totalCost = totalCash + totalDepr;
+    const netProfit = totalGross - totalCost;
+    const totalHours = totalMin / 60;
+    const grossPerKm = totalDist > 0 ? totalGross / totalDist : 0;
+    const costPerKm = totalDist > 0 ? totalCost / totalDist : 0;
+    const netPerKm = totalDist > 0 ? netProfit / totalDist : 0;
+    const grossPerHr = totalHours > 0 ? totalGross / totalHours : 0;
+    const netPerHr = totalHours > 0 ? netProfit / totalHours : 0;
+
+    // Verdict
+    const sv = document.getElementById('sumVerdict');
+    let vClass = 'idle', vTitle = 'ยังไม่มีข้อมูลในช่วงนี้';
+    if (list.length > 0 && (totalGross > 0 || totalCost > 0)) {
+      if (netProfit < 0) { vClass = 'loss'; vTitle = 'ไม่คุ้ม (ขาดทุนสุทธิ)'; }
+      else {
+        const hitKm = totalDist > 0 ? netPerKm >= num(state.settings.targetNetPerKm) : true;
+        const hitHr = totalHours > 0 ? netPerHr >= num(state.settings.targetNetPerHour) : true;
+        if (hitKm && hitHr) { vClass = 'great'; vTitle = 'คุ้มมาก! เกินเป้าที่ตั้งไว้'; }
+        else if (hitKm || hitHr) { vClass = 'fair'; vTitle = 'พอใช้ / คุ้มปานกลาง'; }
+        else { vClass = 'low'; vTitle = 'ต่ำกว่าเป้าที่ตั้งไว้'; }
+      }
+    }
+    sv.className = `verdict-card ${vClass}`;
+    document.getElementById('sumTitle').textContent = vTitle;
+    document.getElementById('sumNet').textContent = fmtMoney(netProfit, 0);
+    document.getElementById('sumGrossPerKm').textContent = fmtMoney(grossPerKm, 2);
+    document.getElementById('sumCostPerKm').textContent = fmtMoney(costPerKm, 2);
+    document.getElementById('sumNetPerKm').textContent = fmtMoney(netPerKm, 2);
+    document.getElementById('sumNetPerHr').textContent = fmtMoney(netPerHr, 0);
+
+    // KPIs
+    document.getElementById('kpiGross').textContent = fmtMoney(totalGross, 0);
+    document.getElementById('kpiDays').textContent = totalIncNet > 0
+      ? `${list.length} วัน • ออเดอร์ ${fmtMoney(totalBase, 0)} + Inc เข้าแล้ว ${fmtMoney(totalIncPaid, 0)}${totalIncPending > 0 ? ` • ⏳ พักรอ ${fmtMoney(totalIncPending, 0)}` : ' • ✅ ครบแล้ว'}`
+      : `${list.length} วันทำงาน • ${totalJobs} ออเดอร์`;
+    document.getElementById('kpiTotalCost').textContent = fmtMoney(totalCost, 0);
+    document.getElementById('kpiCostSplit').textContent = `รายจ่าย ${fmtMoney(totalCash, 0)} • เสื่อม ${fmtMoney(totalDepr, 0)}`;
+    document.getElementById('kpiDist').textContent = `${totalDist.toFixed(1)} กม.`;
+    document.getElementById('kpiAvgDist').textContent = `เฉลี่ย ${(list.length ? totalDist / list.length : 0).toFixed(1)} กม./วัน`;
+    document.getElementById('kpiHours').textContent = `${totalHours.toFixed(1)} ชม.`;
+    document.getElementById('kpiGrossHr').textContent = `รายได้ ${fmtMoney(grossPerHr, 0)}/ชม.`;
+    const avgPerOrder = totalJobs > 0 ? totalGross / totalJobs : 0;
+    const basePerOrder = totalJobs > 0 ? totalBase / totalJobs : 0;
+    const netPerOrder = totalJobs > 0 ? netProfit / totalJobs : 0;
+    document.getElementById('kpiAvgOrder').textContent = fmtMoney(avgPerOrder, 2);
+    document.getElementById('kpiAvgOrderSub').textContent = totalJobs > 0 ? `จากทั้งหมด ${totalJobs} ออเดอร์` : 'ยังไม่ได้ระบุจำนวนออเดอร์';
+    const netOrderEl = document.getElementById('kpiNetOrder');
+    netOrderEl.textContent = fmtMoney(netPerOrder, 2);
+    netOrderEl.style.color = netPerOrder >= 0 ? 'var(--ok)' : 'var(--danger)';
+    document.getElementById('kpiBaseOrderSub').textContent = `เฉพาะค่าออเดอร์ ${fmtMoney(basePerOrder, 2)}/ออเดอร์`;
+
+    // Progress Rings & extra useful KPIs
+    const targetKm = num(state.settings.targetNetPerKm);
+    const targetHr = num(state.settings.targetNetPerHour);
+    const kmColor = netPerKm >= targetKm ? '#06C755' : (netPerKm >= 0 ? '#F59E0B' : '#DC2626');
+    const hrColor = netPerHr >= targetHr ? '#06C755' : (netPerHr >= 0 ? '#F59E0B' : '#DC2626');
+    document.getElementById('sumRingKm').innerHTML = buildProgressRingSvg(netPerKm, targetKm, kmColor, fmtMoney(netPerKm, 1));
+    document.getElementById('sumRingKmSub').textContent = `เป้า ${fmtMoney(targetKm, 0)}/กม.`;
+    document.getElementById('sumRingHr').innerHTML = buildProgressRingSvg(netPerHr, targetHr, hrColor, fmtMoney(netPerHr, 0));
+    document.getElementById('sumRingHrSub').textContent = `เป้า ${fmtMoney(targetHr, 0)}/ชม.`;
+
+    const costRatio = totalGross > 0 ? (totalCost / totalGross) * 100 : 0;
+    const avgDayNet = list.length > 0 ? netProfit / list.length : 0;
+    document.getElementById('kpiCostRatio').textContent = `${costRatio.toFixed(1)}%`;
+    document.getElementById('kpiAvgDaySub').textContent = `เฉลี่ยต่อวัน ${fmtMoney(avgDayNet, 0)}`;
+    const pendEl = document.getElementById('kpiPendingAmt');
+    pendEl.textContent = fmtMoney(totalIncPending, 0);
+    pendEl.style.color = totalIncPending > 0 ? 'var(--warn)' : 'var(--ok)';
+
+    // SVG Chart (last 10 points)
+    const chartData = chartPoints.slice(-10);
+    document.getElementById('chartCountChip').textContent = `${chartData.length} วัน`;
+    const chartBox = document.getElementById('svgChartBox');
+    if (chartData.length === 0) {
+      chartBox.innerHTML = `<div class="empty-hint">บันทึกงานอย่างน้อย 1 วัน หรือกด "ลองข้อมูลตัวอย่าง" ในหน้าประวัติ เพื่อดูกราฟ</div>`;
+    } else {
+      const maxVal = Math.max(100, ...chartData.map(c => Math.max(c.gross, c.cost, Math.abs(c.net))));
+      const svgW = Math.max(320, chartData.length * 52);
+      const svgH = 190;
+      const baseLine = 152;
+      const maxH = 124;
+
+      const bars = chartData.map((c, idx) => {
+        const gx = 16 + idx * 50;
+        const gH = Math.max(2, (c.gross / maxVal) * maxH);
+        const cH = Math.max(2, (c.cost / maxVal) * maxH);
+        const nVal = Math.max(0, c.net);
+        const nH = c.net > 0 ? Math.max(2, (nVal / maxVal) * maxH) : 2;
+        const nColor = c.net >= 0 ? '#06C755' : '#DC2626';
+        return `
+          <rect x="${gx}" y="${baseLine - gH}" width="11" height="${gH}" rx="3" fill="#0EA5E9"/>
+          <rect x="${gx + 13}" y="${baseLine - cH}" width="11" height="${cH}" rx="3" fill="#F97316"/>
+          <rect x="${gx + 26}" y="${baseLine - nH}" width="11" height="${nH}" rx="3" fill="${nColor}"/>
+          <text x="${gx + 18}" y="${baseLine + 16}" font-size="10" fill="#64748B" text-anchor="middle" font-weight="600">${esc(c.label)}</text>
+          <text x="${gx + 18}" y="${baseLine - Math.max(gH, cH, nH) - 5}" font-size="9" fill="#64748B" text-anchor="middle">${Math.round(c.net)}</text>
+        `;
+      }).join('');
+
+      chartBox.innerHTML = `
+        <div style="display:flex; gap:12px; font-size:11.5px; color:var(--text-muted); margin-bottom:6px; font-weight:600;">
+          <span><i style="display:inline-block;width:9px;height:9px;background:#0EA5E9;border-radius:2px;margin-right:4px;"></i>รายได้</span>
+          <span><i style="display:inline-block;width:9px;height:9px;background:#F97316;border-radius:2px;margin-right:4px;"></i>ต้นทุนรวม</span>
+          <span><i style="display:inline-block;width:9px;height:9px;background:#06C755;border-radius:2px;margin-right:4px;"></i>หลังหักต้นทุน</span>
+        </div>
+        <svg viewBox="0 0 ${svgW} ${svgH}" width="100%" style="min-width:${Math.min(svgW, 320)}px; height:auto; display:block;">
+          <line x1="8" y1="${baseLine}" x2="${svgW - 8}" y2="${baseLine}" stroke="#CBD5E1" stroke-width="1"/>
+          ${bars}
+        </svg>
+      `;
+    }
+
+    // Platform Breakdown
+    const platEl = document.getElementById('platBreakdown');
+    const plats = Object.values(platMap).sort((a, b) => b.amount - a.amount);
+    const sumDonutBox = document.getElementById('sumDonutBox');
+    const sumInsEl = document.getElementById('sumInsights');
+    if (plats.length === 0) {
+      sumDonutBox.innerHTML = '';
+      platEl.innerHTML = `<div class="empty-hint">ยังไม่มีข้อมูลรายได้ตามค่าย</div>`;
+    } else {
+      const r = 46, c = 2 * Math.PI * r;
+      let acc = 0;
+      const segs = plats.filter(p => p.amount > 0).map(p => {
+        const frac = totalGross > 0 ? p.amount / totalGross : 0;
+        const len = frac * c;
+        const dashOffset = -acc;
+        acc += len;
+        return `<circle cx="60" cy="60" r="${r}" fill="none" stroke="${p.color}" stroke-width="18"
+          stroke-dasharray="${len.toFixed(2)} ${c.toFixed(2)}" stroke-dashoffset="${dashOffset.toFixed(2)}" transform="rotate(-90 60 60)"/>`;
+      }).join('');
+      sumDonutBox.innerHTML = `<div style="display:flex; justify-content:center;">
+        <svg width="124" height="124" viewBox="0 0 120 120">
+          ${segs}
+          <text x="60" y="57" text-anchor="middle" font-size="10" fill="var(--text-muted)" font-weight="600">รายได้รวม</text>
+          <text x="60" y="72" text-anchor="middle" font-size="13" fill="var(--text)" font-weight="800">${fmtMoney(totalGross, 0)}</text>
+        </svg>
+      </div>`;
+      platEl.innerHTML = plats.map(p => {
+        const pct = totalGross > 0 ? (p.amount / totalGross) * 100 : 0;
+        return `
+          <div class="bar-row">
+            <div class="bar-head">
+              <span style="display:flex; align-items:center; gap:7px;">
+                <span class="plat-swatch" style="background:${p.color}; width:11px; height:11px; border-radius:3px;"></span>
+                ${esc(p.name)} ${p.jobs ? `<span style="color:var(--text-muted);font-weight:500;">(${p.jobs} ออเดอร์ • ${fmtMoney(p.amount / p.jobs, 0)}/ออเดอร์)</span>` : ''}
+              </span>
+              <span>${fmtMoney(p.amount, 0)} <span style="color:var(--text-muted);font-weight:500;">(${pct.toFixed(0)}%)</span></span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:${pct.toFixed(1)}%; background:${p.color};"></div></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Highlights & Insights
+    if (list.length === 0) {
+      sumInsEl.innerHTML = `<div class="empty-hint">ยังไม่มีข้อมูลสำหรับสรุปสถิติเด่น</div>`;
+    } else {
+      const topPlat = plats[0];
+      sumInsEl.innerHTML = `
+        <div class="insight-row"><span class="ik">🏆 วันที่รายได้ดีที่สุด</span><span class="iv" style="color:var(--ok);">${bestDay ? `${fmtDateTh(bestDay.date)} (${fmtMoney(bestDay.net, 0)})` : '-'}</span></div>
+        <div class="insight-row"><span class="ik">🛵 วันที่ระยะทางไกลสุด</span><span class="iv">${farthestDay ? `${fmtDateTh(farthestDay.date)} (${farthestDay.dist.toFixed(1)} กม.)` : '-'}</span></div>
+        <div class="insight-row"><span class="ik">⭐ ค่ายทำรายได้อันดับ 1</span><span class="iv">${topPlat ? `<span style="color:${topPlat.color};">${esc(topPlat.name)}</span> (${fmtMoney(topPlat.amount, 0)})` : '-'}</span></div>
+      `;
+    }
+
+    // Expense Breakdown
+    const expEl = document.getElementById('expBreakdown');
+    const expItems = Object.entries(expMap).map(([k, amt]) => ({
+      label: (EXPENSE_CATS[k] ? EXPENSE_CATS[k].icon + ' ' + EXPENSE_CATS[k].label : k),
+      color: EXPENSE_CATS[k] ? EXPENSE_CATS[k].color : '#64748B',
+      amount: amt
+    }));
+    if (totalDepr > 0) {
+      expItems.push({ label: '🛠️ ค่าเสื่อมสภาพ (คำนวณอัตโนมัติ)', color: '#475569', amount: totalDepr });
+    }
+    expItems.sort((a, b) => b.amount - a.amount);
+
+    if (expItems.length === 0) {
+      expEl.innerHTML = `<div class="empty-hint">ยังไม่มีข้อมูลรายจ่าย</div>`;
+    } else {
+      expEl.innerHTML = expItems.map(it => {
+        const pct = totalCost > 0 ? (it.amount / totalCost) * 100 : 0;
+        return `
+          <div class="bar-row">
+            <div class="bar-head">
+              <span>${esc(it.label)}</span>
+              <span>${fmtMoney(it.amount, 0)} <span style="color:var(--text-muted);font-weight:500;">(${pct.toFixed(0)}%)</span></span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:${pct.toFixed(1)}%; background:${it.color};"></div></div>
+          </div>
+        `;
+      }).join('');
+    }
+  }
+
+  // Render History View
+  function renderHistoryView() {
+    const q = (document.getElementById('histSearch').value || '').trim().toLowerCase();
+    const sorted = state.entries.slice().sort((a, b) => b.date.localeCompare(a.date));
+    const filtered = !q ? sorted : sorted.filter(e => {
+      const hay = [
+        e.date,
+        fmtDateTh(e.date),
+        e.note || '',
+        ...(e.incomes || []).map(i => i.platformName),
+        ...(e.expenses || []).map(x => x.note || '')
+      ].join(' ').toLowerCase();
+      return hay.includes(q);
+    });
+
+    const el = document.getElementById('historyList');
+    if (filtered.length === 0) {
+      el.innerHTML = `<div class="card"><div class="empty-hint" style="margin:0; border:none;">ยังไม่มีประวัติที่บันทึกไว้<br>กดบันทึกจากหน้า "บันทึก" หรือกดปุ่ม "ลองข้อมูลตัวอย่าง" ด้านบน</div></div>`;
+      return;
+    }
+
+    el.innerHTML = filtered.map(e => {
+      const ev = evaluateEntry(e, state.settings);
+      const chipCls = ev.verdict.level === 'great' ? 'ok' : (ev.verdict.level === 'loss' ? 'danger' : 'warn');
+      const platBadges = [];
+      const seen = {};
+      (e.incomes || []).forEach(i => {
+        if (!seen[i.platformName]) {
+          seen[i.platformName] = true;
+          platBadges.push(`<span class="plat-mini" style="background:${i.color}; color:${i.text || '#FFFFFF'};">${esc(i.platformName)}</span>`);
+        }
+      });
+
+      return `
+        <div class="hist-card">
+          <div class="hist-top">
+            <div>
+              <div class="hist-date">${fmtDateTh(e.date)}</div>
+              <div style="font-size:11.5px; color:var(--text-muted);">
+                ${e.startTime && e.endTime ? `${e.startTime}–${e.endTime} (${formatDuration(ev.minutes)})` : formatDuration(ev.minutes)}
+                ${ev.distInfo.rolledOver ? ' • 🔄 วนรอบ 1,000 กม.' : ''}
+                ${ev.incentivePaidNet > 0 ? ` • 🎁 Inc เข้าแล้ว ${fmtMoney(ev.incentivePaidNet, 0)}` : ''}${ev.incentivePendingNet > 0 ? ` • ⏳ พักรอ ${fmtMoney(ev.incentivePendingNet, 0)}` : ''}
+              </div>
+            </div>
+            <div style="text-align:right; flex-shrink:0;">
+              <div style="font-size:10px; font-weight:600; color:var(--text-muted); margin-bottom:2px;">รายได้หลังหักต้นทุน</div>
+              <span class="chip ${chipCls}" style="font-size:13px;">${ev.netProfit >= 0 ? '+' : ''}${fmtMoney(ev.netProfit, 0)}</span>
+            </div>
+          </div>
+          <div class="hist-stats">
+            <div><div class="lbl">รายได้</div><div class="val" style="color:var(--ok);">${fmtMoney(ev.grossIncome, 0)}</div></div>
+            <div><div class="lbl">ต้นทุนรวม</div><div class="val" style="color:var(--danger);">${fmtMoney(ev.totalAllCost, 0)}</div></div>
+            <div><div class="lbl">ระยะทาง</div><div class="val">${ev.distance.toFixed(1)} กม.</div></div>
+            <div><div class="lbl">หักต้นทุน/กม.</div><div class="val">${fmtMoney(ev.netPerKm, 2)}</div></div>
+          </div>
+          ${(() => {
+            const incItems = (e.incomes || []).filter(i => num(i.incentiveGross) > 0);
+            if (incItems.length === 0) return '';
+            const pills = incItems.map(i => {
+              const inc = calcItemIncentive(i, (e.settingsSnapshot || state.settings).incentiveWhtRate);
+              const stKey = i.incentiveStatus === 'paid' ? 'paid' : 'pending';
+              const stLbl = stKey === 'paid' ? '✅ เข้าแล้ว' : '⏳ รอเงินเข้า';
+              return `<button type="button" class="inc-status-btn ${stKey}" data-toggle-hist-inc="${e.id}:${i.id}">${esc(i.platformName)} ${fmtMoney(inc.net, 0)} • ${stLbl}</button>`;
+            }).join('');
+            return `<div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:7px;">
+              <span style="font-size:11px; color:var(--text-muted); font-weight:700;">สถานะ Incentive:</span>${pills}
+            </div>`;
+          })()}
+          ${e.note ? `<div style="font-size:12px; color:var(--text-muted); margin-top:7px;">📝 ${esc(e.note)}</div>` : ''}
+          ${(() => {
+            const snap = e.settingsSnapshot || state.settings;
+            const isOld = snapshotsDiffer(snap, state.settings);
+            const fuelLbl = snap.fuelMode === 'auto' ? `น้ำมันประมาณ ${num(snap.kmPerLiter)} กม./ล.` : 'น้ำมันกรอกจริง';
+            return `<div style="font-size:11px; color:var(--text-muted); margin-top:7px; padding:6px 8px; border-radius:8px; background:var(--surface-2); border:1px solid var(--border); line-height:1.45;">
+              ${isOld ? `<span class="chip warn" style="font-size:10px; padding:1px 6px; margin-right:4px;">เรทเดิม ณ วันที่บันทึก</span>` : `<span style="font-weight:700;">เรท ณ วันบันทึก:</span> `}
+              เสื่อม ${fmtMoney(snap.depreciationRate, 2)}/กม. • ภาษี Inc ${num(snap.incentiveWhtRate)}% • เป้า ${fmtMoney(snap.targetNetPerKm, 0)}/กม., ${fmtMoney(snap.targetNetPerHour, 0)}/ชม. • ไมล์ ${Number(snap.maxTrip).toLocaleString('th-TH')} กม. • ${fuelLbl}
+            </div>`;
+          })()}
+          <div class="hist-tags">
+            <div class="plat-mini-group">${platBadges.join('')}</div>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn btn-outline btn-sm" data-edit-id="${e.id}">แก้ไข</button>
+              <button type="button" class="btn btn-danger btn-sm" data-del-id="${e.id}">ลบ</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // Render Settings View
+  function renderSettingsView() {
+    const s = state.settings;
+    document.getElementById('setDeprRate').value = s.depreciationRate;
+    document.getElementById('setMaxTrip').value = s.maxTrip;
+    document.getElementById('setTargetKm').value = s.targetNetPerKm;
+    document.getElementById('setTargetHr').value = s.targetNetPerHour;
+    document.getElementById('setIncentiveWht').value = s.incentiveWhtRate !== undefined ? s.incentiveWhtRate : 3;
+    document.getElementById('setFuelMode').value = s.fuelMode;
+    document.getElementById('setKmPerLiter').value = s.kmPerLiter;
+    document.getElementById('setFuelPrice').value = s.fuelPrice;
+    applyThemeUI();
+    renderSettingsHistory();
+  }
+
+  function renderSettingsHistory() {
+    const countEl = document.getElementById('settingsHistoryCount');
+    const lastEl = document.getElementById('settingsLastUpdated');
+    const listEl = document.getElementById('settingsHistoryList');
+    if (!listEl) return;
+    const hist = Array.isArray(state.settingsHistory) ? state.settingsHistory : [];
+    countEl.textContent = `${hist.length} ครั้ง`;
+    if (state.settingsUpdatedAt) {
+      lastEl.innerHTML = `แก้ไขล่าสุด: <strong style="color:var(--text);">${esc(fmtDateTimeTh(state.settingsUpdatedAt))}</strong>`;
+    } else {
+      lastEl.textContent = 'ยังไม่มีประวัติการแก้ไขการตั้งค่า';
+    }
+    if (hist.length === 0) {
+      listEl.innerHTML = `<div class="empty-hint" style="margin:0;">เมื่อมีการแก้ไขและกดบันทึกการตั้งค่า ระบบจะเก็บวันเวลาและค่าเดิมก่อนแก้ไขไว้ที่นี่ (ไม่มีผลกับข้อมูลรายได้เก่า)</div>`;
+      return;
+    }
+    listEl.innerHTML = hist.slice(0, 20).map((rec, idx) => `
+      <div style="padding:9px 11px; border-radius:10px; background:var(--surface-2); border:1px solid var(--border); font-size:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:5px;">
+          <strong style="color:var(--text);">${idx === 0 ? 'ล่าสุด • ' : ''}${esc(fmtDateTimeTh(rec.updatedAt))}</strong>
+          <span class="chip" style="font-size:10px; padding:1px 6px;">${rec.changes.length} รายการ</span>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:3px; color:var(--text-muted);">
+          ${rec.changes.map(c => `<div>• ${esc(c.label)}: <span style="text-decoration:line-through; color:var(--danger);">${esc(c.oldVal)}</span> → <strong style="color:var(--ok);">${esc(c.newVal)}</strong></div>`).join('')}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function switchTab(tab) {
+    state.activeTab = tab;
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.getElementById(`view-${tab}`).classList.add('active');
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+    if (tab === 'log') renderLogView();
+    if (tab === 'summary') renderSummaryView();
+    if (tab === 'history') renderHistoryView();
+    if (tab === 'settings') renderSettingsView();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  // Export CSV / TSV
+  function buildRows() {
+    const header = [
+      'วันที่', 'ไมล์เริ่ม', 'ไมล์จบ', 'ระยะทาง(กม.)', 'วนรอบไมล์',
+      'เวลาเริ่ม', 'เวลาจบ', 'ชม.ทำงาน', 'รายได้รอบวิ่ง(บาท)', 'Incentiveก่อนหักภาษี(บาท)',
+      'ภาษีณที่จ่าย(บาท)', 'Incentiveสุทธิ(บาท)', 'สถานะIncentive', 'รายได้รวมสุทธิ(บาท)', 'ค่าน้ำมัน(บาท)',
+      'รายจ่ายอื่นๆ(บาท)', 'ค่าเสื่อม(บาท)', 'รายได้หลังหักต้นทุน(บาท)',
+      'รายได้/กม.', 'รายได้/กม.(หักต้นทุน)', 'รายได้/ชม.(หักต้นทุน)', 'สรุปผล', 'ค่ายที่วิ่ง', 'โน้ต'
+    ];
+    const rows = [header];
+    const sorted = state.entries.slice().sort((a, b) => b.date.localeCompare(a.date));
+    sorted.forEach(e => {
+      const ev = evaluateEntry(e, state.settings);
+      const plats = Array.from(new Set((e.incomes || []).map(i => i.platformName))).join(' + ');
+      rows.push([
+        e.date,
+        e.startOdo,
+        e.endOdo,
+        ev.distance.toFixed(1),
+        ev.distInfo.rolledOver ? 'ใช่' : 'ไม่',
+        e.startTime || '',
+        e.endTime || '',
+        ev.hours.toFixed(2),
+        ev.baseIncome.toFixed(2),
+        ev.incentiveGross.toFixed(2),
+        ev.incentiveWht.toFixed(2),
+        ev.incentiveNet.toFixed(2),
+        ev.incentiveGross > 0 ? (ev.incentivePendingNet > 0 ? 'รอเงินเข้า' : 'เข้าแล้ว') : '-',
+        ev.grossIncome.toFixed(2),
+        ev.fuelCost.toFixed(2),
+        ev.otherExpenses.toFixed(2),
+        ev.deprCost.toFixed(2),
+        ev.netProfit.toFixed(2),
+        ev.grossPerKm.toFixed(2),
+        ev.netPerKm.toFixed(2),
+        ev.netPerHr.toFixed(2),
+        ev.verdict.title,
+        plats,
+        (e.note || '').replace(/[\r\n\t]+/g, ' ')
+      ]);
+    });
+    return rows;
+  }
+
+  function copyTsvToClipboard() {
+    if (state.entries.length === 0) {
+      showToast('ยังไม่มีข้อมูลสำหรับคัดลอก');
+      return;
+    }
+    const tsv = buildRows().map(r => r.join('\t')).join('\n');
+    const fallback = () => {
+      const ta = document.createElement('textarea');
+      ta.value = tsv;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('คัดลอกแล้ว! ไปกดวางใน Google Sheets ได้เลย');
+      } catch (err) {
+        showToast('คัดลอกไม่สำเร็จ กรุณาใช้ปุ่มโหลดไฟล์ CSV');
+      }
+      document.body.removeChild(ta);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(tsv)
+        .then(() => showToast('คัดลอกแล้ว! ไปกดวางใน Google Sheets ได้เลย'))
+        .catch(fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  function downloadFile(content, filename, mime) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function exportCsv() {
+    if (state.entries.length === 0) {
+      showToast('ยังไม่มีข้อมูลสำหรับส่งออก');
+      return;
+    }
+    const csv = '\uFEFF' + buildRows().map(row =>
+      row.map(cell => `"${String(cell == null ? '' : cell).replace(/"/g, '""')}"`).join(',')
+    ).join('\r\n');
+    downloadFile(csv, `delivery_record_${getTodayStr()}.csv`, 'text/csv;charset=utf-8;');
+    showToast('ดาวน์โหลดไฟล์ CSV เรียบร้อย');
+  }
+
+  function loadDemoData() {
+    openConfirm(
+      'โหลดข้อมูลตัวอย่าง 5 วัน?',
+      'ระบบจะเพิ่มข้อมูลจำลอง 5 วันย้อนหลัง (รวมเคสไมล์วนรอบ 899 → 15 กม.) เพื่อลองดูกราฟและรายงาน คุณสามารถลบภายหลังได้',
+      () => {
+        const today = new Date();
+        const mkDate = offset => {
+          const d = new Date(today);
+          d.setDate(d.getDate() - offset);
+          return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        };
+        const samples = [
+          {
+            id: uid(), date: mkDate(4), startOdo: '642', endOdo: '758', extraLoops: 0,
+            startTime: '09:00', endTime: '17:30',
+            incomes: [
+              { id: uid(), platformId: 'lineman', platformName: 'LINE MAN', color: '#06C755', text: '#FFFFFF', amount: 680, jobs: 15 },
+              { id: uid(), platformId: 'grab', platformName: 'Grab', color: '#00B14F', text: '#FFFFFF', amount: 420, jobs: 9 }
+            ],
+            expenses: [
+              { id: uid(), category: 'fuel', amount: 110, note: 'แก๊สโซฮอล์ 95' },
+              { id: uid(), category: 'food', amount: 65, note: 'ข้าวกระเพรา' },
+              { id: uid(), category: 'drink', amount: 25, note: 'น้ำเปล่า+กาแฟ' }
+            ],
+            note: 'ข้อมูลตัวอย่าง: อากาศดี วิ่งโซนบางพลี'
+          },
+          {
+            id: uid(), date: mkDate(3), startOdo: '758', endOdo: '899', extraLoops: 0,
+            startTime: '10:00', endTime: '19:00',
+            incomes: [
+              { id: uid(), platformId: 'shopeefood', platformName: 'ShopeeFood', color: '#EE4D2D', text: '#FFFFFF', amount: 510, jobs: 12 },
+              { id: uid(), platformId: 'lalamove', platformName: 'Lalamove', color: '#F26722', text: '#FFFFFF', amount: 590, jobs: 4 }
+            ],
+            expenses: [
+              { id: uid(), category: 'fuel', amount: 130, note: 'เติมเต็มถัง' },
+              { id: uid(), category: 'food', amount: 70, note: 'ก๋วยเตี๋ยว' },
+              { id: uid(), category: 'toll_park', amount: 20, note: 'ค่าจอดรถ' }
+            ],
+            note: 'ข้อมูลตัวอย่าง: ได้งานส่งพัสดุ Lalamove ยาวๆ'
+          },
+          {
+            id: uid(), date: mkDate(2), startOdo: '899', endOdo: '15', extraLoops: 0,
+            startTime: '08:30', endTime: '16:30',
+            incomes: [
+              { id: uid(), platformId: 'lineman', platformName: 'LINE MAN', color: '#06C755', text: '#FFFFFF', amount: 520, jobs: 11 },
+              { id: uid(), platformId: 'robinhood', platformName: 'Robinhood', color: '#7A1FA2', text: '#FFFFFF', amount: 340, jobs: 7 }
+            ],
+            expenses: [
+              { id: uid(), category: 'fuel', amount: 100, note: 'น้ำมัน' },
+              { id: uid(), category: 'food', amount: 60, note: 'ข้าวแกง' },
+              { id: uid(), category: 'drink', amount: 20, note: 'น้ำดื่ม' }
+            ],
+            note: 'ข้อมูลตัวอย่าง: ไมล์วนรอบ 899 → 15 = 116 กม.'
+          },
+          {
+            id: uid(), date: mkDate(1), startOdo: '15', endOdo: '105', extraLoops: 0,
+            startTime: '17:00', endTime: '22:00',
+            incomes: [
+              { id: uid(), platformId: 'grab', platformName: 'Grab', color: '#00B14F', text: '#FFFFFF', amount: 380, jobs: 8 },
+              { id: uid(), platformId: 'bolt', platformName: 'Bolt', color: '#34D186', text: '#052E16', amount: 260, jobs: 4 }
+            ],
+            expenses: [
+              { id: uid(), category: 'fuel', amount: 85, note: 'น้ำมัน' },
+              { id: uid(), category: 'food', amount: 55, note: 'ข้าวต้ม' }
+            ],
+            note: 'ข้อมูลตัวอย่าง: กะเย็น ฝนปรอยๆ'
+          },
+          {
+            id: uid(), date: mkDate(0), startOdo: '105', endOdo: '220', extraLoops: 0,
+            startTime: '09:30', endTime: '18:00',
+            incomes: [
+              { id: uid(), platformId: 'lineman', platformName: 'LINE MAN', color: '#06C755', text: '#FFFFFF', amount: 740, jobs: 16 },
+              { id: uid(), platformId: 'skootar', platformName: 'SKOOTAR', color: '#1565C0', text: '#FFFFFF', amount: 480, jobs: 3 }
+            ],
+            expenses: [
+              { id: uid(), category: 'fuel', amount: 120, note: 'น้ำมัน' },
+              { id: uid(), category: 'food', amount: 65, note: 'ข้าวหมูแดง' },
+              { id: uid(), category: 'drink', amount: 30, note: 'ชามะนาว' }
+            ],
+            note: 'ข้อมูลตัวอย่าง: งานเอกสาร+อาหารคุ้มมาก'
+          }
+        ];
+
+        const existingDates = new Set(state.entries.map(e => e.date));
+        samples.forEach(s => {
+          if (!existingDates.has(s.date)) state.entries.push(s);
+        });
+        saveState();
+        renderHistoryView();
+        renderSummaryView();
+        showToast('เพิ่มข้อมูลตัวอย่างเรียบร้อยแล้ว');
+      }
+    );
+  }
+
+  // Event Binding
+  function bindEvents() {
+    // Brand logo click -> go back to home tab
+    const brandBtn = document.getElementById('brandHomeBtn');
+    brandBtn.addEventListener('click', () => switchTab('log'));
+    brandBtn.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        switchTab('log');
+      }
+    });
+
+    // Bottom nav
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // Pending Incentive KPI card shortcut -> go to History
+    document.getElementById('sumPendingBox').addEventListener('click', () => {
+      switchTab('history');
+    });
+
+    // Period segmented control
+    document.querySelectorAll('#periodSeg button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.summaryPeriod = btn.dataset.period;
+        renderSummaryView();
+      });
+    });
+
+    // Draft live inputs
+    document.getElementById('checkinActionBtn').addEventListener('click', e => {
+      const mode = e.currentTarget.dataset.mode;
+      const nowTime = getNowTimeHHMM();
+      if (mode === 'start') {
+        state.draft.date = getTodayStr();
+        state.draft.startTime = nowTime;
+        clearFieldError('startTime', 'errStartTime');
+        checkClearOdoTimeCardError();
+        saveState();
+        renderLogView();
+        showToast(`ลงเวลาออกบ้าน ${nowTime} น. แล้ว (บันทึกร่างอัตโนมัติ)`);
+      } else if (mode === 'stop') {
+        state.draft.endTime = nowTime;
+        clearFieldError('endTime', 'errEndTime');
+        checkClearOdoTimeCardError();
+        saveState();
+        renderLogView();
+        showToast(`ลงเวลากลับถึงบ้าน ${nowTime} น. แล้ว`);
+      }
+    });
+    document.getElementById('entryDate').addEventListener('change', e => {
+      state.draft.date = e.target.value || getTodayStr();
+      saveState();
+      updateCheckinBar();
+    });
+    document.getElementById('startOdo').addEventListener('input', e => {
+      state.draft.startOdo = e.target.value;
+      if (e.target.value !== '') clearFieldError('startOdo', 'errStartOdo');
+      checkClearOdoTimeCardError();
+      saveState();
+      renderLogView();
+    });
+    document.getElementById('endOdo').addEventListener('input', e => {
+      state.draft.endOdo = e.target.value;
+      if (e.target.value !== '') clearFieldError('endOdo', 'errEndOdo');
+      checkClearOdoTimeCardError();
+      saveState();
+      renderLogView();
+    });
+    document.getElementById('sumMonthPicker').addEventListener('change', e => {
+      state.summaryMonth = e.target.value || getTodayStr().slice(0, 7);
+      renderSummaryView();
+    });
+    document.getElementById('sumDateFrom').addEventListener('change', e => {
+      state.summaryFrom = e.target.value;
+      renderSummaryView();
+    });
+    document.getElementById('sumDateTo').addEventListener('change', e => {
+      state.summaryTo = e.target.value;
+      renderSummaryView();
+    });
+    document.getElementById('startTime').addEventListener('input', e => {
+      state.draft.startTime = e.target.value;
+      if (e.target.value) clearFieldError('startTime', 'errStartTime');
+      checkClearOdoTimeCardError();
+      saveState();
+      renderLogView();
+    });
+    document.getElementById('endTime').addEventListener('input', e => {
+      state.draft.endTime = e.target.value;
+      if (e.target.value) clearFieldError('endTime', 'errEndTime');
+      checkClearOdoTimeCardError();
+      saveState();
+      renderLogView();
+    });
+    document.getElementById('incAmount').addEventListener('input', e => {
+      if (num(e.target.value) > 0) clearFieldError('incAmount', 'errIncAmount');
+    });
+    document.getElementById('incJobs').addEventListener('input', e => {
+      if ((parseInt(e.target.value, 10) || 0) > 0) clearFieldError('incJobs', 'errIncJobs');
+    });
+    document.getElementById('expAmount').addEventListener('input', e => {
+      if (num(e.target.value) > 0) clearFieldError('expAmount', 'errExpAmount');
+    });
+    document.getElementById('shiftNote').addEventListener('input', e => {
+      state.draft.note = e.target.value;
+      saveState();
+    });
+
+    // Platform grid click (delegated)
+    document.getElementById('primaryPlatGrid').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-plat]');
+      if (!btn) return;
+      const pid = btn.dataset.plat;
+      if (pid === '__other__') {
+        state.isOtherOpen = !state.isOtherOpen;
+        if (state.isOtherOpen && PRIMARY_PLATFORMS.some(p => p.id === state.selectedPlatId)) {
+          document.getElementById('platDropMenu').classList.add('open');
+        }
+      } else {
+        state.selectedPlatId = pid;
+        state.isOtherOpen = false;
+        document.getElementById('platDropMenu').classList.remove('open');
+      }
+      renderPlatformSelector();
+    });
+
+    // Dropdown toggle
+    document.getElementById('platDropTrigger').addEventListener('click', () => {
+      document.getElementById('platDropMenu').classList.toggle('open');
+    });
+
+    // Dropdown option select
+    document.getElementById('platDropMenu').addEventListener('click', e => {
+      const opt = e.target.closest('button[data-opt-plat]');
+      if (!opt) return;
+      state.selectedPlatId = opt.dataset.optPlat;
+      state.isOtherOpen = true;
+      document.getElementById('platDropMenu').classList.remove('open');
+      renderPlatformSelector();
+    });
+
+    document.getElementById('customPlatName').addEventListener('input', () => {
+      renderPlatformSelector();
+    });
+
+    // Incentive live preview input & WHT toggle switch
+    document.getElementById('incIncentive').addEventListener('input', updateIncentivePreview);
+    document.getElementById('incApplyWht').addEventListener('change', () => {
+      const activeSettings = state.draft.settingsSnapshot || state.settings;
+      const rate = num(activeSettings.incentiveWhtRate);
+      const on = document.getElementById('incApplyWht').checked;
+      document.getElementById('incWhtSwitchLabel').textContent = on
+        ? `หักภาษี ณ ที่จ่าย ${rate}%`
+        : 'ไม่หักภาษีซ้ำ (ยอดสุทธิแล้ว)';
+      document.getElementById('incWhtBadge').textContent = on
+        ? `หักภาษี ${rate}%`
+        : 'ยอดสุทธิแล้ว';
+      updateIncentivePreview();
+    });
+
+    // Add Income
+    document.getElementById('addIncomeBtn').addEventListener('click', () => {
+      const amtInput = document.getElementById('incAmount');
+      const jobsInput = document.getElementById('incJobs');
+      const incInput = document.getElementById('incIncentive');
+      const amt = num(amtInput.value);
+      const jobsVal = parseInt(jobsInput.value, 10) || 0;
+      const incGross = num(incInput.value);
+      let incHasErr = false;
+      if (amt <= 0) {
+        setFieldError(
+          'incAmount',
+          'errIncAmount',
+          incGross > 0
+            ? 'ต้องกรอกยอดรายได้รอบวิ่งก่อน (เพิ่ม Incentive เดี่ยวๆ ไม่ได้)'
+            : 'กรุณากรอกยอดรายได้รอบวิ่งมากกว่า 0 บาท'
+        );
+        incHasErr = true;
+      }
+      if (jobsVal <= 0) {
+        setFieldError('incJobs', 'errIncJobs', 'กรุณากรอกจำนวนออเดอร์อย่างน้อย 1 ออเดอร์');
+        incHasErr = true;
+      }
+      if (incHasErr) {
+        showToast(amt <= 0 && incGross > 0 ? 'กรุณากรอกรายได้รอบวิ่งและจำนวนออเดอร์ก่อน' : 'กรุณากรอกยอดรายได้และจำนวนออเดอร์ให้ครบ');
+        if (amt <= 0) amtInput.focus();
+        else jobsInput.focus();
+        return;
+      }
+      clearFieldError('incAmount', 'errIncAmount');
+      clearFieldError('incJobs', 'errIncJobs');
+      const ic = document.getElementById('incomeCard');
+      if (ic) ic.classList.remove('card-error');
+      const ei = document.getElementById('errIncome');
+      if (ei) ei.classList.remove('show');
+      const p = getPlatformById(state.selectedPlatId);
+      const customName = document.getElementById('customPlatName').value.trim();
+      const platName = state.selectedPlatId === 'custom' && customName ? customName : p.name;
+      const applyWht = document.getElementById('incApplyWht').checked;
+      const activeSettings = state.draft.settingsSnapshot || state.settings;
+      const whtRate = applyWht ? num(activeSettings.incentiveWhtRate) : 0;
+      const incWht = incGross > 0 ? Math.round(incGross * (whtRate / 100) * 100) / 100 : 0;
+      const incNet = incGross > 0 ? Math.round((incGross - incWht) * 100) / 100 : 0;
+      const payDate = incGross > 0 ? getNextDayStr(state.draft.date || getTodayStr()) : '';
+
+      const newItem = {
+        id: state.editingIncomeId || uid(),
+        platformId: p.id,
+        platformName: platName,
+        color: p.color,
+        text: p.text,
+        amount: amt,
+        jobs: parseInt(jobsInput.value, 10) || 0,
+        incentiveGross: incGross,
+        incentiveApplyWht: applyWht,
+        incentiveWhtRate: whtRate,
+        incentiveWht: incWht,
+        incentiveNet: incNet,
+        incentivePayDate: payDate,
+        incentiveStatus: (incGross > 0)
+          ? (state.editingIncomeId
+            ? ((state.draft.incomes.find(i => i.id === state.editingIncomeId) || {}).incentiveStatus || 'pending')
+            : 'pending')
+          : ''
+      };
+      const wasEditing = !!state.editingIncomeId;
+      if (wasEditing) {
+        const idx = state.draft.incomes.findIndex(i => i.id === state.editingIncomeId);
+        if (idx >= 0) state.draft.incomes[idx] = newItem;
+        else state.draft.incomes.push(newItem);
+        state.editingIncomeId = null;
+      } else {
+        state.draft.incomes.push(newItem);
+      }
+      amtInput.value = '';
+      jobsInput.value = '';
+      incInput.value = '';
+      document.getElementById('incApplyWht').checked = true;
+      updateIncentivePreview();
+      saveState();
+      renderLogView();
+      const msg = wasEditing
+        ? `อัปเดตรายได้ ${platName} แล้ว`
+        : (incGross > 0
+          ? `เพิ่ม ${platName} (Inc สุทธิ +${fmtMoney(incNet, 2)})`
+          : `เพิ่มรายได้ ${platName} +${fmtMoney(amt, 0)}`);
+      showToast(msg);
+    });
+
+    // Income list actions: toggle status, edit, or delete with confirm (delegated)
+    document.getElementById('incomeList').addEventListener('click', e => {
+      const statusBtn = e.target.closest('button[data-toggle-draft-inc-status]');
+      if (statusBtn) {
+        const id = statusBtn.dataset.toggleDraftIncStatus;
+        const item = state.draft.incomes.find(i => i.id === id);
+        if (!item) return;
+        item.incentiveStatus = item.incentiveStatus === 'paid' ? 'pending' : 'paid';
+        saveState();
+        renderLogView();
+        showToast(item.incentiveStatus === 'paid' ? `เปลี่ยน ${item.platformName} เป็น ✅ เข้าแล้ว` : `เปลี่ยน ${item.platformName} เป็น ⏳ รอเงินเข้า`);
+        return;
+      }
+      const editBtn = e.target.closest('button[data-edit-inc]');
+      if (editBtn) {
+        const target = state.draft.incomes.find(i => i.id === editBtn.dataset.editInc);
+        if (!target) return;
+        state.selectedPlatId = ALL_PLATFORMS.some(p => p.id === target.platformId) ? target.platformId : 'custom';
+        state.isOtherOpen = OTHER_PLATFORMS.some(p => p.id === state.selectedPlatId);
+        document.getElementById('incAmount').value = num(target.amount) > 0 ? target.amount : '';
+        document.getElementById('incJobs').value = target.jobs > 0 ? target.jobs : '';
+        document.getElementById('incIncentive').value = num(target.incentiveGross) > 0 ? target.incentiveGross : '';
+        document.getElementById('incApplyWht').checked = target.incentiveApplyWht !== undefined
+          ? !!target.incentiveApplyWht
+          : (target.incentiveWhtRate === undefined ? true : num(target.incentiveWhtRate) > 0);
+        if (state.selectedPlatId === 'custom') {
+          document.getElementById('customPlatName').value = target.platformName || '';
+        }
+        state.editingIncomeId = target.id;
+        renderLogView();
+        document.getElementById('incAmount').focus();
+        showToast(`กำลังแก้ไข ${target.platformName} (รายการยังอยู่ด้านล่าง)`);
+        return;
+      }
+
+      const btn = e.target.closest('button[data-del-inc]');
+      if (!btn) return;
+      const item = state.draft.incomes.find(i => i.id === btn.dataset.delInc);
+      if (!item) return;
+      openConfirm(
+        'ลบรายการรายได้นี้?',
+        `ต้องการลบรายการ ${item.platformName} ออกจากหน้าบันทึกหรือไม่`,
+        () => {
+          state.draft.incomes = state.draft.incomes.filter(i => i.id !== item.id);
+          if (state.editingIncomeId === item.id) {
+            state.editingIncomeId = null;
+            document.getElementById('incAmount').value = '';
+            document.getElementById('incJobs').value = '';
+            document.getElementById('incIncentive').value = '';
+            updateIncentivePreview();
+          }
+          saveState();
+          renderLogView();
+          showToast('ลบรายการรายได้แล้ว');
+        },
+        'ลบรายการ',
+        'btn-danger'
+      );
+    });
+
+    // Quick expense chips
+    document.getElementById('expenseQuickChips').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-cat]');
+      if (!btn) return;
+      document.getElementById('expCategory').value = btn.dataset.cat;
+      document.getElementById('expAmount').focus();
+    });
+
+    // Add Expense
+    document.getElementById('addExpenseBtn').addEventListener('click', () => {
+      const cat = document.getElementById('expCategory').value;
+      const amtInput = document.getElementById('expAmount');
+      const noteInput = document.getElementById('expNote');
+      const amt = num(amtInput.value);
+      if (amt <= 0) {
+        setFieldError('expAmount', 'errExpAmount', 'กรุณากรอกจำนวนรายจ่ายมากกว่า 0 บาท');
+        showToast('กรุณากรอกจำนวนรายจ่ายมากกว่า 0 บาท');
+        amtInput.focus();
+        return;
+      }
+      clearFieldError('expAmount', 'errExpAmount');
+      const ec = document.getElementById('expenseCard');
+      if (ec) ec.classList.remove('card-error');
+      const ee = document.getElementById('errExpense');
+      if (ee) ee.classList.remove('show');
+      const newExp = {
+        id: state.editingExpenseId || uid(),
+        category: cat,
+        amount: amt,
+        note: noteInput.value.trim()
+      };
+      const wasEditing = !!state.editingExpenseId;
+      if (wasEditing) {
+        const idx = state.draft.expenses.findIndex(x => x.id === state.editingExpenseId);
+        if (idx >= 0) state.draft.expenses[idx] = newExp;
+        else state.draft.expenses.push(newExp);
+        state.editingExpenseId = null;
+      } else {
+        state.draft.expenses.push(newExp);
+      }
+      amtInput.value = '';
+      noteInput.value = '';
+      saveState();
+      renderLogView();
+      const catLabel = EXPENSE_CATS[cat] ? EXPENSE_CATS[cat].label : 'รายจ่าย';
+      showToast(wasEditing ? `อัปเดต${catLabel}แล้ว` : `เพิ่ม${catLabel} -${fmtMoney(amt, 0)}`);
+    });
+
+    // Cancel inline edit buttons (keeps existing item untouched)
+    document.getElementById('cancelEditIncomeBtn').addEventListener('click', () => {
+      state.editingIncomeId = null;
+      document.getElementById('incAmount').value = '';
+      document.getElementById('incJobs').value = '';
+      document.getElementById('incIncentive').value = '';
+      document.getElementById('incApplyWht').checked = true;
+      updateIncentivePreview();
+      renderLogView();
+      showToast('ยกเลิกแก้ไขรายได้แล้ว');
+    });
+
+    document.getElementById('cancelEditExpenseBtn').addEventListener('click', () => {
+      state.editingExpenseId = null;
+      document.getElementById('expAmount').value = '';
+      document.getElementById('expNote').value = '';
+      renderLogView();
+      showToast('ยกเลิกแก้ไขรายจ่ายแล้ว');
+    });
+
+    // Expense list actions: edit or delete with confirm (delegated)
+    document.getElementById('expenseList').addEventListener('click', e => {
+      const editBtn = e.target.closest('button[data-edit-exp]');
+      if (editBtn) {
+        const target = state.draft.expenses.find(x => x.id === editBtn.dataset.editExp);
+        if (!target) return;
+        document.getElementById('expCategory').value = target.category || 'other';
+        document.getElementById('expAmount').value = num(target.amount) > 0 ? target.amount : '';
+        document.getElementById('expNote').value = target.note || '';
+        state.editingExpenseId = target.id;
+        renderLogView();
+        document.getElementById('expAmount').focus();
+        const catLabel = EXPENSE_CATS[target.category] ? EXPENSE_CATS[target.category].label : 'รายจ่าย';
+        showToast(`กำลังแก้ไข${catLabel} (รายการยังอยู่ด้านล่าง)`);
+        return;
+      }
+
+      const btn = e.target.closest('button[data-del-exp]');
+      if (!btn) return;
+      const ex = state.draft.expenses.find(x => x.id === btn.dataset.delExp);
+      if (!ex) return;
+      const catLabel = EXPENSE_CATS[ex.category] ? EXPENSE_CATS[ex.category].label : 'รายจ่าย';
+      openConfirm(
+        'ลบรายการรายจ่ายนี้?',
+        `ต้องการลบ ${catLabel} (${fmtMoney(ex.amount, 2)}) หรือไม่`,
+        () => {
+          state.draft.expenses = state.draft.expenses.filter(x => x.id !== ex.id);
+          if (state.editingExpenseId === ex.id) {
+            state.editingExpenseId = null;
+            document.getElementById('expAmount').value = '';
+            document.getElementById('expNote').value = '';
+          }
+          saveState();
+          renderLogView();
+          showToast('ลบรายการรายจ่ายแล้ว');
+        },
+        'ลบรายการ',
+        'btn-danger'
+      );
+    });
+
+    // Save Shift with required-field validation, confirm modal & full reset
+    document.getElementById('saveShiftBtn').addEventListener('click', () => {
+      clearAllValidationErrors();
+      const missing = [];
+      let firstEl = null;
+
+      if (state.draft.startOdo === '' || state.draft.startOdo == null) {
+        setFieldError('startOdo', 'errStartOdo');
+        missing.push('ไมล์เริ่ม');
+        if (!firstEl) firstEl = document.getElementById('startOdo');
+      }
+      if (state.draft.endOdo === '' || state.draft.endOdo == null) {
+        setFieldError('endOdo', 'errEndOdo');
+        missing.push('ไมล์จบ');
+        if (!firstEl) firstEl = document.getElementById('endOdo');
+      }
+      if (!state.draft.startTime) {
+        setFieldError('startTime', 'errStartTime');
+        missing.push('เวลาเริ่ม');
+        if (!firstEl) firstEl = document.getElementById('startTime');
+      }
+      if (!state.draft.endTime) {
+        setFieldError('endTime', 'errEndTime');
+        missing.push('เวลากลับบ้าน');
+        if (!firstEl) firstEl = document.getElementById('endTime');
+      }
+      if (
+        state.draft.startOdo === '' || state.draft.startOdo == null ||
+        state.draft.endOdo === '' || state.draft.endOdo == null ||
+        !state.draft.startTime || !state.draft.endTime
+      ) {
+        document.getElementById('odoTimeCard').classList.add('card-error');
+      }
+      if (!Array.isArray(state.draft.incomes) || state.draft.incomes.length === 0) {
+        document.getElementById('incomeCard').classList.add('card-error');
+        document.getElementById('errIncome').classList.add('show');
+        if (num(document.getElementById('incAmount').value) <= 0) {
+          setFieldError('incAmount', 'errIncAmount', 'กรุณากรอกรายได้รอบวิ่งก่อน');
+        }
+        if ((parseInt(document.getElementById('incJobs').value, 10) || 0) <= 0) {
+          setFieldError('incJobs', 'errIncJobs', 'กรุณากรอกจำนวนออเดอร์');
+        }
+        missing.push('รายได้รอบวิ่ง (พร้อมจำนวนออเดอร์)');
+        if (!firstEl) firstEl = document.getElementById('incomeCard');
+      }
+      if (!Array.isArray(state.draft.expenses) || state.draft.expenses.length === 0) {
+        document.getElementById('expenseCard').classList.add('card-error');
+        document.getElementById('errExpense').classList.add('show');
+        if (num(document.getElementById('expAmount').value) <= 0) {
+          setFieldError('expAmount', 'errExpAmount', 'กรุณากรอกจำนวนรายจ่าย');
+        }
+        missing.push('รายจ่ายอย่างน้อย 1 รายการ');
+        if (!firstEl) firstEl = document.getElementById('expenseCard');
+      }
+
+      if (missing.length > 0) {
+        if (firstEl && firstEl.scrollIntoView) {
+          firstEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        showToast('กรุณากรอกให้ครบ: ' + missing.join(', '));
+        return;
+      }
+
+      const ev = evaluateEntry(state.draft, state.settings);
+      const isEditing = !!state.editingEntryId;
+      const targetDate = state.draft.date || getTodayStr();
+      const title = isEditing ? 'ยืนยันบันทึกการแก้ไข?' : 'ยืนยันบันทึกข้อมูล?';
+      const odoText = (state.draft.startOdo !== '' && state.draft.endOdo !== '')
+        ? `${state.draft.startOdo} → ${state.draft.endOdo} (${ev.distance.toFixed(1)} กม.)`
+        : `${ev.distance.toFixed(1)} กม.`;
+      const timeText = (state.draft.startTime && state.draft.endTime)
+        ? `${state.draft.startTime}–${state.draft.endTime} (${formatDuration(ev.minutes)})`
+        : formatDuration(ev.minutes);
+      const projectedGross = Math.round((ev.baseIncome + ev.incentiveNet) * 100) / 100;
+      const projectedNet = Math.round((projectedGross - ev.totalAllCost) * 100) / 100;
+      const hasPendingInc = ev.incentivePendingNet > 0;
+      const pendingNoticeHtml = hasPendingInc
+        ? `<div style="margin:-6px 0 12px; padding:8px 10px; border-radius:10px; background:var(--warn-bg); border:1px solid rgba(217,119,6,0.28); color:var(--warn); font-size:12px; font-weight:600; line-height:1.45;">
+            ⏳ มียอด Incentive รอยืนยันเงินเข้า <strong>${fmtMoney(ev.incentivePendingNet, 2)}</strong> — ยอดนี้จะถูกพักไว้ก่อน และจะถูกนำไปรวมในหน้าสรุปเมื่อกดติ๊ก <strong>"✅ เข้าแล้ว"</strong> ในหน้าประวัติ
+          </div>`
+        : '';
+
+      const bodyHtml = `
+        <div class="confirm-grid">
+          <div class="ck">วันที่</div><div class="cv">${esc(fmtDateTh(targetDate))}</div>
+          <div class="ck">เลขไมล์ / ระยะทาง</div><div class="cv">${esc(odoText)}${ev.distInfo.rolledOver ? ' 🔄' : ''}</div>
+          <div class="ck">เวลาทำงาน</div><div class="cv">${esc(timeText)}</div>
+          <div class="csep"></div>
+          <div class="ck">รายได้รอบวิ่ง</div><div class="cv" style="color:var(--ok);">${fmtMoney(ev.baseIncome, 2)}</div>
+          ${ev.incentiveGross > 0 ? `<div class="ck">Incentive สุทธิ${ev.incentiveWht > 0 ? ` (หักภาษี ${fmtMoney(ev.incentiveWht, 2)})` : ''}${hasPendingInc ? ' <span class="chip warn" style="font-size:10px; padding:1px 5px;">รอยืนยัน</span>' : ''}</div><div class="cv" style="color:${hasPendingInc ? 'var(--warn)' : 'var(--ok)'};">${fmtMoney(ev.incentiveNet, 2)}</div>` : ''}
+          <div class="ck">รายจ่ายอื่นๆ</div><div class="cv" style="color:var(--danger);">-${fmtMoney(ev.cashExpenses, 2)}</div>
+          <div class="ck">ค่าเสื่อมสภาพ</div><div class="cv" style="color:var(--danger);">-${fmtMoney(ev.deprCost, 2)}</div>
+          <div class="csep"></div>
+          <div class="ck" style="font-weight:700; color:var(--text);">รายได้หลังหักต้นทุน${ev.incentiveGross > 0 ? ' (รวม Inc)' : ''}</div><div class="cv" style="font-size:15px; color:${projectedNet >= 0 ? 'var(--ok)' : 'var(--danger)'};">${fmtMoney(projectedNet, 2)}</div>
+          ${hasPendingInc ? `<div class="ck" style="font-size:12px;">หลังหักต้นทุน (ไม่รวม Inc รอเข้า)</div><div class="cv" style="font-size:12px; color:var(--text-muted);">${fmtMoney(ev.netProfit, 2)}</div>` : ''}
+          <div class="ck">ผลประเมิน</div><div class="cv">${esc(ev.verdict.title)}</div>
+        </div>
+        ${pendingNoticeHtml}`;
+
+      openConfirm(
+        title,
+        '',
+        () => {
+          const entry = {
+            id: state.editingEntryId || uid(),
+            date: targetDate,
+            startOdo: state.draft.startOdo,
+            endOdo: state.draft.endOdo,
+            extraLoops: state.draft.extraLoops || 0,
+            startTime: state.draft.startTime,
+            endTime: state.draft.endTime,
+            distance: ev.distance,
+            hours: ev.hours,
+            incomes: (state.draft.incomes || []).map(i => Object.assign({}, i)),
+            expenses: (state.draft.expenses || []).map(x => Object.assign({}, x)),
+            note: state.draft.note || '',
+            settingsSnapshot: state.draft.settingsSnapshot
+              ? cloneSettingsSnapshot(state.draft.settingsSnapshot)
+              : cloneSettingsSnapshot(state.settings),
+            updatedAt: new Date().toISOString()
+          };
+
+          const existingIdx = state.entries.findIndex(e => e.id === entry.id);
+          if (existingIdx >= 0) {
+            state.entries[existingIdx] = entry;
+            showToast('บันทึกการแก้ไขเรียบร้อยแล้ว');
+          } else {
+            state.entries.push(entry);
+            showToast(`บันทึกวันที่ ${fmtDateTh(entry.date)} แล้ว`);
+          }
+
+          // Clear everything completely including startOdo
+          state.editingEntryId = null;
+          state.draft = createEmptyDraft(getTodayStr());
+          clearItemInputs();
+          saveState();
+          renderLogView();
+        },
+        isEditing ? 'ยืนยันแก้ไข' : 'ยืนยันบันทึก',
+        'btn-primary',
+        bodyHtml
+      );
+    });
+
+    // Clear Draft or Cancel Edit
+    document.getElementById('clearDraftBtn').addEventListener('click', () => {
+      if (state.editingEntryId) {
+        openConfirm(
+          'ยกเลิกการแก้ไข?',
+          'การเปลี่ยนแปลงที่ยังไม่บันทึกจะถูกยกเลิก และกลับไปหน้าบันทึกใหม่',
+          () => {
+            state.editingEntryId = null;
+            state.draft = createEmptyDraft(getTodayStr());
+            clearItemInputs();
+            saveState();
+            renderLogView();
+            showToast('ยกเลิกการแก้ไขแล้ว');
+          },
+          'ยืนยันยกเลิก',
+          'btn-danger'
+        );
+      } else {
+        openConfirm(
+          'ล้างข้อมูลในฟอร์ม?',
+          'ข้อมูลที่ยังไม่บันทึกในหน้านี้ทั้งหมดจะถูกล้างออก',
+          () => {
+            state.editingEntryId = null;
+            state.draft = createEmptyDraft(getTodayStr());
+            clearItemInputs();
+            saveState();
+            renderLogView();
+            showToast('ล้างฟอร์มเรียบร้อย');
+          },
+          'ล้างฟอร์ม',
+          'btn-danger'
+        );
+      }
+    });
+
+    // History Search & Actions
+    document.getElementById('histSearch').addEventListener('input', renderHistoryView);
+    document.getElementById('loadDemoBtn').addEventListener('click', loadDemoData);
+
+    document.getElementById('historyList').addEventListener('click', e => {
+      const histStatusBtn = e.target.closest('button[data-toggle-hist-inc]');
+      if (histStatusBtn) {
+        const parts = histStatusBtn.dataset.toggleHistInc.split(':');
+        const entryId = parts[0];
+        const incId = parts[1];
+        const entry = state.entries.find(x => x.id === entryId);
+        if (!entry || !Array.isArray(entry.incomes)) return;
+        const incItem = entry.incomes.find(i => i.id === incId);
+        if (!incItem) return;
+        incItem.incentiveStatus = incItem.incentiveStatus === 'paid' ? 'pending' : 'paid';
+        saveState();
+        renderHistoryView();
+        showToast(incItem.incentiveStatus === 'paid' ? `✅ รวมยอด Incentive ${incItem.platformName} เข้ารายได้แล้ว` : `⏳ พักยอด Incentive ${incItem.platformName} ไว้ก่อนแล้ว`);
+        return;
+      }
+      const editBtn = e.target.closest('button[data-edit-id]');
+      if (editBtn) {
+        const target = state.entries.find(x => x.id === editBtn.dataset.editId);
+        if (!target) return;
+        openConfirm(
+          'แก้ไขข้อมูลวันนี้?',
+          `ต้องการดึงข้อมูลวันที่ ${fmtDateTh(target.date)} ขึ้นมาแก้ไขใช่หรือไม่`,
+          () => {
+            state.editingEntryId = target.id;
+            const normIncomes = Array.isArray(target.incomes) ? target.incomes.map(i => {
+              const p = getPlatformById(i.platformId);
+              return {
+                id: i.id || uid(),
+                platformId: i.platformId || p.id,
+                platformName: i.platformName || p.name,
+                color: i.color || p.color,
+                text: i.text || p.text || '#FFFFFF',
+                amount: num(i.amount),
+                jobs: parseInt(i.jobs, 10) || 0,
+                incentiveGross: num(i.incentiveGross),
+                incentiveWhtRate: i.incentiveWhtRate !== undefined ? num(i.incentiveWhtRate) : num(state.settings.incentiveWhtRate),
+                incentiveWht: num(i.incentiveWht),
+                incentiveNet: num(i.incentiveNet),
+                incentivePayDate: i.incentivePayDate || '',
+                incentiveStatus: i.incentiveStatus || (num(i.incentiveGross) > 0 ? 'pending' : '')
+              };
+            }) : [];
+            const normExpenses = Array.isArray(target.expenses) ? target.expenses.map(x => ({
+              id: x.id || uid(),
+              category: x.category || 'other',
+              amount: num(x.amount),
+              note: x.note || ''
+            })) : [];
+            state.draft = {
+              date: target.date || getTodayStr(),
+              startOdo: target.startOdo != null ? String(target.startOdo) : '',
+              endOdo: target.endOdo != null ? String(target.endOdo) : '',
+              extraLoops: parseInt(target.extraLoops, 10) || 0,
+              startTime: target.startTime || '',
+              endTime: target.endTime || '',
+              incomes: normIncomes,
+              expenses: normExpenses,
+              note: target.note || '',
+              settingsSnapshot: target.settingsSnapshot
+                ? cloneSettingsSnapshot(target.settingsSnapshot)
+                : cloneSettingsSnapshot(state.settings)
+            };
+            clearItemInputs();
+            saveState();
+            switchTab('log');
+            showToast(`ดึงข้อมูลวันที่ ${fmtDateTh(target.date)} มาแก้ไขแล้ว (${normIncomes.length} รายได้)`);
+          },
+          'เริ่มแก้ไข',
+          'btn-primary'
+        );
+        return;
+      }
+
+      const delBtn = e.target.closest('button[data-del-id]');
+      if (delBtn) {
+        const id = delBtn.dataset.delId;
+        openConfirm('ลบรายการนี้?', 'รายการนี้จะถูกลบออกจากประวัติถาวร', () => {
+          state.entries = state.entries.filter(x => x.id !== id);
+          if (state.editingEntryId === id) {
+            state.editingEntryId = null;
+            state.draft = createEmptyDraft(getTodayStr());
+          }
+          saveState();
+          renderHistoryView();
+          showToast('ลบรายการเรียบร้อย');
+        });
+      }
+    });
+
+    // Export Buttons
+    document.getElementById('copyTsvBtn').addEventListener('click', copyTsvToClipboard);
+    document.getElementById('exportCsvBtn').addEventListener('click', exportCsv);
+
+    // Settings Presets
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const p = VEHICLE_PRESETS[btn.dataset.type];
+        if (!p) return;
+        document.getElementById('setDeprRate').value = p.depr;
+        if (p.kmPerL < 500) document.getElementById('setKmPerLiter').value = p.kmPerL;
+        state.settings.vehicleType = btn.dataset.type;
+        showToast(`ตั้งค่าเบื้องต้นสำหรับ${p.label}แล้ว (กดบันทึกด้านล่าง)`);
+      });
+    });
+
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      state.settings.darkMode = !state.settings.darkMode;
+      applyThemeUI();
+      saveState();
+    });
+
+    document.getElementById('setDarkMode').addEventListener('change', e => {
+      state.settings.darkMode = e.target.checked;
+      applyThemeUI();
+      saveState();
+    });
+
+    document.getElementById('saveSettingsBtn').addEventListener('click', () => {
+      const next = {
+        depreciationRate: Math.max(0, num(document.getElementById('setDeprRate').value)),
+        maxTrip: Math.max(100, parseInt(document.getElementById('setMaxTrip').value, 10) || 1000),
+        targetNetPerKm: Math.max(0, num(document.getElementById('setTargetKm').value)),
+        targetNetPerHour: Math.max(0, num(document.getElementById('setTargetHr').value)),
+        incentiveWhtRate: Math.min(35, Math.max(0, num(document.getElementById('setIncentiveWht').value))),
+        fuelMode: document.getElementById('setFuelMode').value,
+        kmPerLiter: Math.max(1, num(document.getElementById('setKmPerLiter').value)),
+        fuelPrice: Math.max(0, num(document.getElementById('setFuelPrice').value)),
+        darkMode: document.getElementById('setDarkMode').checked
+      };
+      const fieldMeta = [
+        ['depreciationRate', 'ค่าเสื่อมสภาพ (บาท/กม.)', v => v],
+        ['maxTrip', 'เพดาน Trip Meter (กม.)', v => v],
+        ['targetNetPerKm', 'เป้ารายได้หลังหักต้นทุน (บาท/กม.)', v => v],
+        ['targetNetPerHour', 'เป้ารายได้หลังหักต้นทุน (บาท/ชม.)', v => v],
+        ['incentiveWhtRate', 'ภาษี ณ ที่จ่าย Incentive (%)', v => `${v}%`],
+        ['fuelMode', 'วิธีคำนวณค่าน้ำมัน', v => v === 'auto' ? 'ประมาณจากระยะทาง' : 'กรอกจริงในวันนั้น'],
+        ['kmPerLiter', 'อัตราสิ้นเปลือง (กม./ลิตร)', v => v],
+        ['fuelPrice', 'ราคาน้ำมันอ้างอิง (บาท/ลิตร)', v => v]
+      ];
+      const changes = [];
+      fieldMeta.forEach(([key, label, fmt]) => {
+        if (String(state.settings[key]) !== String(next[key])) {
+          changes.push({ label, oldVal: fmt(state.settings[key]), newVal: fmt(next[key]) });
+        }
+      });
+
+      const desc = changes.length > 0
+        ? 'ค่าใหม่จะใช้เฉพาะข้อมูลที่บันทึกใหม่เท่านั้น ไม่มีผลกับประวัติรายได้เก่าที่บันทึกไว้แล้ว'
+        : 'ไม่มีค่าที่เปลี่ยนแปลง';
+
+      openConfirm(
+        'ยืนยันบันทึกการตั้งค่า?',
+        desc,
+        () => {
+          const nowIso = new Date().toISOString();
+          Object.assign(state.settings, next);
+          if (changes.length > 0) {
+            state.settingsUpdatedAt = nowIso;
+            if (!Array.isArray(state.settingsHistory)) state.settingsHistory = [];
+            state.settingsHistory.unshift({ updatedAt: nowIso, changes });
+          }
+          saveState();
+          renderSettingsHistory();
+          renderLogView();
+          showToast(changes.length > 0 ? 'บันทึกการตั้งค่าและเก็บประวัติแล้ว' : 'บันทึกการตั้งค่าเรียบร้อยแล้ว');
+        },
+        'ยืนยันบันทึก',
+        'btn-primary'
+      );
+    });
+
+    // JSON Backup & Restore
+    document.getElementById('exportJsonBtn').addEventListener('click', () => {
+      const payload = JSON.stringify({
+        exportedAt: new Date().toISOString(),
+        settings: state.settings,
+        settingsUpdatedAt: state.settingsUpdatedAt,
+        settingsHistory: state.settingsHistory,
+        entries: state.entries
+      }, null, 2);
+      downloadFile(payload, `delivery_record_backup_${getTodayStr()}.json`, 'application/json');
+      showToast('ดาวน์โหลดไฟล์สำรอง JSON แล้ว');
+    });
+
+    document.getElementById('importJsonInput').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed.settings) state.settings = Object.assign({}, DEFAULT_SETTINGS, parsed.settings);
+          if (parsed.settingsUpdatedAt) state.settingsUpdatedAt = parsed.settingsUpdatedAt;
+          if (Array.isArray(parsed.settingsHistory)) state.settingsHistory = parsed.settingsHistory;
+          if (Array.isArray(parsed.entries)) state.entries = parsed.entries.map(en => {
+            if (!en.settingsSnapshot) en.settingsSnapshot = cloneSettingsSnapshot(state.settings);
+            return en;
+          });
+          saveState();
+          renderSettingsView();
+          renderLogView();
+          showToast(`นำเข้าข้อมูลสำเร็จ (${state.entries.length} วัน)`);
+        } catch (err) {
+          showToast('ไฟล์ JSON ไม่ถูกต้อง');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    document.getElementById('resetAllBtn').addEventListener('click', () => {
+      openConfirm('ล้างข้อมูลทั้งหมด?', 'ประวัติทั้งหมดและการตั้งค่าจะถูกลบออกจากเครื่องนี้ถาวร แนะนำให้สำรองไฟล์ JSON ก่อน', () => {
+        state.entries = [];
+        state.settings = Object.assign({}, DEFAULT_SETTINGS);
+        state.settingsUpdatedAt = null;
+        state.settingsHistory = [];
+        state.draft = createEmptyDraft(getTodayStr());
+        state.editingEntryId = null;
+        try { localStorage.removeItem(STORAGE_KEY); } catch (err) {}
+        renderSettingsView();
+        renderLogView();
+        showToast('ล้างข้อมูลทั้งหมดเรียบร้อย');
+      });
+    });
+
+    // Modal buttons
+    document.getElementById('modalCancelBtn').addEventListener('click', closeConfirm);
+    document.getElementById('modalConfirmBtn').addEventListener('click', () => {
+      const fn = pendingConfirm;
+      closeConfirm();
+      if (fn) fn();
+    });
+    document.getElementById('confirmModal').addEventListener('click', e => {
+      if (e.target.id === 'confirmModal') closeConfirm();
+    });
+  }
+
+  function updateIncentivePreview() {
+    const inp = document.getElementById('incIncentive');
+    const strip = document.getElementById('incPreviewStrip');
+    const sw = document.getElementById('incApplyWht');
+    if (!inp || !strip) return;
+    const gross = num(inp.value);
+    if (gross <= 0) {
+      strip.style.display = 'none';
+      return;
+    }
+    const activeSettings = state.draft.settingsSnapshot || state.settings;
+    const applyWht = sw ? sw.checked : true;
+    const rate = applyWht ? num(activeSettings.incentiveWhtRate) : 0;
+    const wht = Math.round(gross * (rate / 100) * 100) / 100;
+    const net = Math.round((gross - wht) * 100) / 100;
+    const payDate = fmtDateTh(getNextDayStr(state.draft.date || getTodayStr()));
+    strip.style.display = 'block';
+    if (applyWht && rate > 0) {
+      strip.innerHTML = `หักภาษี ณ ที่จ่าย ${rate}% = <strong>-${fmtMoney(wht, 2)}</strong> • รับสุทธิ <strong style="color:var(--ok);">${fmtMoney(net, 2)}</strong>`;
+    } else {
+      strip.innerHTML = `ไม่หักภาษีซ้ำ • รับสุทธิ <strong style="color:var(--ok);">${fmtMoney(net, 2)}</strong>`;
+    }
+  }
+
+  function applyThemeUI() {
+    const isDark = !!state.settings.darkMode;
+    document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+    const btn = document.getElementById('themeToggleBtn');
+    if (btn) {
+      btn.innerHTML = isDark
+        ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>'
+        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+    }
+    const sw = document.getElementById('setDarkMode');
+    if (sw) sw.checked = isDark;
+  }
+
+  const TH_MONTHS_SHORT = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+  let liveClockTimer = null;
+  function updateLiveClock() {
+    const dateEl = document.getElementById('liveClockDate');
+    const timeEl = document.getElementById('liveClockTime');
+    if (!dateEl || !timeEl) return;
+    const now = new Date();
+    const d = now.getDate();
+    const m = TH_MONTHS_SHORT[now.getMonth()];
+    const y = now.getFullYear() + 543;
+    const hh = String(now.getHours()).padStart(2, '0');
+    const mm = String(now.getMinutes()).padStart(2, '0');
+    const ss = String(now.getSeconds()).padStart(2, '0');
+    dateEl.textContent = `${d} ${m} ${y}`;
+    timeEl.textContent = `${hh}:${mm}:${ss} น.`;
+    if (state.activeTab === 'log') updateCheckinBar();
+  }
+
+  function getNowTimeHHMM() {
+    const now = new Date();
+    return `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+  }
+
+  function formatElapsedFromStart(dateStr, timeStr) {
+    if (!dateStr || !timeStr) return '';
+    const [yy, mo, dd] = dateStr.split('-').map(Number);
+    const [hh, mm] = timeStr.split(':').map(Number);
+    if (!yy || !mo || !dd || !Number.isFinite(hh) || !Number.isFinite(mm)) return '';
+    const startDt = new Date(yy, mo - 1, dd, hh, mm, 0);
+    const diffMs = Date.now() - startDt.getTime();
+    if (diffMs < 0) return 'ยังไม่ถึงเวลาเริ่ม';
+    const totalMin = Math.floor(diffMs / 60000);
+    const h = Math.floor(totalMin / 60);
+    const m = totalMin % 60;
+    if (h <= 0) return `${m} นาที`;
+    return `${h} ชม. ${m} นาที`;
+  }
+
+  function updateCheckinBar() {
+    const bar = document.getElementById('checkinBar');
+    const status = document.getElementById('checkinStatus');
+    const btn = document.getElementById('checkinActionBtn');
+    if (!bar || !status || !btn) return;
+
+    if (state.editingEntryId) {
+      bar.style.display = 'none';
+      return;
+    }
+    bar.style.display = 'flex';
+    const d = state.draft;
+
+    if (!d.startTime) {
+      bar.className = 'checkin-bar';
+      status.innerHTML = '<span>พร้อมออกวิ่งหรือยัง? กดลงเวลาไว้กันลืมได้</span>';
+      btn.style.display = '';
+      btn.className = 'checkin-btn';
+      btn.textContent = '▶ เริ่มออกวิ่ง';
+      btn.dataset.mode = 'start';
+    } else if (!d.endTime) {
+      const elapsed = formatElapsedFromStart(d.date, d.startTime);
+      bar.className = 'checkin-bar is-running';
+      status.innerHTML = `<span class="checkin-dot"></span><span style="min-width:0; overflow:hidden; text-overflow:ellipsis;">ออกบ้าน <strong>${esc(d.startTime)} น.</strong>${elapsed ? ` • ${esc(elapsed)}` : ''}</span>`;
+      btn.style.display = '';
+      btn.className = 'checkin-btn is-stop';
+      btn.textContent = '⏹ กลับถึงบ้าน';
+      btn.dataset.mode = 'stop';
+    } else {
+      bar.className = 'checkin-bar is-done';
+      status.innerHTML = `<span>✅ ออกบ้าน <strong>${esc(d.startTime)} น.</strong> → กลับ <strong>${esc(d.endTime)} น.</strong></span>`;
+      btn.style.display = 'none';
+      btn.dataset.mode = '';
+    }
+  }
+
+  // Init
+  loadState();
+  applyThemeUI();
+  updateLiveClock();
+  if (liveClockTimer) clearInterval(liveClockTimer);
+  liveClockTimer = setInterval(updateLiveClock, 1000);
+  bindEvents();
+  renderLogView();
+})();
+</script>
+</body>
+</html>
