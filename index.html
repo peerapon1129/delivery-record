@@ -3624,6 +3624,41 @@
     background: rgba(180, 83, 9, 0.22);
     color: #FDE68A;
   }
+
+  .sync-lock-banner {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 8px 14px 4px;
+    padding: 9px 12px;
+    border-radius: 14px;
+    background: #FEF2F2;
+    border: 1.5px solid #EF4444;
+    color: #991B1B;
+    font-size: 12px;
+    font-weight: 700;
+    animation: cardRedGlow 1.9s ease-in-out infinite;
+  }
+  [data-theme="dark"] .sync-lock-banner {
+    background: rgba(127, 29, 29, 0.34);
+    border-color: #F87171;
+    color: #FECACA;
+  }
+  .sync-lock-banner.open { display: flex; }
+  .sync-lock-banner button {
+    border: none;
+    background: #DC2626;
+    color: #fff;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 6px 10px;
+    border-radius: 9px;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
 </style>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
@@ -3711,6 +3746,11 @@
       </div>
       <button type="button" class="btn btn-outline btn-sm" id="btnResetThemeColor" style="white-space:nowrap;">คืนค่าเดิม</button>
     </div>
+  </div>
+
+  <div class="sync-lock-banner" id="syncLockBanner" role="alert">
+    <span>🔒 หลุดซิงค์ Google • ดูได้อย่างเดียวจนกว่าจะซิงค์</span>
+    <button type="button" id="btnSyncLockNow">ซิงค์เลย</button>
   </div>
 
   <!-- VIEW 1: บันทึกวันนี้ -->
@@ -4469,15 +4509,26 @@
         <input id="setVehCustomModel" class="input" type="text" placeholder="เช่น รุ่นรถที่ใช้งาน">
       </div>
 
-      <div class="grid-2" style="margin-bottom:10px;">
-        <div class="field">
-          <label for="setVehCc">ขนาด (cc) <span class="req-star">*</span></label>
-          <input id="setVehCc" class="input" type="number" inputmode="numeric" step="1" min="50" max="2000" placeholder="เช่น 149" readonly>
+      <div class="field" style="margin-bottom:10px;">
+        <label for="setVehCc">ขนาด (cc) <span class="req-star">*</span></label>
+        <input id="setVehCc" class="input" type="number" inputmode="numeric" step="1" min="50" max="2000" placeholder="เช่น 149" readonly>
+      </div>
+
+      <input id="setVehPlate" type="hidden">
+      <div class="field" style="margin-bottom:10px;">
+        <label>ป้ายทะเบียน <span class="req-star">*</span></label>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+          <div>
+            <input id="setVehPlatePrefix" class="input" type="text" maxlength="6" placeholder="หมวด เช่น 1กก" autocomplete="off">
+          </div>
+          <div>
+            <input id="setVehPlateNumber" class="input" type="text" inputmode="numeric" maxlength="4" placeholder="เลข เช่น 1111" autocomplete="off">
+          </div>
         </div>
-        <div class="field">
-          <label for="setVehPlate">ป้ายทะเบียน <span class="req-star">*</span></label>
-          <input id="setVehPlate" class="input" type="text" placeholder="เช่น 1กข 1234 กทม.">
-        </div>
+        <select id="setVehPlateProvince" class="select">
+          <option value="">-- เลือกจังหวัด --</option>
+        </select>
+        <div id="vehPlatePreview" style="display:none; margin-top:6px; font-size:11.5px; color:var(--text-muted); padding:5px 9px; border-radius:9px; background:var(--bg-subtle); border:1px dashed var(--border);"></div>
       </div>
 
       <div id="vehDeprRecBox" class="veh-depr-rec" style="display:none;">
@@ -4680,6 +4731,7 @@
       <div class="acc-body">
         <div id="settingsLastUpdated" style="font-size:12px; color:var(--text-muted); margin-bottom:8px;">ยังไม่มีประวัติการแก้ไขการตั้งค่า</div>
         <div id="settingsHistoryList" style="display:flex; flex-direction:column; gap:8px;"></div>
+        <button type="button" class="btn btn-danger btn-sm" id="btnClearSettingsHistory" style="margin-top:10px; width:100%;">🧹 ล้างประวัติการแก้ไขการตั้งค่า</button>
       </div>
     </details>
 
@@ -6099,11 +6151,131 @@
         }
       }
     }
+    ensureThaiProvinceOptions();
     if (plateEl && plateEl.value !== settingsVehDraft.plate) {
       plateEl.value = settingsVehDraft.plate || '';
     }
+    const pPrefixEl = document.getElementById('setVehPlatePrefix');
+    const pNumberEl = document.getElementById('setVehPlateNumber');
+    const pProvEl = document.getElementById('setVehPlateProvince');
+    const curComposed = composeThaiPlateFromInputs();
+    if (settingsVehDraft.plate !== curComposed) {
+      const parsed = parseThaiPlate(settingsVehDraft.plate || '');
+      if (pPrefixEl) pPrefixEl.value = parsed.prefix;
+      if (pNumberEl) pNumberEl.value = parsed.number;
+      if (pProvEl) pProvEl.value = parsed.province;
+    }
+    updateVehPlatePreview();
     updateVehicleSummaryChip();
     renderVehicleDeprRecBox();
+  }
+
+  const THAI_PROVINCES = [
+    'กรุงเทพมหานคร',
+    'กระบี่','กาญจนบุรี','กาฬสินธุ์','กำแพงเพชร','ขอนแก่น','จันทบุรี','ฉะเชิงเทรา','ชลบุรี','ชัยนาท','ชัยภูมิ',
+    'ชุมพร','เชียงราย','เชียงใหม่','ตรัง','ตราด','ตาก','นครนายก','นครปฐม','นครพนม','นครราชสีมา','นครศรีธรรมราช',
+    'นครสวรรค์','นนทบุรี','นราธิวาส','น่าน','บึงกาฬ','บุรีรัมย์','ปทุมธานี','ประจวบคีรีขันธ์','ปราจีนบุรี','ปัตตานี',
+    'พระนครศรีอยุธยา','พะเยา','พังงา','พัทลุง','พิจิตร','พิษณุโลก','เพชรบุรี','เพชรบูรณ์','แพร่','ภูเก็ต',
+    'มหาสารคาม','มุกดาหาร','แม่ฮ่องสอน','ยโสธร','ยะลา','ร้อยเอ็ด','ระนอง','ระยอง','ราชบุรี','ลพบุรี','ลำปาง',
+    'ลำพูน','เลย','ศรีสะเกษ','สกลนคร','สงขลา','สตูล','สมุทรปราการ','สมุทรสงคราม','สมุทรสาคร','สระแก้ว','สระบุรี',
+    'สิงห์บุรี','สุโขทัย','สุพรรณบุรี','สุราษฎร์ธานี','สุรินทร์','หนองคาย','หนองบัวลำภู','อ่างทอง','อำนาจเจริญ',
+    'อุดรธานี','อุตรดิตถ์','อุทัยธานี','อุบลราชธานี'
+  ];
+
+  const THAI_PROVINCE_ALIASES = {
+    'กทม': 'กรุงเทพมหานคร',
+    'กทม.': 'กรุงเทพมหานคร',
+    'กรุงเทพ': 'กรุงเทพมหานคร',
+    'กรุงเทพฯ': 'กรุงเทพมหานคร',
+    'bkk': 'กรุงเทพมหานคร',
+    'อยุธยา': 'พระนครศรีอยุธยา',
+    'โคราช': 'นครราชสีมา',
+    'ชม.': 'เชียงใหม่',
+    'นม.': 'นครราชสีมา',
+    'สป.': 'สมุทรปราการ'
+  };
+
+  function ensureThaiProvinceOptions() {
+    const sel = document.getElementById('setVehPlateProvince');
+    if (!sel || sel.options.length > 1) return;
+    sel.innerHTML = '<option value="">-- เลือกจังหวัด --</option>' +
+      THAI_PROVINCES.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('');
+  }
+
+  function normalizeProvinceName(raw) {
+    const t = String(raw || '').trim();
+    if (!t) return '';
+    if (THAI_PROVINCES.includes(t)) return t;
+    const alias = THAI_PROVINCE_ALIASES[t] || THAI_PROVINCE_ALIASES[t.toLowerCase()];
+    if (alias) return alias;
+    const found = THAI_PROVINCES.find(p => p.replace(/\s+/g, '') === t.replace(/\s+/g, ''));
+    return found || '';
+  }
+
+  function parseThaiPlate(raw) {
+    const s = String(raw || '').trim().replace(/\s+/g, ' ');
+    if (!s) return { prefix: '', number: '', province: '' };
+
+    let rest = s;
+    let province = '';
+    // Match exact province name at the end
+    for (const p of THAI_PROVINCES) {
+      if (rest.endsWith(p)) {
+        province = p;
+        rest = rest.slice(0, rest.length - p.length).trim();
+        break;
+      }
+    }
+    if (!province) {
+      const parts = rest.split(' ');
+      if (parts.length >= 2) {
+        const maybeProv = normalizeProvinceName(parts[parts.length - 1]);
+        if (maybeProv) {
+          province = maybeProv;
+          rest = parts.slice(0, -1).join(' ').trim();
+        }
+      }
+    }
+
+    // Match prefix + number e.g. "1กก 1111", "กข 1234", "1กข1234"
+    const m = rest.match(/^([0-9]?[\u0E01-\u0E2E]{1,3})\s*([0-9]{1,4})$/);
+    if (m) {
+      return { prefix: m[1].trim(), number: m[2].trim(), province };
+    }
+    const parts = rest.split(' ');
+    if (parts.length >= 2 && /^\d{1,4}$/.test(parts[parts.length - 1])) {
+      return { prefix: parts.slice(0, -1).join('').trim(), number: parts[parts.length - 1].trim(), province };
+    }
+    return { prefix: rest, number: '', province };
+  }
+
+  function composeThaiPlateFromInputs() {
+    const prefix = (document.getElementById('setVehPlatePrefix')?.value || '').trim().replace(/\s+/g, '');
+    const number = (document.getElementById('setVehPlateNumber')?.value || '').trim().replace(/[^0-9]/g, '').slice(0, 4);
+    const province = (document.getElementById('setVehPlateProvince')?.value || '').trim();
+    const head = [prefix, number].filter(Boolean).join(' ');
+    return [head, province].filter(Boolean).join(' ');
+  }
+
+  function updateVehPlatePreview() {
+    const previewEl = document.getElementById('vehPlatePreview');
+    if (!previewEl) return;
+    const full = composeThaiPlateFromInputs();
+    if (full) {
+      previewEl.style.display = 'block';
+      previewEl.innerHTML = `ตัวอย่างที่แสดงในแอป: <strong style="color:var(--text);">${esc(full)}</strong>`;
+    } else {
+      previewEl.style.display = 'none';
+      previewEl.textContent = '';
+    }
+  }
+
+  function syncVehPlateFromSplitInputs() {
+    const full = composeThaiPlateFromInputs();
+    const hiddenEl = document.getElementById('setVehPlate');
+    if (hiddenEl) hiddenEl.value = full;
+    settingsVehDraft.plate = full;
+    updateVehPlatePreview();
   }
 
   function renderLogVehicleBar() {
@@ -11051,11 +11223,28 @@
         renderVehicleDeprRecBox();
       });
     }
-    const vehPlateEl = document.getElementById('setVehPlate');
-    if (vehPlateEl) {
-      vehPlateEl.addEventListener('input', () => {
-        settingsVehDraft.plate = vehPlateEl.value.trim();
-        vehPlateEl.classList.remove('input-invalid');
+    ensureThaiProvinceOptions();
+    const vehPlatePrefixEl = document.getElementById('setVehPlatePrefix');
+    const vehPlateNumberEl = document.getElementById('setVehPlateNumber');
+    const vehPlateProvEl = document.getElementById('setVehPlateProvince');
+    if (vehPlatePrefixEl) {
+      vehPlatePrefixEl.addEventListener('input', () => {
+        vehPlatePrefixEl.value = vehPlatePrefixEl.value.replace(/\s+/g, '');
+        vehPlatePrefixEl.classList.remove('input-invalid');
+        syncVehPlateFromSplitInputs();
+      });
+    }
+    if (vehPlateNumberEl) {
+      vehPlateNumberEl.addEventListener('input', () => {
+        vehPlateNumberEl.value = vehPlateNumberEl.value.replace(/[^0-9]/g, '').slice(0, 4);
+        vehPlateNumberEl.classList.remove('input-invalid');
+        syncVehPlateFromSplitInputs();
+      });
+    }
+    if (vehPlateProvEl) {
+      vehPlateProvEl.addEventListener('change', () => {
+        vehPlateProvEl.classList.remove('input-invalid');
+        syncVehPlateFromSplitInputs();
       });
     }
     const btnUseRecDepr = document.getElementById('btnUseRecDepr');
@@ -11106,6 +11295,10 @@
         : (document.getElementById('setVehModel').value || '').trim();
       const ccRaw = (document.getElementById('setVehCc').value || '').trim();
       const ccValid = settingsVehDraft.isEv || (isOther && ccRaw === '0') || (ccRaw !== '' && !isNaN(Number(ccRaw)) && Number(ccRaw) >= 50);
+      const platePrefixVal = (document.getElementById('setVehPlatePrefix').value || '').trim().replace(/\s+/g, '');
+      const plateNumberVal = (document.getElementById('setVehPlateNumber').value || '').trim().replace(/[^0-9]/g, '').slice(0, 4);
+      const plateProvVal = (document.getElementById('setVehPlateProvince').value || '').trim();
+      syncVehPlateFromSplitInputs();
       const plateVal = (document.getElementById('setVehPlate').value || '').trim();
 
       const deprRaw = (document.getElementById('setDeprRate').value || '').replace(/,/g, '').trim();
@@ -11122,7 +11315,9 @@
         [brandFocusId, !!brandVal, 'ยี่ห้อรถ'],
         [isOther ? 'setVehCustomModel' : 'setVehModel', !!modelVal, 'รุ่นรถ'],
         ['setVehCc', ccValid, 'ขนาดเครื่องยนต์ (cc)'],
-        ['setVehPlate', !!plateVal, 'ป้ายทะเบียน'],
+        ['setVehPlatePrefix', !!platePrefixVal, 'หมวดอักษรป้ายทะเบียน'],
+        ['setVehPlateNumber', !!plateNumberVal, 'เลขทะเบียนรถ'],
+        ['setVehPlateProvince', !!plateProvVal, 'จังหวัดป้ายทะเบียน'],
         ['setDeprRate', deprRaw !== '' && !isNaN(Number(deprRaw)) && Number(deprRaw) >= 0, 'ค่าเสื่อมสภาพ (บาท/กม.)'],
         ['setMaxTrip', maxTripRaw !== '' && Number(maxTripRaw) >= 100, 'เพดาน Trip Meter (≥100 กม.)'],
         ['setTargetKm', targetKmRaw !== '' && !isNaN(Number(targetKmRaw)) && Number(targetKmRaw) >= 0, 'เป้ารายได้หลังหักต้นทุน (บาท/กม.)'],
@@ -11266,6 +11461,63 @@
       reader.readAsText(file);
       e.target.value = '';
     });
+
+    const clearHistBtn = document.getElementById('btnClearSettingsHistory');
+    if (clearHistBtn) {
+      clearHistBtn.addEventListener('click', () => {
+        if (!Array.isArray(state.settingsHistory) || state.settingsHistory.length === 0) {
+          showToast('ไม่มีประวัติการแก้ไขให้ล้าง');
+          return;
+        }
+        openConfirm(
+          'ล้างประวัติการแก้ไขการตั้งค่า?',
+          `ประวัติการแก้ไขทั้งหมด ${state.settingsHistory.length} รายการจะถูกลบออก (ค่าตั้งค่าปัจจุบันจะไม่ถูกลบ)`,
+          () => {
+            state.settingsHistory = [];
+            state.settingsUpdatedAt = null;
+            saveState();
+            renderSettingsView();
+            showToast('ล้างประวัติการแก้ไขการตั้งค่าแล้ว');
+          },
+          'ล้างประวัติ',
+          'btn-danger'
+        );
+      });
+    }
+
+    const syncLockBtn = document.getElementById('btnSyncLockNow');
+    if (syncLockBtn) {
+      syncLockBtn.addEventListener('click', () => {
+        if (typeof requestGoogleSignIn === 'function') requestGoogleSignIn(cloudState.email || '');
+      });
+    }
+
+    // Read-only preview guard when Google token is expired (never blocks offline mode)
+    const MUTATING_SELECTOR = [
+      '#saveShiftBtn', '#clearFormBtn', '#addIncomeBtn', '#addExpenseBtn',
+      '#checkinActionBtn', '#btnHomeStartShift', '#btnConfirmStartShift',
+      '#saveSettingsBtn', '#btnClearSettingsHistory', '#resetAllBtn',
+      '#btnSaveMaintEdit', '#btnAddMaintItem', '#btnSaveOilManual',
+      '#btnApplyCurrentSettingsToEntry', '#btnDetailEdit', '#btnDetailDelete', '#btnDetailRestore',
+      '#btnEmptyTrash', '#btnOpenTrash',
+      '[data-edit-id]', '[data-del-id]', '[data-toggle-hist-inc]',
+      '[data-maint-reset]', '[data-maint-del]', '[data-maint-edit]',
+      '[data-inc-del]', '[data-inc-edit]', '[data-exp-del]', '[data-exp-edit]',
+      '#importJsonInput'
+    ].join(',');
+    document.addEventListener('click', e => {
+      if (!isSyncLockActive()) return;
+      const t = e.target;
+      if (!t || !t.closest) return;
+      // Always allow sync/auth buttons and confirm modal actions
+      if (t.closest('#btnSyncLockNow, #btnGoogleSignIn, #btnCloudSyncNow, #btnGoogleSignOut, #confirmModal')) return;
+      if (t.closest(MUTATING_SELECTOR)) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (typeof e.stopImmediatePropagation === 'function') e.stopImmediatePropagation();
+        promptSyncRequired();
+      }
+    }, true);
 
     document.getElementById('resetAllBtn').addEventListener('click', () => {
       openConfirm('ล้างข้อมูลทั้งหมด?', 'ประวัติทั้งหมดและการตั้งค่าจะถูกลบออกจากเครื่องนี้ถาวร แนะนำให้สำรองไฟล์ JSON ก่อน', () => {
@@ -11705,7 +11957,29 @@
     setTimeout(trySilent, 400);
   }
 
+  function isSyncLockActive() {
+    return Boolean(cloudState && cloudState.email && !cloudAccessToken && cloudState.status !== 'offline');
+  }
+
+  function updateSyncLockUI() {
+    const banner = document.getElementById('syncLockBanner');
+    if (banner) banner.classList.toggle('open', isSyncLockActive());
+  }
+
+  function promptSyncRequired() {
+    openConfirm(
+      '🔒 กรุณาซิงค์ Google ก่อนดำเนินการ',
+      `สิทธิ์การเชื่อมต่อบัญชี ${cloudState.email || 'Google'} หมดอายุแล้ว — ตอนนี้คุณสามารถดูข้อมูลแบบพรีวิวได้อย่างเดียว กรุณาซิงค์ใหม่ก่อนเพิ่ม แก้ไข หรือลบข้อมูล`,
+      () => {
+        if (typeof requestGoogleSignIn === 'function') requestGoogleSignIn(cloudState.email || '');
+      },
+      '🔄 ซิงค์ Google ตอนนี้',
+      'btn-primary'
+    );
+  }
+
   function renderCloudUI() {
+    updateSyncLockUI();
     const outBox = document.getElementById('cloudSignedOut');
     const inBox = document.getElementById('cloudSignedIn');
     const badge = document.getElementById('cloudBadge');
