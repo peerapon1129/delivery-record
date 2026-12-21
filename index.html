@@ -8168,6 +8168,47 @@
 
     const fuelLbl = snap.fuelMode === 'auto' ? `ประมาณอัตโนมัติ (${num(snap.kmPerLiter)} กม./ล., ${fmtMoney(snap.fuelPrice, 2)}/ล.)` : 'กรอกตามจริง';
     const sheet = document.getElementById('detailSheetContent');
+    const curSt = state.settings || DEFAULT_SETTINGS;
+    const snapCmpFields = [
+      { key: 'fuelPrice', label: 'ราคาน้ำมัน', fmt: v => `${num(v).toFixed(2)} บ./ลิตร` },
+      { key: 'kmPerLiter', label: 'อัตราสิ้นเปลือง', fmt: v => `${num(v).toFixed(1)} กม./ลิตร` },
+      { key: 'fuelMode', label: 'โหมดน้ำมัน', fmt: v => v === 'actual' ? 'กรอกจริงเท่านั้น' : 'อัตโนมัติ' },
+      { key: 'depreciationRate', label: 'ค่าเสื่อม', fmt: v => `${num(v).toFixed(2)} บ./กม.` },
+      { key: 'commuteDeductHours', label: 'หักเวลาเดินทาง', fmt: v => `${num(v)} ชม.` },
+      { key: 'commuteDeductKm', label: 'หักระยะทาง', fmt: v => `${num(v)} กม.` },
+      { key: 'incentiveWhtRate', label: 'หักภาษี Incentive', fmt: v => `${num(v).toFixed(1)}%` },
+      { key: 'targetNetPerKm', label: 'เป้า/กม.', fmt: v => `${num(v).toFixed(1)} บ.` },
+      { key: 'targetNetPerHour', label: 'เป้า/ชม.', fmt: v => `${num(v).toFixed(0)} บ.` }
+    ];
+    const snapDiffs = isDeleted ? [] : snapCmpFields.filter(f => {
+      const av = snap[f.key] !== undefined ? snap[f.key] : DEFAULT_SETTINGS[f.key];
+      const bv = curSt[f.key] !== undefined ? curSt[f.key] : DEFAULT_SETTINGS[f.key];
+      return f.key === 'fuelMode' ? String(av) !== String(bv) : Math.abs(num(av) - num(bv)) > 0.001;
+    });
+    const evIfCurrent = (!isDeleted && snapDiffs.length > 0)
+      ? evaluateEntry(Object.assign({}, e, { settingsSnapshot: cloneSettingsSnapshot(curSt) }), curSt)
+      : null;
+    const snapBoxHtml = isDeleted ? '' : (snapDiffs.length === 0
+      ? `<div class="detail-sec"><div style="font-size:11.5px; color:var(--ok); font-weight:700;">✅ รายการนี้ใช้ค่าตั้งค่าปัจจุบันแล้ว</div></div>`
+      : `<div class="detail-sec">
+          <div class="detail-sec-title"><span>⚙️ ค่าคำนวณต่างจากปัจจุบัน</span><span style="color:var(--warn); font-weight:700;">${snapDiffs.length} จุด</span></div>
+          <div style="background:rgba(245,158,11,0.09); border:1px solid rgba(245,158,11,0.40); border-radius:12px; padding:9px 10px;">
+            ${snapDiffs.map(f => {
+              const av = snap[f.key] !== undefined ? snap[f.key] : DEFAULT_SETTINGS[f.key];
+              const bv = curSt[f.key] !== undefined ? curSt[f.key] : DEFAULT_SETTINGS[f.key];
+              return `<div style="display:flex; justify-content:space-between; gap:8px; font-size:11.5px; padding:2px 0;">
+                <span style="color:var(--text-muted);">${esc(f.label)}</span>
+                <span style="font-weight:700; color:var(--text); text-align:right;">${esc(f.fmt(av))} <span style="color:var(--text-muted);">→</span> <span style="color:var(--primary);">${esc(f.fmt(bv))}</span></span>
+              </div>`;
+            }).join('')}
+            <div style="display:flex; justify-content:space-between; gap:8px; font-size:11.8px; border-top:1px dashed rgba(245,158,11,0.35); margin-top:6px; padding-top:6px;">
+              <span style="color:var(--text-muted);">รายได้หลังหักต้นทุน</span>
+              <span style="font-weight:800; color:var(--text);">${fmtMoney(ev.netProfit, 0)} → <span style="color:${evIfCurrent.netProfit < 0 ? 'var(--danger)' : 'var(--ok)'};">${fmtMoney(evIfCurrent.netProfit, 0)}</span></span>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="btnApplyCurrentSettingsToEntry" style="width:100%; margin-top:8px;">🔄 รับค่าตั้งค่าปัจจุบันกับรายการนี้</button>
+          </div>
+        </div>`);
+
     sheet.innerHTML = `
       <div class="detail-head">
         <div>
@@ -8220,6 +8261,7 @@
         </div>
       </div>
 
+      ${snapBoxHtml}
       ${editHistHtml}
 
       <div class="detail-actions">
@@ -8238,6 +8280,39 @@
     const close = () => modal.classList.remove('open');
     document.getElementById('btnCloseDetailModal').onclick = close;
     document.getElementById('btnDetailCloseBtn').onclick = close;
+    const applyCurBtn = document.getElementById('btnApplyCurrentSettingsToEntry');
+    if (applyCurBtn && !isDeleted && snapDiffs.length > 0) {
+      applyCurBtn.onclick = () => {
+        const diffSummary = snapDiffs.map(f => {
+          const av = snap[f.key] !== undefined ? snap[f.key] : DEFAULT_SETTINGS[f.key];
+          const bv = curSt[f.key] !== undefined ? curSt[f.key] : DEFAULT_SETTINGS[f.key];
+          return `${f.label}: ${f.fmt(av)} → ${f.fmt(bv)}`;
+        });
+        openConfirm(
+          'รับค่าตั้งค่าปัจจุบัน?',
+          `อัปเดตรายการวันที่ ${fmtDateTh(e.date)} ให้ใช้ค่าตั้งค่าปัจจุบัน (${snapDiffs.length} จุด) — รายได้หลังหักต้นทุนจะเปลี่ยนจาก ${fmtMoney(ev.netProfit, 0)} เป็น ${fmtMoney(evIfCurrent.netProfit, 0)}`,
+          () => {
+            const target = (state.entries || []).find(x => x.id === e.id);
+            if (!target) return;
+            target.settingsSnapshot = cloneSettingsSnapshot(state.settings);
+            target.updatedAt = new Date().toISOString();
+            if (!Array.isArray(target.editHistory)) target.editHistory = [];
+            target.editHistory.unshift({
+              at: target.updatedAt,
+              changes: ['อัปเดตให้ใช้ค่าตั้งค่าปัจจุบัน: ' + diffSummary.join(', ')]
+            });
+            saveState();
+            renderHistoryView();
+            if (typeof renderSummaryView === 'function') renderSummaryView();
+            if (typeof renderHomeView === 'function') renderHomeView();
+            showToast('อัปเดตรายการนี้ให้ใช้ค่าตั้งค่าปัจจุบันแล้ว');
+            openDetailModal(target.id, false);
+          },
+          'ยืนยันรับค่าปัจจุบัน',
+          'btn-primary'
+        );
+      };
+    }
     if (isDeleted) {
       document.getElementById('btnDetailRestore').onclick = () => {
         close();
