@@ -6744,14 +6744,14 @@
         gChipEl.className = gChipCls;
         gChipEl.style.background = (pct >= 75 && pct < 100) ? 'rgba(14,165,233,0.14)' : '';
         gChipEl.style.color = (pct >= 75 && pct < 100) ? '#0284C7' : '';
-        gEarnedEl.textContent = fmtMoney(monthNet, 0);
+        gEarnedEl.textContent = fmtMoney(monthNet, 2);
         gEarnedEl.style.color = gColor;
         document.getElementById('sumGoalTargetLbl').textContent = `เป้า ${fmtMoney(targetMonthly, 0)} (${fmtMonthTh(activeMonth)})`;
         gFillEl.style.width = `${Math.min(100, pct).toFixed(1)}%`;
         gFillEl.style.background = gGrad;
         gCard.style.borderColor = gBorder;
-        document.getElementById('sumGoalRemain').textContent = remain > 0 ? `ขาดอีก ${fmtMoney(remain, 0)}` : `🎉 ทะลุเป้าแล้ว +${fmtMoney(monthNet - targetMonthly, 0)}`;
-        document.getElementById('sumGoalDailyNeed').textContent = remain > 0 ? `เฉลี่ยวันละ ${fmtMoney(dailyNeed, 0)} (${daysLeft} วันที่เหลือ)` : 'เยี่ยมมาก!';
+        document.getElementById('sumGoalRemain').textContent = remain > 0 ? `ขาดอีก ${fmtMoney(remain, 2)}` : `🎉 ทะลุเป้าแล้ว +${fmtMoney(monthNet - targetMonthly, 2)}`;
+        document.getElementById('sumGoalDailyNeed').textContent = remain > 0 ? `เฉลี่ยวันละ ${fmtMoney(dailyNeed, 2)} (${daysLeft} วันที่เหลือ)` : 'เยี่ยมมาก!';
       } else {
         gCard.style.display = 'none';
       }
@@ -6770,7 +6770,7 @@
           const ev = evaluateEntry(e, state.settings);
           const h = Math.max(6, Math.round((Math.abs(ev.netProfit) / maxAbs) * 76));
           const dd = (e.date || '').slice(8, 10);
-          return `<div class="dv-col" title="${fmtDateTh(e.date)}: ${fmtMoney(ev.netProfit, 0)} (${ev.verdict.title})">
+          return `<div class="dv-col" title="${fmtDateTh(e.date)}: ${fmtMoney(ev.netProfit, 2)} (${ev.verdict.title})">
             <div class="dv-bar ${ev.verdict.level}" style="height:${h}px;"></div>
             <div class="dv-lbl">${dd}</div>
           </div>`;
@@ -6817,8 +6817,8 @@
               <div class="tb-sub">${b.count} รอบ • ${formatDuration(b.min)}</div>
             </div>
             <div class="tb-right">
-              <div style="font-weight:800; color:${b.net >= 0 ? 'var(--ok)' : 'var(--danger)'};">${fmtMoney(b.net, 0)}</div>
-              <div class="tb-sub">${fmtMoney(b.rate, 0)}/ชม. (หักต้นทุน)</div>
+              <div style="font-weight:800; color:${b.net >= 0 ? 'var(--ok)' : 'var(--danger)'};">${fmtMoney(b.net, 2)}</div>
+              <div class="tb-sub">${fmtMoney(b.rate, 2)}/ชม. (หักต้นทุน)</div>
             </div>
           </div>
         `).join('');
@@ -7488,17 +7488,17 @@
     const _jphEl = document.getElementById('lvJphTag');
     if (_jphEl) _jphEl.textContent = ev.hours > 0 ? `• ${ev.jobsPerHour.toFixed(1)} งาน/ชม.` : '';
     document.getElementById('overnightChip').style.display = ev.timeInfo.overnight ? 'inline-flex' : 'none';
-    document.getElementById('calcGrossHr').textContent = fmtMoney(ev.grossPerHr, 0);
+    document.getElementById('calcGrossHr').textContent = fmtMoney(ev.grossPerHr, 2);
 
     // Live Verdict Card
     const lv = document.getElementById('liveVerdict');
     lv.className = `verdict-card ${ev.verdict.level}`;
     document.getElementById('lvTitle').textContent = ev.verdict.title;
     document.getElementById('lvNet').textContent = fmtMoney(ev.netProfit, 2);
-    document.getElementById('lvGross').textContent = fmtMoney(ev.grossIncome, 0);
-    document.getElementById('lvCost').textContent = fmtMoney(ev.totalAllCost, 0);
+    document.getElementById('lvGross').textContent = fmtMoney(ev.grossIncome, 2);
+    document.getElementById('lvCost').textContent = fmtMoney(ev.totalAllCost, 2);
     document.getElementById('lvPerKm').textContent = fmtMoney(ev.netPerKm, 2);
-    document.getElementById('lvPerHr').textContent = fmtMoney(ev.netPerHr, 0);
+    document.getElementById('lvPerHr').textContent = fmtMoney(ev.netPerHr, 2);
 
     const lvIncBar = document.getElementById('lvIncentiveBar');
     if (ev.incentiveGross > 0) {
@@ -7525,7 +7525,7 @@
     updateIncentivePreview();
 
     // Income List
-    document.getElementById('incomeTotalChip').textContent = `รวม ${fmtMoney(ev.grossIncome, 0)}`;
+    document.getElementById('incomeTotalChip').textContent = `รวม ${fmtMoney(ev.grossIncome, 2)}`;
     const incList = document.getElementById('incomeList');
     if (d.incomes.length === 0) {
       incList.innerHTML = `<div class="empty-hint">ยังไม่มีรายการรายได้ กดเลือกค่ายด้านบนแล้วเพิ่มยอดได้เลย</div>`;
@@ -7537,7 +7537,7 @@
         const payDate = item.incentivePayDate || getNextDayStr(d.date);
         const metaParts = [];
         if (item.jobs) metaParts.push(`${item.jobs} ออเดอร์`);
-        if (num(item.amount) > 0 && inc.gross > 0) metaParts.push(`รอบวิ่ง ${fmtMoney(item.amount, 0)}`);
+        if (num(item.amount) > 0 && inc.gross > 0) metaParts.push(`รอบวิ่ง ${fmtMoney(item.amount, 2)}`);
         if (inc.gross > 0) {
           metaParts.push(`🎁 Inc ${fmtMoney(inc.net, 2)} (หัก ${inc.rate}%)`);
         }
@@ -7560,7 +7560,7 @@
             const stKey = item.incentiveStatus === 'paid' ? 'paid' : 'pending';
             const stLbl = stKey === 'paid' ? '✅ เข้าแล้ว' : '⏳ รอเงินเข้า';
             return `<div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px; font-size:11.5px; color:var(--warn); font-weight:600; white-space:normal; line-height:1.45; word-break:break-word; padding-top:5px; border-top:1px dashed var(--border);">
-              <span>${inc.rate > 0 ? `🎁 Incentive ${fmtMoney(inc.gross, 0)} − ภาษี ${inc.rate}% (${fmtMoney(inc.wht, 2)}) = สุทธิ ${fmtMoney(inc.net, 2)}` : `🎁 Incentive ${fmtMoney(inc.net, 2)} (ไม่หักภาษีซ้ำ)`}</span>
+              <span>${inc.rate > 0 ? `🎁 Incentive ${fmtMoney(inc.gross, 2)} − ภาษี ${inc.rate}% (${fmtMoney(inc.wht, 2)}) = สุทธิ ${fmtMoney(inc.net, 2)}` : `🎁 Incentive ${fmtMoney(inc.net, 2)} (ไม่หักภาษีซ้ำ)`}</span>
               <button type="button" class="inc-status-btn ${stKey}" data-toggle-draft-inc-status="${item.id}">${stLbl}</button>
             </div>`;
           })() : ''}
@@ -7569,7 +7569,7 @@
     }
 
     // Expense List
-    document.getElementById('expenseTotalChip').textContent = `รวม ${fmtMoney(ev.cashExpenses, 0)}`;
+    document.getElementById('expenseTotalChip').textContent = `รวม ${fmtMoney(ev.cashExpenses, 2)}`;
     const fuelHint = document.getElementById('fuelEstHint');
     if (ev.fuelEstimated) {
       fuelHint.style.display = 'block';
@@ -7907,23 +7907,23 @@
 
     sv.className = `verdict-card ${vClass}`;
     document.getElementById('sumTitle').textContent = useGrossSum ? `${vTitle} • โหมดยังไม่หักรายจ่าย` : vTitle;
-    document.getElementById('sumNet').textContent = fmtMoney(sumMainVal, 0);
+    document.getElementById('sumNet').textContent = fmtMoney(sumMainVal, 2);
     document.getElementById('sumGrossPerKm').textContent = fmtMoney(grossPerKm, 2);
     document.getElementById('sumCostPerKm').textContent = fmtMoney(costPerKm, 2);
     document.getElementById('sumNetPerKm').textContent = fmtMoney(sumMainPerKm, 2);
-    document.getElementById('sumNetPerHr').textContent = fmtMoney(sumMainPerHr, 0);
+    document.getElementById('sumNetPerHr').textContent = fmtMoney(sumMainPerHr, 2);
 
     // KPIs
-    document.getElementById('kpiGross').textContent = fmtMoney(totalGross, 0);
+    document.getElementById('kpiGross').textContent = fmtMoney(totalGross, 2);
     document.getElementById('kpiDays').textContent = totalIncNet > 0
-      ? `${list.length} วัน • ออเดอร์ ${fmtMoney(totalBase, 0)} + Inc เข้าแล้ว ${fmtMoney(totalIncPaid, 0)}${totalIncPending > 0 ? ` • ⏳ พักรอ ${fmtMoney(totalIncPending, 0)}` : ' • ✅ ครบแล้ว'}`
+      ? `${list.length} วัน • ออเดอร์ ${fmtMoney(totalBase, 2)} + Inc เข้าแล้ว ${fmtMoney(totalIncPaid, 2)}${totalIncPending > 0 ? ` • ⏳ พักรอ ${fmtMoney(totalIncPending, 2)}` : ' • ✅ ครบแล้ว'}`
       : `${list.length} วันทำงาน • ${totalJobs} ออเดอร์`;
-    document.getElementById('kpiTotalCost').textContent = fmtMoney(totalCost, 0);
-    document.getElementById('kpiCostSplit').textContent = `รายจ่าย ${fmtMoney(totalCash, 0)} • เสื่อม ${fmtMoney(totalDepr, 0)}`;
+    document.getElementById('kpiTotalCost').textContent = fmtMoney(totalCost, 2);
+    document.getElementById('kpiCostSplit').textContent = `รายจ่าย ${fmtMoney(totalCash, 2)} • เสื่อม ${fmtMoney(totalDepr, 2)}`;
     document.getElementById('kpiDist').textContent = `${totalDist.toFixed(1)} กม.`;
     document.getElementById('kpiAvgDist').textContent = `เฉลี่ย ${(fullEntryCount ? totalDist / fullEntryCount : 0).toFixed(1)} กม./วัน`;
     document.getElementById('kpiHours').textContent = `${totalHours.toFixed(1)} ชม.`;
-    document.getElementById('kpiGrossHr').textContent = `รายได้ ${fmtMoney(grossPerHr, 0)}/ชม.`;
+    document.getElementById('kpiGrossHr').textContent = `รายได้ ${fmtMoney(grossPerHr, 2)}/ชม.`;
     const avgPerOrder = totalJobs > 0 ? totalGross / totalJobs : 0;
     const basePerOrder = totalJobs > 0 ? totalBase / totalJobs : 0;
     const netPerOrder = totalJobs > 0 ? netProfit / totalJobs : 0;
@@ -7941,13 +7941,13 @@
     const hrColor = sumMainPerHr >= targetHr ? 'var(--primary)' : (sumMainPerHr >= 0 ? '#F59E0B' : '#DC2626');
     document.getElementById('sumRingKm').innerHTML = buildProgressRingSvg(sumMainPerKm, targetKm, kmColor, fmtMoney(sumMainPerKm, 1));
     document.getElementById('sumRingKmSub').textContent = `เป้า ${fmtMoney(targetKm, 0)}/กม.`;
-    document.getElementById('sumRingHr').innerHTML = buildProgressRingSvg(sumMainPerHr, targetHr, hrColor, fmtMoney(sumMainPerHr, 0));
+    document.getElementById('sumRingHr').innerHTML = buildProgressRingSvg(sumMainPerHr, targetHr, hrColor, fmtMoney(sumMainPerHr, 2));
     document.getElementById('sumRingHrSub').textContent = `เป้า ${fmtMoney(targetHr, 0)}/ชม.`;
 
     const costRatio = totalGross > 0 ? (totalCost / totalGross) * 100 : 0;
     const avgDayNet = list.length > 0 ? netProfit / list.length : 0;
     document.getElementById('kpiCostRatio').textContent = `${costRatio.toFixed(1)}%`;
-    document.getElementById('kpiAvgDaySub').textContent = `เฉลี่ยต่อวัน ${fmtMoney(avgDayNet, 0)}`;
+    document.getElementById('kpiAvgDaySub').textContent = `เฉลี่ยต่อวัน ${fmtMoney(avgDayNet, 2)}`;
     let allPendingAmt = 0;
     let allPendingDays = 0;
     state.entries.forEach(ent => {
@@ -7962,7 +7962,7 @@
     const pendSub = document.getElementById('kpiPendingSub');
     const pendBox = document.getElementById('sumPendingBox');
     const grossBox = document.getElementById('kpiGrossBox');
-    pendEl.textContent = fmtMoney(totalIncPending, 0);
+    pendEl.textContent = fmtMoney(totalIncPending, 2);
     pendEl.style.color = totalIncPending > 0 ? 'var(--warn)' : 'var(--ok)';
     if (pendSub) {
       pendSub.textContent = totalIncPending > 0 ? 'แตะไปติ๊กในประวัติ ›' : 'ไม่มีรอเงินเข้าในช่วงนี้';
@@ -7977,7 +7977,7 @@
     if (globalAlert) {
       if (allPendingAmt > 0) {
         globalAlert.style.display = 'flex';
-        globalAlert.innerHTML = `<span>⏳ มี Incentive รอเงินเข้า <strong>${fmtMoney(allPendingAmt, 0)}</strong> (${allPendingDays} วัน)</span><span style="white-space:nowrap; color:var(--warn);">แตะดู ›</span>`;
+        globalAlert.innerHTML = `<span>⏳ มี Incentive รอเงินเข้า <strong>${fmtMoney(allPendingAmt, 2)}</strong> (${allPendingDays} วัน)</span><span style="white-space:nowrap; color:var(--warn);">แตะดู ›</span>`;
       } else {
         globalAlert.style.display = 'none';
         globalAlert.innerHTML = '';
@@ -8052,10 +8052,10 @@
             const prev = trendData[trendData.length - 2].net;
             const diff = last - prev;
             if (diff > 0) {
-              trendChip.textContent = `▲ +${fmtMoney(diff, 0)} เทียบวันก่อน`;
+              trendChip.textContent = `▲ +${fmtMoney(diff, 2)} เทียบวันก่อน`;
               trendChip.className = 'chip ok';
             } else if (diff < 0) {
-              trendChip.textContent = `▼ ${fmtMoney(diff, 0)} เทียบวันก่อน`;
+              trendChip.textContent = `▼ ${fmtMoney(diff, 2)} เทียบวันก่อน`;
               trendChip.className = 'chip bad';
             } else {
               trendChip.textContent = 'เท่าวันก่อน';
@@ -8134,7 +8134,7 @@
         <svg width="124" height="124" viewBox="0 0 120 120">
           ${segs}
           <text x="60" y="57" text-anchor="middle" font-size="10" fill="var(--text-muted)" font-weight="600">รายได้รวม</text>
-          <text x="60" y="72" text-anchor="middle" font-size="13" fill="var(--text)" font-weight="800">${fmtMoney(totalGross, 0)}</text>
+          <text x="60" y="72" text-anchor="middle" font-size="13" fill="var(--text)" font-weight="800">${fmtMoney(totalGross, 2)}</text>
         </svg>
       </div>`;
       platEl.innerHTML = plats.map(p => {
@@ -8144,9 +8144,9 @@
             <div class="bar-head">
               <span style="display:flex; align-items:center; gap:7px;">
                 <span class="plat-swatch" style="background:${p.color}; width:11px; height:11px; border-radius:3px;"></span>
-                ${esc(p.name)} ${p.jobs ? `<span style="color:var(--text-muted);font-weight:500;">(${p.jobs} ออเดอร์ • ${fmtMoney(p.amount / p.jobs, 0)}/ออเดอร์)</span>` : ''}
+                ${esc(p.name)} ${p.jobs ? `<span style="color:var(--text-muted);font-weight:500;">(${p.jobs} ออเดอร์ • ${fmtMoney(p.amount / p.jobs, 2)}/ออเดอร์)</span>` : ''}
               </span>
-              <span>${fmtMoney(p.amount, 0)} <span style="color:var(--text-muted);font-weight:500;">(${pct.toFixed(0)}%)</span></span>
+              <span>${fmtMoney(p.amount, 2)} <span style="color:var(--text-muted);font-weight:500;">(${pct.toFixed(0)}%)</span></span>
             </div>
             <div class="bar-track"><div class="bar-fill" style="width:${pct.toFixed(1)}%; background:${p.color};"></div></div>
           </div>
@@ -8160,9 +8160,9 @@
     } else {
       const topPlat = plats[0];
       sumInsEl.innerHTML = `
-        <div class="insight-row"><span class="ik" style="display:inline-flex;align-items:center;gap:5px;">${getUiIconHtml('trophy', '🏆', true)} วันที่รายได้ดีที่สุด</span><span class="iv" style="color:var(--ok);">${bestDay ? `${fmtDateTh(bestDay.date)} (${fmtMoney(bestDay.net, 0)})` : '-'}</span></div>
-        <div class="insight-row"><span class="ik" style="display:inline-flex;align-items:center;gap:5px;white-space:nowrap;">${getUiIconHtml('gift', '🎁', true)} วันรับ Inc สูงสุด</span><span class="iv" style="white-space:nowrap; color:${bestIncDay ? 'var(--ok)' : 'var(--text-muted)'};">${bestIncDay ? `${fmtDateTh(bestIncDay.date)} (${fmtMoney(bestIncDay.amt, 0)})` : 'ยังไม่มี Inc'}</span></div>
-        <div class="insight-row"><span class="ik" style="display:inline-flex;align-items:center;gap:5px;">${getUiIconHtml('star', '⭐', true)} ค่ายทำรายได้อันดับ 1</span><span class="iv">${topPlat ? `<span style="color:${topPlat.color};">${esc(topPlat.name)}</span> (${fmtMoney(topPlat.amount, 0)})` : '-'}</span></div>
+        <div class="insight-row"><span class="ik" style="display:inline-flex;align-items:center;gap:5px;">${getUiIconHtml('trophy', '🏆', true)} วันที่รายได้ดีที่สุด</span><span class="iv" style="color:var(--ok);">${bestDay ? `${fmtDateTh(bestDay.date)} (${fmtMoney(bestDay.net, 2)})` : '-'}</span></div>
+        <div class="insight-row"><span class="ik" style="display:inline-flex;align-items:center;gap:5px;white-space:nowrap;">${getUiIconHtml('gift', '🎁', true)} วันรับ Inc สูงสุด</span><span class="iv" style="white-space:nowrap; color:${bestIncDay ? 'var(--ok)' : 'var(--text-muted)'};">${bestIncDay ? `${fmtDateTh(bestIncDay.date)} (${fmtMoney(bestIncDay.amt, 2)})` : 'ยังไม่มี Inc'}</span></div>
+        <div class="insight-row"><span class="ik" style="display:inline-flex;align-items:center;gap:5px;">${getUiIconHtml('star', '⭐', true)} ค่ายทำรายได้อันดับ 1</span><span class="iv">${topPlat ? `<span style="color:${topPlat.color};">${esc(topPlat.name)}</span> (${fmtMoney(topPlat.amount, 2)})` : '-'}</span></div>
       `;
     }
 
@@ -8187,7 +8187,7 @@
           <div class="bar-row">
             <div class="bar-head">
               <span>${esc(it.label)}</span>
-              <span>${fmtMoney(it.amount, 0)} <span style="color:var(--text-muted);font-weight:500;">(${pct.toFixed(0)}%)</span></span>
+              <span>${fmtMoney(it.amount, 2)} <span style="color:var(--text-muted);font-weight:500;">(${pct.toFixed(0)}%)</span></span>
             </div>
             <div class="bar-track"><div class="bar-fill" style="width:${pct.toFixed(1)}%; background:${it.color};"></div></div>
           </div>
@@ -8372,19 +8372,19 @@
               <div style="font-size:11.5px; color:var(--text-muted);">
                 ${ev.incomeOnly ? '💰 เฉพาะยอดเงิน (ข้อมูลเก่า)' : (e.startTime && e.endTime ? `${e.startTime}–${e.endTime} (${formatDuration(ev.minutes)})` : formatDuration(ev.minutes))}
                 ${ev.distInfo.rolledOver ? ' • 🔄 วนรอบหน้าปัดไมล์' : ''}
-                ${ev.incentivePaidNet > 0 ? ` • 🎁 Inc เข้าแล้ว ${fmtMoney(ev.incentivePaidNet, 0)}` : ''}${ev.incentivePendingNet > 0 ? ` • ⏳ พักรอ ${fmtMoney(ev.incentivePendingNet, 0)}` : ''}
+                ${ev.incentivePaidNet > 0 ? ` • 🎁 Inc เข้าแล้ว ${fmtMoney(ev.incentivePaidNet, 2)}` : ''}${ev.incentivePendingNet > 0 ? ` • ⏳ พักรอ ${fmtMoney(ev.incentivePendingNet, 2)}` : ''}
               </div>
               ${formatVehicleInlineHtml(e.settingsSnapshot, true)}
             </div>
             <div style="text-align:right; flex-shrink:0;">
               <div style="font-size:10px; font-weight:600; color:var(--text-muted); margin-bottom:2px;">${useGrossHist ? 'รายได้รวม (ยังไม่หัก)' : 'รายได้หลังหักต้นทุน'}</div>
-              <span class="chip ${chipCls}" style="font-size:13px;">${histMainVal >= 0 ? '+' : ''}${fmtMoney(histMainVal, 0)}</span>
+              <span class="chip ${chipCls}" style="font-size:13px;">${histMainVal >= 0 ? '+' : ''}${fmtMoney(histMainVal, 2)}</span>
               <div><span class="hist-tap-hint">ดูรายละเอียด ›</span></div>
             </div>
           </div>
           <div class="hist-stats">
-            <div><div class="lbl">รายได้</div><div class="val" style="color:var(--ok);">${fmtMoney(ev.grossIncome, 0)}</div></div>
-            <div><div class="lbl">ต้นทุนรวม</div><div class="val" style="color:var(--danger);">${fmtMoney(ev.totalAllCost, 0)}</div></div>
+            <div><div class="lbl">รายได้</div><div class="val" style="color:var(--ok);">${fmtMoney(ev.grossIncome, 2)}</div></div>
+            <div><div class="lbl">ต้นทุนรวม</div><div class="val" style="color:var(--danger);">${fmtMoney(ev.totalAllCost, 2)}</div></div>
             <div><div class="lbl">ระยะทาง</div><div class="val">${ev.distance.toFixed(1)} กม.</div></div>
             <div><div class="lbl">หักต้นทุน/กม.</div><div class="val">${fmtMoney(ev.netPerKm, 2)}</div></div>
           </div>
@@ -8395,7 +8395,7 @@
               const inc = calcItemIncentive(i, (e.settingsSnapshot || state.settings).incentiveWhtRate);
               const stKey = i.incentiveStatus === 'paid' ? 'paid' : 'pending';
               const stLbl = stKey === 'paid' ? '✅ เข้าแล้ว' : '⏳ รอเงินเข้า';
-              return `<button type="button" class="inc-status-btn ${stKey}" data-toggle-hist-inc="${e.id}:${i.id}">${esc(i.platformName)} ${fmtMoney(inc.net, 0)} • ${stLbl}</button>`;
+              return `<button type="button" class="inc-status-btn ${stKey}" data-toggle-hist-inc="${e.id}:${i.id}">${esc(i.platformName)} ${fmtMoney(inc.net, 2)} • ${stLbl}</button>`;
             }).join('');
             return `<div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:7px;">
               <span style="font-size:11px; color:var(--text-muted); font-weight:700;">สถานะ Incentive:</span>${pills}
@@ -8408,7 +8408,7 @@
             const fuelLbl = snap.fuelMode === 'auto' ? `น้ำมันประมาณ ${num(snap.kmPerLiter)} กม./ล., ${fmtMoney(snap.fuelPrice, 2)}/ล.` : 'น้ำมันกรอกจริง';
             return `<div style="font-size:11px; color:var(--text-muted); margin-top:7px; padding:6px 8px; border-radius:8px; background:var(--surface-2); border:1px solid var(--border); line-height:1.45;">
               ${isOld ? `<span class="chip warn" style="font-size:10px; padding:1px 6px; margin-right:4px;">เรทเดิม ณ วันที่บันทึก</span>` : `<span style="font-weight:700;">เรท ณ วันบันทึก:</span> `}
-              เสื่อม ${fmtMoney(snap.depreciationRate, 2)}/กม. • ภาษี Inc ${num(snap.incentiveWhtRate)}% • เป้า ${fmtMoney(snap.targetNetPerKm, 0)}/กม., ${fmtMoney(snap.targetNetPerHour, 0)}/ชม. • ไมล์ ${Number(snap.maxTrip).toLocaleString('th-TH')} กม. • ${fuelLbl}
+              เสื่อม ${fmtMoney(snap.depreciationRate, 2)}/กม. • ภาษี Inc ${num(snap.incentiveWhtRate)}% • เป้า ${fmtMoney(snap.targetNetPerKm, 0)}/กม., ${fmtMoney(snap.targetNetPerHour, 0)}/ชม. • หักเวลา ${num(snap.commuteDeductHours)} ชม. • หักระยะทาง ${num(snap.commuteDeductKm)} กม. • ไมล์ ${Number(snap.maxTrip).toLocaleString('th-TH')} กม. • ${fuelLbl}
             </div>`;
           })()}
           ${Array.isArray(e.editHistory) && e.editHistory.length > 0 ? `
@@ -8477,9 +8477,19 @@
           <div style="font-weight:800; color:var(--danger); white-space:nowrap;">-${fmtMoney(ev.fuelCost, 2)}</div>
         </div>`
       : '';
-    const expHtml = (expList.length === 0 && !autoFuelDetailCard)
-      ? `<div style="font-size:12px; color:var(--text-muted); padding:6px 0;">ไม่มีรายการรายจ่ายอื่นๆ ที่กรอกเพิ่ม</div>`
-      : autoFuelDetailCard + expList.map(x => {
+    const deprDetailCard = (!ev.incomeOnly && ev.deprCost > 0)
+      ? `<div class="detail-row-item">
+          <div style="min-width:0;">
+            <div style="font-weight:700;">🔧 ค่าเสื่อมสภาพ</div>
+            <div style="font-size:11px; color:var(--text-muted);">${ev.distance.toFixed(1)} กม. • ${fmtMoney(snap.depreciationRate, 2)}/กม.</div>
+          </div>
+          <div style="font-weight:800; color:var(--danger); white-space:nowrap;">-${fmtMoney(ev.deprCost, 2)}</div>
+        </div>`
+      : '';
+    const detailCostCount = (autoFuelDetailCard ? 1 : 0) + (deprDetailCard ? 1 : 0) + expList.length;
+    const expHtml = detailCostCount === 0
+      ? `<div style="font-size:12px; color:var(--text-muted); padding:6px 0;">ไม่มีรายการรายจ่ายและต้นทุน</div>`
+      : autoFuelDetailCard + deprDetailCard + expList.map(x => {
           const catKey = x.category || x.cat; const meta = EXPENSE_CATS[catKey] || { label: catKey || 'อื่นๆ', icon: '•' };
           return `<div class="detail-row-item">
             <div style="min-width:0;">
@@ -8538,7 +8548,7 @@
             }).join('')}
             <div style="display:flex; justify-content:space-between; gap:8px; font-size:11.8px; border-top:1px dashed rgba(245,158,11,0.35); margin-top:6px; padding-top:6px;">
               <span style="color:var(--text-muted);">รายได้หลังหักต้นทุน</span>
-              <span style="font-weight:800; color:var(--text);">${fmtMoney(ev.netProfit, 0)} → <span style="color:${evIfCurrent.netProfit < 0 ? 'var(--danger)' : 'var(--ok)'};">${fmtMoney(evIfCurrent.netProfit, 0)}</span></span>
+              <span style="font-weight:800; color:var(--text);">${fmtMoney(ev.netProfit, 2)} → <span style="color:${evIfCurrent.netProfit < 0 ? 'var(--danger)' : 'var(--ok)'};">${fmtMoney(evIfCurrent.netProfit, 2)}</span></span>
             </div>
             <button type="button" class="btn btn-primary btn-sm" id="btnApplyCurrentSettingsToEntry" style="width:100%; margin-top:8px;">🔄 รับค่าตั้งค่าปัจจุบันกับรายการนี้</button>
           </div>
@@ -8567,8 +8577,8 @@
         <div class="detail-grid">
           <div class="detail-kv"><div class="k">เวลาทำงาน</div><div class="v">${e.startTime && e.endTime ? `${e.startTime}–${e.endTime}` : '-'} (${formatDuration(ev.minutes)}${ev.commuteDeductHours > 0 ? ` • หักเดินทาง ${ev.commuteDeductHours} ชม.` : ''})</div></div>
           <div class="detail-kv"><div class="k">${snap.oilMode === 'odo' ? 'เลขไมล์ (ODO)' : 'เลขไมล์ (Trip)'}</div><div class="v">${e.startOdo || '-'} → ${e.endOdo || '-'}${ev.distInfo.rolledOver ? ' 🔄' : ''}</div></div>
-          <div class="detail-kv"><div class="k">ระยะทางรวม</div><div class="v">${ev.distance.toFixed(1)} กม.</div></div>
-          <div class="detail-kv"><div class="k">รายได้/ชม. (หักต้นทุน)</div><div class="v">${fmtMoney(ev.netPerHr, 0)}</div></div>
+          <div class="detail-kv"><div class="k">ระยะทางรวม</div><div class="v">${ev.distance.toFixed(1)} กม.${ev.commuteDeductKm > 0 ? ` <span style="font-size:11px; color:var(--text-muted); font-weight:600;">(หักเดินทาง ${ev.commuteDeductKm} กม.)</span>` : ''}</div></div>
+          <div class="detail-kv"><div class="k">รายได้/ชม. (หักต้นทุน)</div><div class="v">${fmtMoney(ev.netPerHr, 2)}</div></div>
           <div class="detail-kv"><div class="k">รายได้รวม</div><div class="v" style="color:var(--ok);">${fmtMoney(ev.grossIncome, 2)}</div></div>
           <div class="detail-kv"><div class="k">ต้นทุนรวม</div><div class="v" style="color:var(--danger);">${fmtMoney(ev.totalAllCost, 2)}</div></div>
           <div class="detail-kv"><div class="k">รายได้/กม. (หักต้นทุน)</div><div class="v">${fmtMoney(ev.netPerKm, 2)}</div></div>
@@ -8582,7 +8592,7 @@
       </div>
 
       <div class="detail-sec">
-        <div class="detail-sec-title"><span>รายการรายจ่ายอื่นๆ</span><span>${expList.length} รายการ</span></div>
+        <div class="detail-sec-title"><span>รายการรายจ่ายและต้นทุน</span><span>${detailCostCount} รายการ</span></div>
         ${expHtml}
       </div>
 
@@ -8592,7 +8602,7 @@
       <div class="detail-sec">
         <div class="detail-sec-title"><span>เรทการคำนวณ ณ วันที่บันทึก</span></div>
         <div style="font-size:11.5px; color:var(--text-muted); padding:8px 10px; border-radius:10px; background:var(--surface-2); border:1px solid var(--border); line-height:1.5;">
-          ค่าเสื่อม ${fmtMoney(snap.depreciationRate, 2)}/กม. • ภาษี Inc ${num(snap.incentiveWhtRate)}% • เป้า ${fmtMoney(snap.targetNetPerKm, 0)}/กม., ${fmtMoney(snap.targetNetPerHour, 0)}/ชม. • ไมล์วนรอบ ${Number(snap.maxTrip).toLocaleString('th-TH')} กม. • น้ำมัน: ${fuelLbl}
+          ค่าเสื่อม ${fmtMoney(snap.depreciationRate, 2)}/กม. • ภาษี Inc ${num(snap.incentiveWhtRate)}% • เป้า ${fmtMoney(snap.targetNetPerKm, 0)}/กม., ${fmtMoney(snap.targetNetPerHour, 0)}/ชม. • หักเวลา ${num(snap.commuteDeductHours)} ชม. • หักระยะทาง ${num(snap.commuteDeductKm)} กม. • ไมล์วนรอบ ${Number(snap.maxTrip).toLocaleString('th-TH')} กม. • น้ำมัน: ${fuelLbl}
         </div>
       </div>
 
@@ -8625,7 +8635,7 @@
         });
         openConfirm(
           'รับค่าตั้งค่าปัจจุบัน?',
-          `อัปเดตรายการวันที่ ${fmtDateTh(e.date)} ให้ใช้ค่าตั้งค่าปัจจุบัน (${snapDiffs.length} จุด) — รายได้หลังหักต้นทุนจะเปลี่ยนจาก ${fmtMoney(ev.netProfit, 0)} เป็น ${fmtMoney(evIfCurrent.netProfit, 0)}`,
+          `อัปเดตรายการวันที่ ${fmtDateTh(e.date)} ให้ใช้ค่าตั้งค่าปัจจุบัน (${snapDiffs.length} จุด) — รายได้หลังหักต้นทุนจะเปลี่ยนจาก ${fmtMoney(ev.netProfit, 2)} เป็น ${fmtMoney(evIfCurrent.netProfit, 2)}`,
           () => {
             const target = (state.entries || []).find(x => x.id === e.id);
             if (!target) return;
@@ -8706,7 +8716,7 @@
               <div style="font-weight:800; font-size:13.5px;">${fmtDateTh(e.date)} <span style="font-size:10px; color:var(--text-muted); font-family:ui-monospace,monospace;">#${esc(formatShortId(e.id))}</span></div>
               <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">ลบเมื่อ: ${esc(e.deletedAt ? fmtDateTimeTh(e.deletedAt) : '-')}</div>
             </div>
-            <div style="font-weight:800; font-size:13px; color:${ev.netProfit >= 0 ? 'var(--ok)' : 'var(--danger)'};">${ev.netProfit >= 0 ? '+' : ''}${fmtMoney(ev.netProfit, 0)}</div>
+            <div style="font-weight:800; font-size:13px; color:${ev.netProfit >= 0 ? 'var(--ok)' : 'var(--danger)'};">${ev.netProfit >= 0 ? '+' : ''}${fmtMoney(ev.netProfit, 2)}</div>
           </div>
           <div style="display:flex; gap:6px; margin-top:8px;">
             <button type="button" class="btn btn-outline btn-sm" style="flex:1;" data-trash-view="${esc(e.id)}">ดูรายละเอียด</button>
@@ -9061,7 +9071,7 @@
     const tMeta = document.getElementById('homeTodayMeta');
     const tChip = document.getElementById('homeTodayChip');
     if (tLbl) tLbl.textContent = `${useGross ? 'รายได้รวมยังไม่หักรายจ่าย' : 'รายได้หลังหักต้นทุน'}เดือน ${fmtMonthTh(curMonth)}`;
-    if (tVal) tVal.textContent = fmtMoney(mNet, 0);
+    if (tVal) tVal.textContent = fmtMoney(mNet, 2);
     if (monthEntries.length > 0) {
       if (tMeta) tMeta.textContent = `${Object.keys(byDate).length} วัน • ${mKm.toFixed(1)} กม. • ${mHrs.toFixed(1)} ชม. • ${mJobsHero} ออเดอร์`;
       const mPctRate = calcPassPct(mKm > 0 ? mNet / mKm : 0, mHrs > 0 ? mNet / mHrs : 0, tKm, tHr);
@@ -9111,8 +9121,8 @@
         const gf = document.getElementById('homeGoalFill');
         gf.style.width = `${Math.min(100, pct).toFixed(1)}%`;
         gf.style.background = fillBg;
-        document.getElementById('homeGoalEarned').textContent = `${fmtMoney(mNet, 0)} / ${fmtMoney(targetMonthly, 0)}`;
-        document.getElementById('homeGoalRemain').textContent = rem > 0 ? `ขาดอีก ${fmtMoney(rem, 0)}` : '🎉 ถึงเป้าแล้ว!';
+        document.getElementById('homeGoalEarned').textContent = `${fmtMoney(mNet, 2)} / ${fmtMoney(targetMonthly, 0)}`;
+        document.getElementById('homeGoalRemain').textContent = rem > 0 ? `ขาดอีก ${fmtMoney(rem, 2)}` : '🎉 ถึงเป้าแล้ว!';
       } else {
         gWrap.style.display = 'none';
       }
@@ -9121,7 +9131,7 @@
     // 3) 2x2 KPI Grid
     const avgHr = mHrs > 0 ? (mNet / mHrs) : 0;
     const avgKm = mKm > 0 ? (mNet / mKm) : 0;
-    document.getElementById('homeKpiHrVal').textContent = fmtMoney(avgHr, 0);
+    document.getElementById('homeKpiHrVal').textContent = fmtMoney(avgHr, 2);
     document.getElementById('homeKpiHrSub').textContent = `เป้า ${fmtMoney(tHr, 0)}/ชม.`;
     document.getElementById('homeKpiKmVal').textContent = fmtMoney(avgKm, 1);
     document.getElementById('homeKpiKmSub').textContent = `เป้า ${fmtMoney(tKm, 1)}/กม.`;
@@ -9152,7 +9162,7 @@
         const recentDates = sortedDates.slice(-22);
         const maxAbs = Math.max(100, ...recentDates.map(dk => Math.abs(byDate[dk].net)));
         const avgDayNet = mNet / sortedDates.length;
-        if (chMeta) chMeta.textContent = `รวม ${fmtMoney(mNet, 0)} • เฉลี่ยวันละ ${fmtMoney(avgDayNet, 0)} (สูงสุด ${fmtMoney(Math.max(...recentDates.map(dk => byDate[dk].net)), 0)})`;
+        if (chMeta) chMeta.textContent = `รวม ${fmtMoney(mNet, 2)} • เฉลี่ยวันละ ${fmtMoney(avgDayNet, 2)} (สูงสุด ${fmtMoney(Math.max(...recentDates.map(dk => byDate[dk].net)), 2)})`;
         if (chLegend) chLegend.style.display = 'flex';
         chBars.style.height = '76px';
         chBars.innerHTML = recentDates.map(dk => {
@@ -9162,7 +9172,7 @@
           const pHr = dd.hrs > 0 ? dd.net / dd.hrs : 0;
           const avgP = ((tKm > 0 ? (pKm / tKm) * 100 : 100) + (tHr > 0 ? (pHr / tHr) * 100 : 100)) / 2;
           const bg = dd.net < 0 ? '#EF4444' : (avgP >= passPct ? '#10B981' : '#F59E0B');
-          return `<div title="${fmtDateTh(dk)}: ${fmtMoney(dd.net, 0)}" style="flex:1; height:${h}px; background:${bg}; border-radius:4px 4px 2px 2px; opacity:0.93;"></div>`;
+          return `<div title="${fmtDateTh(dk)}: ${fmtMoney(dd.net, 2)}" style="flex:1; height:${h}px; background:${bg}; border-radius:4px 4px 2px 2px; opacity:0.93;"></div>`;
         }).join('');
         document.getElementById('homeChartFirst').textContent = recentDates[0].slice(8, 10) + '/' + recentDates[0].slice(5, 7);
         document.getElementById('homeChartLast').textContent = recentDates[recentDates.length - 1].slice(8, 10) + '/' + recentDates[recentDates.length - 1].slice(5, 7);
@@ -9221,7 +9231,7 @@
           trChip.className = slope > 5 ? 'chip ok' : (slope < -5 ? 'chip danger' : 'chip warn');
         }
         if (trMeta) {
-          trMeta.textContent = `เฉลี่ย ${fmtMoney(avgY, 0)}/วัน • ต่ำสุด ${fmtMoney(Math.min(...vals), 0)} • สูงสุด ${fmtMoney(Math.max(...vals), 0)}`;
+          trMeta.textContent = `เฉลี่ย ${fmtMoney(avgY, 2)}/วัน • ต่ำสุด ${fmtMoney(Math.min(...vals), 2)} • สูงสุด ${fmtMoney(Math.max(...vals), 2)}`;
         }
         const dots = tDates.map((dk, i) => {
           const dd = byDate[dk];
@@ -9229,7 +9239,7 @@
           const pHr = dd.hrs > 0 ? dd.net / dd.hrs : 0;
           const avgP = ((tKm > 0 ? (pKm / tKm) * 100 : 100) + (tHr > 0 ? (pHr / tHr) * 100 : 100)) / 2;
           const dc = dd.net < 0 ? '#EF4444' : (avgP >= passPct ? '#10B981' : '#F59E0B');
-          return `<circle cx="${px(i).toFixed(1)}" cy="${py(dd.net).toFixed(1)}" r="2.8" fill="${dc}"><title>${esc(fmtDateTh(dk))}: ${fmtMoney(dd.net, 0)}</title></circle>`;
+          return `<circle cx="${px(i).toFixed(1)}" cy="${py(dd.net).toFixed(1)}" r="2.8" fill="${dc}"><title>${esc(fmtDateTh(dk))}: ${fmtMoney(dd.net, 2)}</title></circle>`;
         }).join('');
         trWrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%; height:96px; display:block;" aria-label="กราฟแนวโน้มรายได้รายวัน">
           <defs>
@@ -9272,7 +9282,7 @@
           platGrand += amt;
         });
       });
-      if (pChip) pChip.textContent = fmtMoney(platGrand, 0);
+      if (pChip) pChip.textContent = fmtMoney(platGrand, 2);
       const pList = Object.entries(platTotals).sort((a, b) => b[1] - a[1]);
       if (pList.length === 0) {
         pBars.innerHTML = '<div style="font-size:12px; color:var(--text-muted);">ยังไม่มีข้อมูลรายได้เดือนนี้</div>';
@@ -9284,7 +9294,7 @@
           return `<div>
             <div style="display:flex; justify-content:space-between; font-size:11.8px; margin-bottom:3px;">
               <span style="font-weight:700; color:var(--text);">${esc(nm)}</span>
-              <span style="color:var(--text-muted);">${fmtMoney(val, 0)} (${Math.round(pct)}%)</span>
+              <span style="color:var(--text-muted);">${fmtMoney(val, 2)} (${Math.round(pct)}%)</span>
             </div>
             <div style="height:8px; border-radius:999px; background:var(--border); overflow:hidden;">
               <div style="height:100%; width:${pct.toFixed(1)}%; background:${col}; border-radius:999px;"></div>
@@ -9350,7 +9360,7 @@
     if (pendingIncCount > 0) {
       alerts.push({
         cls: 'warn',
-        text: `⏳ มี Incentive รอเงินเข้า ${pendingIncCount} วัน รวม ${fmtMoney(pendingIncTotal, 0)}`,
+        text: `⏳ มี Incentive รอเงินเข้า ${pendingIncCount} วัน รวม ${fmtMoney(pendingIncTotal, 2)}`,
         action: 'pending'
       });
     }
@@ -9414,7 +9424,7 @@
               <div style="font-size:11.2px; color:var(--text-muted);">${rMeta}</div>
             </div>
             <div style="text-align:right;">
-              <div style="font-weight:800; color:${rVal < 0 ? 'var(--danger)' : 'var(--text)'}; font-size:13.5px;">${fmtMoney(rVal, 0)}</div>
+              <div style="font-weight:800; color:${rVal < 0 ? 'var(--danger)' : 'var(--text)'}; font-size:13.5px;">${fmtMoney(rVal, 2)}</div>
               <span class="chip ${cCls}" style="font-size:10px; padding:2px 6px;">${esc(cTxt)}</span>
             </div>
           </div>`;
@@ -9919,7 +9929,7 @@
         ? `อัปเดตรายได้ ${platName} แล้ว`
         : (incGross > 0
           ? `เพิ่ม ${platName} (Inc สุทธิ +${fmtMoney(incNet, 2)})`
-          : `เพิ่มรายได้ ${platName} +${fmtMoney(amt, 0)}`);
+          : `เพิ่มรายได้ ${platName} +${fmtMoney(amt, 2)}`);
       showToast(msg);
     });
 
@@ -10028,7 +10038,7 @@
       saveState();
       renderLogView();
       const catLabel = EXPENSE_CATS[cat] ? EXPENSE_CATS[cat].label : 'รายจ่าย';
-      showToast(wasEditing ? `อัปเดต${catLabel}แล้ว` : `เพิ่ม${catLabel} -${fmtMoney(amt, 0)}`);
+      showToast(wasEditing ? `อัปเดต${catLabel}แล้ว` : `เพิ่ม${catLabel} -${fmtMoney(amt, 2)}`);
     });
 
     // Cancel inline edit buttons (keeps existing item untouched)
@@ -10241,7 +10251,7 @@
           <div class="csep"></div>
           <div class="ck">ค่ารอบวิ่ง</div><div class="cv" style="color:var(--ok);">${fmtMoney(ev.baseIncome, 2)}</div>
           ${ev.incentiveGross > 0 ? `<div class="ck">Inc สุทธิ${hasPendingInc ? ' <span class="chip warn" style="font-size:9.5px; padding:0 4px;">รอเข้า</span>' : ''}</div><div class="cv" style="color:${hasPendingInc ? 'var(--warn)' : 'var(--ok)'};">${fmtMoney(ev.incentiveNet, 2)}${ev.incentiveWht > 0 ? ` <span style="font-size:10.5px; color:var(--text-muted); font-weight:500;">(หักภาษีแล้ว ${fmtMoney(ev.incentiveWht, 2)})</span>` : ''}</div>` : ''}
-          <div class="ck">รายจ่าย / เสื่อม</div><div class="cv" style="color:var(--danger);">-${fmtMoney(ev.cashExpenses, 0)} / -${fmtMoney(ev.deprCost, 0)}</div>
+          <div class="ck">รายจ่าย / เสื่อม</div><div class="cv" style="color:var(--danger);">-${fmtMoney(ev.cashExpenses, 2)} / -${fmtMoney(ev.deprCost, 2)}</div>
           <div class="csep"></div>
           <div class="ck" style="font-weight:700; color:var(--text);">หลังหักต้นทุน${ev.incentiveGross > 0 ? ' (รวม Inc)' : ''}</div><div class="cv" style="font-size:14.5px; color:${projectedNet >= 0 ? 'var(--ok)' : 'var(--danger)'};">${fmtMoney(projectedNet, 2)}</div>
           ${hasPendingInc ? `<div class="ck" style="font-size:11px;">หลังหักต้นทุน (ไม่รวม Inc)</div><div class="cv" style="font-size:11px; color:var(--text-muted);">${fmtMoney(ev.netProfit, 2)}</div>` : ''}
@@ -10317,7 +10327,7 @@
             showToast('บันทึกการแก้ไขเรียบร้อยแล้ว');
           } else {
             state.entries.push(entry);
-            addAuditLog('CREATE', entry, `รายได้หลังหักต้นทุน ${fmtMoney(ev.netProfit, 0)}`);
+            addAuditLog('CREATE', entry, `รายได้หลังหักต้นทุน ${fmtMoney(ev.netProfit, 2)}`);
             showToast(`บันทึกวันที่ ${fmtDateTh(entry.date)} แล้ว`);
           }
 
