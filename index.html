@@ -11375,14 +11375,20 @@
         ['targetNetPerHour', 'เป้ารายได้หลังหักต้นทุน (บาท/ชม.)', v => v],
         ['targetPassPct', 'เกณฑ์ผ่านเป้าเฉลี่ย (%)', v => `${v}%`],
         ['incentiveWhtRate', 'ภาษี ณ ที่จ่าย Incentive (%)', v => `${v}%`],
+        ['commuteDeductHours', 'หักเวลาเดินทาง (ชม.)', v => `${Number(v || 0)} ชม.`],
+        ['commuteDeductKm', 'หักระยะทางเดินทาง (กม.)', v => `${Number(v || 0)} กม.`],
+        ['monthlyTargetNet', 'เป้าหมายรายได้รายเดือน (บาท)', v => `฿${Number(v || 0).toLocaleString('th-TH')}`],
         ['fuelMode', 'วิธีคำนวณค่าน้ำมัน', v => v === 'auto' ? 'ประมาณจากระยะทาง' : 'กรอกจริงในวันนั้น'],
         ['kmPerLiter', 'อัตราสิ้นเปลือง (กม./ลิตร)', v => v],
-        ['fuelPrice', 'ราคาน้ำมันอ้างอิง (บาท/ลิตร)', v => v]
+        ['fuelPrice', 'ราคาน้ำมันอ้างอิง (บาท/ลิตร)', v => v],
+        ['darkMode', 'โหมดกลางคืน (Dark Mode)', v => v ? 'เปิด' : 'ปิด']
       ];
       const changes = [];
       fieldMeta.forEach(([key, label, fmt]) => {
-        if (String(state.settings[key] ?? '') !== String(next[key] ?? '')) {
-          changes.push({ label, oldVal: fmt(state.settings[key]), newVal: fmt(next[key]) });
+        const oldRaw = state.settings[key] ?? DEFAULT_SETTINGS[key] ?? '';
+        const newRaw = next[key] ?? DEFAULT_SETTINGS[key] ?? '';
+        if (String(oldRaw) !== String(newRaw)) {
+          changes.push({ label, oldVal: fmt(oldRaw), newVal: fmt(newRaw) });
         }
       });
 
@@ -11421,6 +11427,8 @@
         settings: state.settings,
         settingsUpdatedAt: state.settingsUpdatedAt,
         settingsHistory: state.settingsHistory,
+        deletedEntries: state.deletedEntries || [],
+        auditLog: state.auditLog || [],
         entries: state.entries
       }, null, 2);
       downloadFile(payload, `delivery_record_backup_${getTodayStr()}.json`, 'application/json');
