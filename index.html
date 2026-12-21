@@ -507,6 +507,7 @@
     cursor: pointer;
     transition: transform .1s, background .15s;
   }
+  .pending-global-alert { animation: cardWarnGlow 2.1s ease-in-out infinite; }
   .pending-global-alert:active { transform: scale(0.99); }
   .hist-filter-btn {
     position: relative;
@@ -1563,9 +1564,11 @@
   .home-alert-item.warn { background: #FFFBEB; border-color: rgba(245, 158, 11, 0.55); color: #92400E; }
   .home-alert-item.danger { background: #FEF2F2; border-color: rgba(239, 68, 68, 0.55); color: #991B1B; }
   .home-alert-item.info { background: #EFF6FF; border-color: rgba(59, 130, 246, 0.45); color: #1E40AF; }
+  .home-alert-item.orange { background: #FFF7ED; border-color: rgba(249, 115, 22, 0.65); color: #9A3412; }
   [data-theme="dark"] .home-alert-item.warn { background: rgba(180, 83, 9, 0.22); color: #FDE68A; }
   [data-theme="dark"] .home-alert-item.danger { background: rgba(153, 27, 27, 0.28); color: #FECACA; }
   [data-theme="dark"] .home-alert-item.info { background: rgba(30, 64, 175, 0.25); color: #BFDBFE; }
+  [data-theme="dark"] .home-alert-item.orange { background: rgba(154, 52, 18, 0.25); color: #FED7AA; }
   .home-hero-card {
     background: linear-gradient(135deg, #0F172A 0%, #1E293B 62%, #065F46 100%);
     color: #FFFFFF;
@@ -1887,6 +1890,10 @@
     border: 1.5px solid rgba(245, 158, 11, 0.72) !important;
     animation: cardWarnGlow 2.1s ease-in-out infinite;
   }
+  .home-alert-item.orange {
+    border: 1.5px solid rgba(249, 115, 22, 0.78) !important;
+    animation: cardOrangeGlow 1.95s ease-in-out infinite;
+  }
   .home-alert-item.info {
     border: 1.5px solid rgba(59, 130, 246, 0.60) !important;
     animation: cardInfoGlow 2.4s ease-in-out infinite;
@@ -1935,6 +1942,8 @@
     .home-kpi.maint-glow-warn,
     .home-alert-item.danger,
     .home-alert-item.warn,
+    .home-alert-item.orange,
+    .pending-global-alert,
     .home-alert-item.info,
     .odo-range-alert,
     .oil-bar.warn4k,
@@ -8905,15 +8914,15 @@
     const alerts = [];
     maintStatuses.filter(s => s.level !== 'ok' || s.pct >= 85).slice(0, 3).forEach(s => {
       alerts.push({
-        cls: s.level === 'warn4k' ? 'danger' : 'warn',
+        cls: s.level === 'warn4k' ? 'danger' : (s.level === 'warn35k' ? 'orange' : 'warn'),
         text: `${s.item.icon || '🔧'} ${s.item.name}: ${s.message} (${s.km.toLocaleString('th-TH', { maximumFractionDigits: 0 })} / ${s.t1.toLocaleString('th-TH')} กม.)`,
         action: 'oil'
       });
     });
     if (pendingIncCount > 0) {
       alerts.push({
-        cls: 'info',
-        text: `💸 มี Incentive รอเงินเข้า ${pendingIncCount} วัน รวม ${fmtMoney(pendingIncTotal, 0)}`,
+        cls: 'warn',
+        text: `⏳ มี Incentive รอเงินเข้า ${pendingIncCount} วัน รวม ${fmtMoney(pendingIncTotal, 0)}`,
         action: 'pending'
       });
     }
