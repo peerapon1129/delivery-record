@@ -3198,6 +3198,21 @@
   }
   details.settings-acc[open] > summary::after { transform: rotate(90deg); }
   details.settings-acc > .acc-body { padding: 0 15px 15px; }
+
+  /* === v1.0 Monthly Verdict: Partial Pass (distinct blue, separate from green & yellow) === */
+  .verdict-card.partial {
+    background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+    color: #FFFFFF;
+  }
+  .sum-sub-status {
+    margin-top: 7px;
+    padding-top: 6px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.30);
+    font-size: 11.2px;
+    font-weight: 600;
+    opacity: 0.96;
+    line-height: 1.4;
+  }
 </style>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
@@ -3572,6 +3587,24 @@
         <div class="vm-item"><div class="v" id="sumNetPerKm">฿0.00</div><div class="k">รายได้/กม. (หักต้นทุน)</div></div>
         <div class="vm-item"><div class="v" id="sumNetPerHr">฿0</div><div class="k">รายได้/ชม. (หักต้นทุน)</div></div>
       </div>
+      <div id="sumSubStatus" class="sum-sub-status" style="display:none;"></div>
+    </section>
+
+    <!-- Monthly Goal Progress -->
+    <section class="card" id="sumMonthlyGoalCard" style="display:none;">
+      <div class="card-head">
+        <h2 class="card-title">เป้ารายได้หลังหักต้นทุนประจำเดือน</h2>
+        <span class="chip ok" id="sumGoalPctChip">0%</span>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:baseline; gap:8px;">
+        <div style="font-size:20px; font-weight:800; color:var(--ok);" id="sumGoalEarned">฿0</div>
+        <div style="font-size:12px; color:var(--text-muted);" id="sumGoalTargetLbl">เป้า ฿0</div>
+      </div>
+      <div class="sum-goal-track"><div class="sum-goal-fill" id="sumGoalFill" style="width:0%;"></div></div>
+      <div class="sum-goal-meta">
+        <span id="sumGoalRemain">เหลือ ฿0</span>
+        <span id="sumGoalDailyNeed">เฉลี่ยวันละ ฿0</span>
+      </div>
     </section>
 
     <div class="dash-rings">
@@ -3597,23 +3630,6 @@
       <div class="kpi-box"><div class="k">สัดส่วนต้นทุนรวม</div><div class="v" id="kpiCostRatio">0%</div><div class="sub" id="kpiAvgDaySub">เฉลี่ยต่อวัน ฿0</div></div>
       <div class="kpi-box" id="sumPendingBox" style="cursor:pointer;" role="button" tabindex="0"><div class="k">⏳ Incentive รอเงินเข้า</div><div class="v" id="kpiPendingAmt" style="color:var(--warn);">฿0</div><div class="sub" id="kpiPendingSub">แตะไปดูในประวัติ ›</div></div>
     </div>
-
-    <!-- Monthly Goal Progress -->
-    <section class="card" id="sumMonthlyGoalCard" style="display:none;">
-      <div class="card-head">
-        <h2 class="card-title">เป้ารายได้หลังหักต้นทุนประจำเดือน</h2>
-        <span class="chip ok" id="sumGoalPctChip">0%</span>
-      </div>
-      <div style="display:flex; justify-content:space-between; align-items:baseline; gap:8px;">
-        <div style="font-size:20px; font-weight:800; color:var(--ok);" id="sumGoalEarned">฿0</div>
-        <div style="font-size:12px; color:var(--text-muted);" id="sumGoalTargetLbl">เป้า ฿0</div>
-      </div>
-      <div class="sum-goal-track"><div class="sum-goal-fill" id="sumGoalFill" style="width:0%;"></div></div>
-      <div class="sum-goal-meta">
-        <span id="sumGoalRemain">เหลือ ฿0</span>
-        <span id="sumGoalDailyNeed">เฉลี่ยวันละ ฿0</span>
-      </div>
-    </section>
 
     <!-- Chart -->
     <section class="card">
@@ -5597,10 +5613,40 @@
         const daysLeft = Math.max(1, daysInMonth - todayDay + 1);
         const dailyNeed = remain / daysLeft;
 
-        document.getElementById('sumGoalPctChip').textContent = `${pct.toFixed(0)}%`;
-        document.getElementById('sumGoalEarned').textContent = fmtMoney(monthNet, 0);
+        let gColor = '#EF4444';
+        let gGrad = 'linear-gradient(90deg, #EF4444, #DC2626)';
+        let gChipCls = 'chip danger';
+        let gBorder = 'rgba(239, 68, 68, 0.45)';
+        if (pct >= 100) {
+          gColor = 'var(--ok)';
+          gGrad = 'linear-gradient(90deg, #10B981, #059669)';
+          gChipCls = 'chip ok';
+          gBorder = 'rgba(16, 185, 129, 0.55)';
+        } else if (pct >= 75) {
+          gColor = '#0284C7';
+          gGrad = 'linear-gradient(90deg, #38BDF8, #0284C7)';
+          gChipCls = 'chip';
+          gBorder = 'rgba(14, 165, 233, 0.50)';
+        } else if (pct >= 40) {
+          gColor = '#D97706';
+          gGrad = 'linear-gradient(90deg, #FBBF24, #F59E0B)';
+          gChipCls = 'chip warn';
+          gBorder = 'rgba(245, 158, 11, 0.50)';
+        }
+
+        const gChipEl = document.getElementById('sumGoalPctChip');
+        const gEarnedEl = document.getElementById('sumGoalEarned');
+        const gFillEl = document.getElementById('sumGoalFill');
+        gChipEl.textContent = `${pct.toFixed(0)}%`;
+        gChipEl.className = gChipCls;
+        gChipEl.style.background = (pct >= 75 && pct < 100) ? 'rgba(14,165,233,0.14)' : '';
+        gChipEl.style.color = (pct >= 75 && pct < 100) ? '#0284C7' : '';
+        gEarnedEl.textContent = fmtMoney(monthNet, 0);
+        gEarnedEl.style.color = gColor;
         document.getElementById('sumGoalTargetLbl').textContent = `เป้า ${fmtMoney(targetMonthly, 0)} (${fmtMonthTh(activeMonth)})`;
-        document.getElementById('sumGoalFill').style.width = `${Math.min(100, pct).toFixed(1)}%`;
+        gFillEl.style.width = `${Math.min(100, pct).toFixed(1)}%`;
+        gFillEl.style.background = gGrad;
+        gCard.style.borderColor = gBorder;
         document.getElementById('sumGoalRemain').textContent = remain > 0 ? `ขาดอีก ${fmtMoney(remain, 0)}` : `🎉 ทะลุเป้าแล้ว +${fmtMoney(monthNet - targetMonthly, 0)}`;
         document.getElementById('sumGoalDailyNeed').textContent = remain > 0 ? `เฉลี่ยวันละ ${fmtMoney(dailyNeed, 0)} (${daysLeft} วันที่เหลือ)` : 'เยี่ยมมาก!';
       } else {
@@ -6435,7 +6481,7 @@
 
     // Verdict
     const sv = document.getElementById('sumVerdict');
-    let vClass = 'idle', vTitle = 'ยังไม่มีข้อมูลในช่วงนี้';
+    let vClass = 'idle', vTitle = 'ยังไม่มีข้อมูลในช่วงนี้', avgPct = 0;
     if (list.length > 0 && (totalGross > 0 || totalCost > 0)) {
       if (netProfit < 0) { vClass = 'loss'; vTitle = 'ไม่คุ้ม (ขาดทุนสุทธิ)'; }
       else {
@@ -6445,12 +6491,75 @@
         const pcts = [];
         if (totalDist > 0 && tKm > 0) pcts.push((netPerKm / tKm) * 100);
         if (totalHours > 0 && tHr > 0) pcts.push((netPerHr / tHr) * 100);
-        const avgPct = pcts.length ? pcts.reduce((a, b) => a + b, 0) / pcts.length : 100;
+        avgPct = pcts.length ? pcts.reduce((a, b) => a + b, 0) / pcts.length : 100;
         const hitBoth = (totalDist > 0 && tKm > 0 ? netPerKm >= tKm : true) && (totalHours > 0 && tHr > 0 ? netPerHr >= tHr : true);
         if (hitBoth && avgPct >= 105) { vClass = 'great'; vTitle = `คุ้มมาก! เกินเป้า (${Math.round(avgPct)}%)`; }
         else if (avgPct >= passPct) { vClass = 'met'; vTitle = `ตรงเป้า / ผ่านเกณฑ์ (${Math.round(avgPct)}%)`; }
         else if (avgPct >= 70) { vClass = 'fair'; vTitle = `พอใช้ / ใกล้เคียงเป้า (${Math.round(avgPct)}%)`; }
         else { vClass = 'low'; vTitle = `ต่ำกว่าเป้า (${Math.round(avgPct)}%)`; }
+      }
+    }
+    const subStatusEl = document.getElementById('sumSubStatus');
+    const monthlyGoalVal = num(state.settings.monthlyTargetNet);
+    if (subStatusEl) subStatusEl.style.display = 'none';
+    if (period === 'month' && monthlyGoalVal > 0 && list.length > 0) {
+      const mPct = (netProfit / monthlyGoalVal) * 100;
+      const passPct = state.settings.targetPassPct !== undefined ? num(state.settings.targetPassPct) : 90;
+      const ratePass = avgPct >= passPct;
+      const monthPass = mPct >= 100;
+      const mLbl = monthPass ? `✅ เป้าเดือนผ่าน (${mPct.toFixed(0)}%)` : `✕ เป้าเดือนไม่ผ่าน (${mPct.toFixed(0)}%)`;
+      const rLbl = ratePass ? `✅ กม./ชม. ผ่าน (${Math.round(avgPct)}%)` : `✕ กม./ชม. ไม่ผ่าน (${Math.round(avgPct)}%)`;
+      if (netProfit < 0) {
+        vClass = 'loss';
+        vTitle = 'ต้นทุนเกินรายได้';
+      } else if (monthPass && ratePass) {
+        vClass = 'great';
+        vTitle = 'ผ่านครบทั้งเป้าเดือน & กม./ชม. 🎉';
+      } else if (monthPass || ratePass) {
+        vClass = 'partial';
+        vTitle = monthPass ? 'ถึงเป้าเดือนแล้ว • กม./ชม. ยังไม่ผ่าน' : 'กม./ชม. ผ่านแล้ว • เป้าเดือนยังไม่ถึง';
+      } else if (mPct >= 50 || avgPct >= 65) {
+        vClass = 'fair';
+        vTitle = 'ใกล้เคียง • ยังไม่ผ่านทั้ง 2 เกณฑ์';
+      } else {
+        vClass = 'low';
+        vTitle = 'ยังไม่ผ่านทั้งเป้าเดือน & กม./ชม.';
+      }
+      if (subStatusEl) {
+        subStatusEl.style.display = 'block';
+        subStatusEl.textContent = `${mLbl}  •  ${rLbl}`;
+      }
+    } else if ((period === 'custom' || period === 'all') && list.length > 0) {
+      const passPct = state.settings.targetPassPct !== undefined ? num(state.settings.targetPassPct) : 90;
+      const ratePass = avgPct >= passPct;
+      let passDays = 0;
+      list.forEach(en => {
+        const ev = evaluateEntry(en, en.settingsSnapshot || state.settings);
+        if (ev.verdict.level === 'great' || ev.verdict.level === 'met') passDays += 1;
+      });
+      const dayPassPct = (passDays / list.length) * 100;
+      const consistencyPass = dayPassPct >= 70;
+      const rLbl = ratePass ? `✅ กม./ชม. เฉลี่ยผ่าน (${Math.round(avgPct)}%)` : `✕ กม./ชม. เฉลี่ยไม่ผ่าน (${Math.round(avgPct)}%)`;
+      const dLbl = consistencyPass ? `✅ วันผ่านเกณฑ์ ${passDays}/${list.length} วัน (${dayPassPct.toFixed(0)}%)` : `✕ วันผ่านเกณฑ์ ${passDays}/${list.length} วัน (${dayPassPct.toFixed(0)}%)`;
+      if (netProfit < 0) {
+        vClass = 'loss';
+        vTitle = 'ต้นทุนเกินรายได้';
+      } else if (ratePass && consistencyPass) {
+        vClass = 'great';
+        vTitle = 'ภาพรวมดีมาก & สม่ำเสมอ 🎉';
+      } else if (ratePass || consistencyPass) {
+        vClass = 'partial';
+        vTitle = ratePass ? 'เฉลี่ยผ่าน • แต่หลายวันต่ำกว่าเป้า' : 'สม่ำเสมอดี • แต่เฉลี่ยยังไม่ถึงเป้า';
+      } else if (avgPct >= 70 || dayPassPct >= 50) {
+        vClass = 'fair';
+        vTitle = 'ใกล้เคียง • ยังไม่ผ่านทั้ง 2 เกณฑ์';
+      } else {
+        vClass = 'low';
+        vTitle = 'ต่ำกว่าเกณฑ์ทั้งเฉลี่ย & ความสม่ำเสมอ';
+      }
+      if (subStatusEl) {
+        subStatusEl.style.display = 'block';
+        subStatusEl.textContent = `${rLbl}  •  ${dLbl}`;
       }
     }
     sv.className = `verdict-card ${vClass}`;
