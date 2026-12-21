@@ -24,6 +24,8 @@
     --text-soft: #94A3B8;
     --primary: #06C755;
     --primary-dark: #059E43;
+    --primary-rgb: 6, 199, 85;
+    --logo-filter: none;
     --accent: #0F172A;
     --danger: #DC2626;
     --danger-bg: #FEF2F2;
@@ -150,7 +152,7 @@
     width: 34px;
     height: 34px;
     border-radius: 10px;
-    background: linear-gradient(135deg, #06C755, #00B14F);
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
     color: #fff;
     display: flex;
     align-items: center;
@@ -158,7 +160,7 @@
     font-weight: 800;
     font-size: 16px;
     flex-shrink: 0;
-    box-shadow: 0 3px 8px rgba(6, 199, 85, 0.3);
+    box-shadow: 0 3px 8px rgba(var(--primary-rgb), 0.3);
   }
 
   .brand h1 {
@@ -251,7 +253,7 @@
   }
   .checkin-bar.is-running {
     background: var(--primary-soft);
-    border-color: rgba(6, 199, 85, 0.35);
+    border-color: rgba(var(--primary-rgb), 0.35);
   }
   .checkin-bar.is-done {
     padding: 6px 10px;
@@ -276,13 +278,13 @@
     border-radius: 50%;
     background: var(--primary);
     flex-shrink: 0;
-    box-shadow: 0 0 0 0 rgba(6, 199, 85, 0.55);
+    box-shadow: 0 0 0 0 rgba(var(--primary-rgb), 0.55);
     animation: checkinPulse 1.8s infinite;
   }
   @keyframes checkinPulse {
-    0% { box-shadow: 0 0 0 0 rgba(6, 199, 85, 0.55); }
-    70% { box-shadow: 0 0 0 6px rgba(6, 199, 85, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(6, 199, 85, 0); }
+    0% { box-shadow: 0 0 0 0 rgba(var(--primary-rgb), 0.55); }
+    70% { box-shadow: 0 0 0 6px rgba(var(--primary-rgb), 0); }
+    100% { box-shadow: 0 0 0 0 rgba(var(--primary-rgb), 0); }
   }
   .checkin-btn {
     border: none;
@@ -416,7 +418,7 @@
     margin: 0 auto 14px;
     overflow: hidden;
     background: #06C755;
-    box-shadow: 0 6px 18px rgba(6, 199, 85, 0.25);
+    box-shadow: 0 6px 18px rgba(var(--primary-rgb), 0.25);
   }
   .welcome-logo img {
     width: 100%;
@@ -905,7 +907,7 @@
 
   .input:focus, .select:focus, .textarea:focus {
     border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(6, 199, 85, 0.16);
+    box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.16);
     background: var(--surface);
   }
 
@@ -1478,9 +1480,138 @@
     width: 100%;
     max-width: 560px;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 4px;
   }
+
+  /* Red glow warning when endOdo < startOdo in non-rollover mode */
+  .chip.danger.odo-error-glow {
+    background: #DC2626;
+    color: #FFFFFF;
+    font-weight: 700;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.22), 0 4px 14px rgba(220, 38, 38, 0.35);
+    animation: odoPulseGlow 1.6s ease-in-out infinite;
+  }
+  @keyframes odoPulseGlow {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.20), 0 3px 10px rgba(220, 38, 38, 0.30); }
+    50% { box-shadow: 0 0 0 6px rgba(220, 38, 38, 0.28), 0 6px 18px rgba(220, 38, 38, 0.45); }
+  }
+  .input.odo-error-input {
+    border-color: #DC2626 !important;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.20) !important;
+    background: rgba(254, 226, 226, 0.35);
+  }
+  [data-theme="dark"] .input.odo-error-input {
+    background: rgba(127, 29, 29, 0.28);
+  }
+  .odo-range-alert {
+    display: none;
+    margin-top: 8px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: #FEF2F2;
+    border: 1.5px solid #EF4444;
+    box-shadow: 0 4px 14px rgba(239, 68, 68, 0.16);
+    color: #991B1B;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  [data-theme="dark"] .odo-range-alert {
+    background: rgba(127, 29, 29, 0.32);
+    border-color: #F87171;
+    color: #FECACA;
+  }
+  .odo-range-alert-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+  }
+  .odo-range-alert-btn {
+    border: none;
+    background: #DC2626;
+    color: #FFFFFF;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  /* Home Dashboard */
+  .home-alerts { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+  .home-alert-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    font-size: 12.2px;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    cursor: pointer;
+    text-align: left;
+    width: 100%;
+    transition: transform .12s ease;
+  }
+  .home-alert-item:active { transform: scale(0.985); }
+  .home-alert-item.warn { background: #FFFBEB; border-color: rgba(245, 158, 11, 0.55); color: #92400E; }
+  .home-alert-item.danger { background: #FEF2F2; border-color: rgba(239, 68, 68, 0.55); color: #991B1B; }
+  .home-alert-item.info { background: #EFF6FF; border-color: rgba(59, 130, 246, 0.45); color: #1E40AF; }
+  [data-theme="dark"] .home-alert-item.warn { background: rgba(180, 83, 9, 0.22); color: #FDE68A; }
+  [data-theme="dark"] .home-alert-item.danger { background: rgba(153, 27, 27, 0.28); color: #FECACA; }
+  [data-theme="dark"] .home-alert-item.info { background: rgba(30, 64, 175, 0.25); color: #BFDBFE; }
+  .home-hero-card {
+    background: linear-gradient(135deg, #0F172A 0%, #1E293B 62%, #065F46 100%);
+    color: #FFFFFF;
+    border-radius: 18px;
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.16);
+  }
+  .home-hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .home-hero-lbl { font-size: 11.8px; color: rgba(255,255,255,0.78); font-weight: 600; }
+  .home-hero-val { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; margin: 2px 0 4px; line-height: 1.1; }
+  .home-hero-meta { font-size: 11.5px; color: rgba(255,255,255,0.82); }
+  .home-hero-goal {
+    margin-top: 12px;
+    padding-top: 11px;
+    border-top: 1px solid rgba(255,255,255,0.14);
+    cursor: pointer;
+  }
+  .home-goal-track { height: 7px; border-radius: 999px; background: rgba(255,255,255,0.18); overflow: hidden; margin: 6px 0 5px; }
+  .home-goal-fill { height: 100%; border-radius: 999px; transition: width .35s ease; }
+  .home-kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .home-kpi {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    cursor: pointer;
+    text-align: left;
+    transition: transform .12s ease;
+  }
+  .home-kpi:active { transform: scale(0.985); }
+  .home-kpi-k { font-size: 11.2px; color: var(--text-muted); font-weight: 600; margin-bottom: 4px; }
+  .home-kpi-v { font-size: 18px; font-weight: 800; color: var(--text); line-height: 1.15; }
+  .home-kpi-sub { font-size: 10.8px; color: var(--text-muted); margin-top: 3px; }
+  .home-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .home-recent-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+  }
+  .home-recent-row:last-child { border-bottom: none; padding-bottom: 2px; }
+  .home-recent-row:active { opacity: 0.72; }
 
   /* Dashboard Styles */
   .dash-hero {
@@ -1499,7 +1630,7 @@
     width: 180px;
     height: 180px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(6, 199, 85, 0.28) 0%, rgba(6, 199, 85, 0) 70%);
+    background: radial-gradient(circle, rgba(var(--primary-rgb), 0.28) 0%, rgba(var(--primary-rgb), 0) 70%);
     top: -60px;
     right: -50px;
     pointer-events: none;
@@ -1679,7 +1810,7 @@
 
   .nav-btn.active {
     color: var(--primary);
-    background: rgba(6, 199, 85, 0.08);
+    background: rgba(var(--primary-rgb), 0.08);
   }
 
   /* Toast & Modal */
@@ -1705,7 +1836,117 @@
 
   .toast.show {
     opacity: 1;
+    pointer-events: auto;
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
     transform: translateX(-50%) translateY(0);
+  }
+
+  /* Red glowing border for overdue maintenance / danger alerts */
+  .home-kpi.maint-glow-danger {
+    border: 1.5px solid #EF4444 !important;
+    background: #FEF2F2;
+    animation: cardRedGlow 1.8s ease-in-out infinite;
+  }
+  [data-theme="dark"] .home-kpi.maint-glow-danger {
+    background: rgba(127, 29, 29, 0.28);
+    border-color: #F87171 !important;
+  }
+  .home-alert-item.danger {
+    border: 1.5px solid #EF4444 !important;
+    animation: cardRedGlow 1.8s ease-in-out infinite;
+  }
+  @keyframes cardRedGlow {
+    0%, 100% { box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.22), 0 4px 12px rgba(239, 68, 68, 0.20); }
+    50% { box-shadow: 0 0 0 5px rgba(239, 68, 68, 0.36), 0 6px 22px rgba(239, 68, 68, 0.40); }
+  }
+  @keyframes cardWarnGlow {
+    0%, 100% { box-shadow: 0 0 0 1.5px rgba(245, 158, 11, 0.22), 0 3px 10px rgba(245, 158, 11, 0.16); }
+    50% { box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.32), 0 5px 18px rgba(245, 158, 11, 0.30); }
+  }
+  @keyframes cardOrangeGlow {
+    0%, 100% { box-shadow: 0 0 0 1.5px rgba(249, 115, 22, 0.24), 0 3px 10px rgba(249, 115, 22, 0.18); }
+    50% { box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.36), 0 5px 18px rgba(249, 115, 22, 0.32); }
+  }
+  .home-kpi.maint-glow-warn {
+    border: 1.5px solid rgba(245, 158, 11, 0.78) !important;
+    background: #FFFBEB;
+    animation: cardWarnGlow 2.1s ease-in-out infinite;
+  }
+  [data-theme="dark"] .home-kpi.maint-glow-warn {
+    background: rgba(180, 83, 9, 0.20);
+    border-color: #FBBF24 !important;
+  }
+  @keyframes cardInfoGlow {
+    0%, 100% { box-shadow: 0 0 0 1.5px rgba(59, 130, 246, 0.20), 0 3px 10px rgba(59, 130, 246, 0.15); }
+    50% { box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.30), 0 5px 16px rgba(59, 130, 246, 0.28); }
+  }
+  .home-alert-item.warn {
+    border: 1.5px solid rgba(245, 158, 11, 0.72) !important;
+    animation: cardWarnGlow 2.1s ease-in-out infinite;
+  }
+  .home-alert-item.info {
+    border: 1.5px solid rgba(59, 130, 246, 0.60) !important;
+    animation: cardInfoGlow 2.4s ease-in-out infinite;
+  }
+  .odo-range-alert {
+    animation: cardRedGlow 1.7s ease-in-out infinite;
+  }
+  .oil-bar.warn4k {
+    border: 1.5px solid #EF4444 !important;
+    animation: cardRedGlow 1.7s ease-in-out infinite;
+  }
+  .oil-bar.warn35k {
+    border: 1.5px solid rgba(249, 115, 22, 0.78) !important;
+    animation: cardOrangeGlow 1.9s ease-in-out infinite;
+  }
+  .oil-bar.warn3k {
+    border: 1.5px solid rgba(245, 158, 11, 0.75) !important;
+    animation: cardWarnGlow 2.0s ease-in-out infinite;
+  }
+  .verdict-card.loss {
+    animation: cardRedGlow 1.9s ease-in-out infinite;
+  }
+  .maint-modal-item.maint-item-danger {
+    border: 1.5px solid #EF4444 !important;
+    background: rgba(254, 242, 242, 0.85);
+    animation: cardRedGlow 1.8s ease-in-out infinite;
+  }
+  [data-theme="dark"] .maint-modal-item.maint-item-danger {
+    background: rgba(127, 29, 29, 0.28);
+    border-color: #F87171 !important;
+  }
+  .maint-modal-item.maint-item-warn {
+    border: 1.5px solid rgba(245, 158, 11, 0.72) !important;
+    background: rgba(255, 251, 235, 0.85);
+    animation: cardWarnGlow 2.1s ease-in-out infinite;
+  }
+  [data-theme="dark"] .maint-modal-item.maint-item-warn {
+    background: rgba(180, 83, 9, 0.20);
+    border-color: #FBBF24 !important;
+  }
+  #histPendingBanner > div {
+    animation: cardWarnGlow 2.1s ease-in-out infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .home-kpi.maint-glow-danger,
+    .home-kpi.maint-glow-warn,
+    .home-alert-item.danger,
+    .home-alert-item.warn,
+    .home-alert-item.info,
+    .odo-range-alert,
+    .oil-bar.warn4k,
+    .oil-bar.warn35k,
+    .oil-bar.warn3k,
+    .verdict-card.loss,
+    .maint-modal-item.maint-item-danger,
+    .maint-modal-item.maint-item-warn,
+    .chip.danger.odo-error-glow,
+    #histPendingBanner > div {
+      animation: none !important;
+    }
   }
 
   .modal-backdrop {
@@ -1829,7 +2070,7 @@
     max-width: 520px;
     margin: 0 auto;
     padding: 6px 8px !important;
-    border-radius: 999px !important;
+    border-radius: 16px !important;
     background: rgba(255, 255, 255, 0.68) !important;
     backdrop-filter: blur(26px) saturate(190%) !important;
     -webkit-backdrop-filter: blur(26px) saturate(190%) !important;
@@ -1849,7 +2090,7 @@
       inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
   }
   .bottom-nav .nav-btn {
-    border-radius: 999px !important;
+    border-radius: 12px !important;
     padding: 7px 4px !important;
     transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background 0.24s ease, color 0.2s ease !important;
   }
@@ -1857,11 +2098,11 @@
     transform: scale(0.92);
   }
   .bottom-nav .nav-btn.active {
-    background: rgba(6, 199, 85, 0.16) !important;
+    background: rgba(var(--primary-rgb), 0.16) !important;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
   }
   [data-theme="dark"] .bottom-nav .nav-btn.active {
-    background: rgba(6, 199, 85, 0.20) !important;
+    background: rgba(var(--primary-rgb), 0.20) !important;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
   }
   .bottom-nav .nav-btn.active svg {
@@ -2047,7 +2288,7 @@
     bottom: 0;
     left: 0;
     width: 25%;
-    border-radius: 999px;
+    border-radius: 12px;
     z-index: 1;
     pointer-events: none;
     background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.36));
@@ -2055,7 +2296,7 @@
     box-shadow:
       0 4px 16px rgba(15, 23, 42, 0.12),
       inset 0 1.5px 1.5px rgba(255, 255, 255, 1),
-      inset 0 -1px 2px rgba(6, 199, 85, 0.14);
+      inset 0 -1px 2px rgba(var(--primary-rgb), 0.14);
     transform: translate3d(0, 0, 0);
     transition: transform 0.36s cubic-bezier(0.22, 1.15, 0.36, 1), box-shadow 0.2s ease, background 0.2s ease;
     will-change: transform;
@@ -2066,7 +2307,7 @@
     box-shadow:
       0 6px 20px rgba(0, 0, 0, 0.42),
       inset 0 1px 1.5px rgba(255, 255, 255, 0.42),
-      inset 0 -1px 2px rgba(6, 199, 85, 0.18);
+      inset 0 -1px 2px rgba(var(--primary-rgb), 0.18);
   }
   .nav-glass-thumb.is-dragging {
     transition: box-shadow 0.15s ease, background 0.15s ease !important;
@@ -2075,7 +2316,7 @@
     box-shadow:
       0 8px 24px rgba(15, 23, 42, 0.18),
       inset 0 2px 2px rgba(255, 255, 255, 1),
-      inset 0 -1px 2px rgba(6, 199, 85, 0.24);
+      inset 0 -1px 2px rgba(var(--primary-rgb), 0.24);
   }
   [data-theme="dark"] .nav-glass-thumb.is-dragging {
     background: linear-gradient(180deg, rgba(255, 255, 255, 0.30), rgba(255, 255, 255, 0.12));
@@ -2105,7 +2346,7 @@
     box-shadow:
       0 12px 30px rgba(15, 23, 42, 0.22),
       inset 0 2px 3px rgba(255, 255, 255, 1),
-      inset 0 -2px 4px rgba(6, 199, 85, 0.22) !important;
+      inset 0 -2px 4px rgba(var(--primary-rgb), 0.22) !important;
   }
   [data-theme="dark"] .nav-glass-thumb.is-dragging {
     background: linear-gradient(180deg, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.09)) !important;
@@ -2235,15 +2476,15 @@
     bottom: 0 !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
-    background: rgba(6, 199, 85, 0.16) !important;
-    border: 1px solid rgba(6, 199, 85, 0.28) !important;
-    box-shadow: 0 2px 8px rgba(6, 199, 85, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+    background: rgba(var(--primary-rgb), 0.16) !important;
+    border: 1px solid rgba(var(--primary-rgb), 0.28) !important;
+    box-shadow: 0 2px 8px rgba(var(--primary-rgb), 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
     transition: transform 0.28s cubic-bezier(0.25, 1, 0.5, 1) !important;
     will-change: transform;
   }
   [data-theme="dark"] .nav-glass-thumb {
-    background: rgba(6, 199, 85, 0.20) !important;
-    border: 1px solid rgba(6, 199, 85, 0.34) !important;
+    background: rgba(var(--primary-rgb), 0.20) !important;
+    border: 1px solid rgba(var(--primary-rgb), 0.34) !important;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
   }
   .nav-glass-thumb.is-dragging {
@@ -2251,9 +2492,9 @@
     bottom: 0 !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
-    background: rgba(6, 199, 85, 0.24) !important;
-    border: 1px solid rgba(6, 199, 85, 0.45) !important;
-    box-shadow: 0 2px 10px rgba(6, 199, 85, 0.16) !important;
+    background: rgba(var(--primary-rgb), 0.24) !important;
+    border: 1px solid rgba(var(--primary-rgb), 0.45) !important;
+    box-shadow: 0 2px 10px rgba(var(--primary-rgb), 0.16) !important;
     transition: none !important;
   }
   .bottom-nav .nav-btn.is-hover-preview {
@@ -2525,7 +2766,7 @@
   #trashModal { z-index: 120 !important; }
   #detailModal { z-index: 140 !important; }
   #confirmModal { z-index: 160 !important; }
-  .toast { z-index: 300 !important; }
+  .toast { z-index: 9999 !important; }
   .bottom-nav .nav-btn {
     position: relative !important;
     z-index: 5 !important;
@@ -3213,6 +3454,123 @@
     opacity: 0.96;
     line-height: 1.4;
   }
+
+  .theme-swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px 6px;
+    margin: 8px 0 12px;
+  }
+  .theme-swatch-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    background: transparent;
+    border: none;
+    padding: 4px 2px;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--text-muted);
+    font-size: 10.5px;
+    font-weight: 600;
+  }
+  .theme-swatch-dot {
+    width: 38px;
+    height: 38px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 800;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
+    border: 2.5px solid transparent;
+    transition: transform 0.14s ease, box-shadow 0.14s ease;
+  }
+  .theme-swatch-btn:active .theme-swatch-dot { transform: scale(0.92); }
+  .theme-swatch-btn.active { color: var(--text); font-weight: 700; }
+  .theme-swatch-btn.active .theme-swatch-dot {
+    border-color: var(--text);
+    box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.25), 0 4px 12px rgba(15, 23, 42, 0.18);
+    transform: scale(1.06);
+  }
+  .theme-custom-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+  .theme-color-picker {
+    width: 42px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: transparent;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .theme-color-picker::-webkit-color-swatch-wrapper { padding: 2px; }
+  .theme-color-picker::-webkit-color-swatch { border: none; border-radius: 6px; }
+
+  .brand-badge img,
+  .welcome-logo img {
+    filter: var(--logo-filter, none);
+    transition: filter 0.22s ease;
+  }
+
+  .theme-palette-btn {
+    position: relative;
+    color: var(--primary);
+  }
+  .theme-palette-btn .palette-active-dot {
+    position: absolute;
+    right: 4px;
+    bottom: 4px;
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--primary);
+    border: 1.5px solid var(--surface);
+    pointer-events: none;
+  }
+  .theme-popover-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    background: rgba(15, 23, 42, 0.18);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+  }
+  .theme-popover-backdrop.open { display: block; }
+  .theme-popover {
+    display: none;
+    position: fixed;
+    top: calc(env(safe-area-inset-top, 0px) + 60px);
+    right: 12px;
+    left: 12px;
+    max-width: 380px;
+    margin: 0 auto;
+    z-index: 1201;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 18px 42px rgba(15, 23, 42, 0.22);
+    padding: 14px 14px 12px;
+    transform-origin: top right;
+    animation: popoverPop 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .theme-popover.open { display: block; }
+  @keyframes popoverPop {
+    from { opacity: 0; transform: translateY(-6px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
 </style>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
@@ -3258,7 +3616,7 @@
   <header class="topbar">
     <div class="topbar-inner">
     <div class="brand" id="brandHomeBtn" role="button" tabindex="0" aria-label="กลับหน้าแรก">
-      <div class="brand-badge" style="padding:0; overflow:hidden; background:#06C755;">
+      <div class="brand-badge" style="padding:0; overflow:hidden; background:var(--primary);">
         <img src="data:image/jpeg;base64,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" alt="Delivery Record" style="width:100%; height:100%; object-fit:cover; display:block;">
       </div>
       <div>
@@ -3269,8 +3627,9 @@
     </div>
     <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
       <button type="button" class="theme-icon-btn" id="themeToggleBtn" aria-label="สลับโหมดมืด/สว่าง" title="สลับโหมดมืด/สว่าง"></button>
-      <button type="button" class="theme-icon-btn topbar-exit-btn" id="topbarExitBtn" aria-label="ออกจากแอปและล้างแคช" title="ออก &amp; ล้างแคช">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
+      <button type="button" class="theme-icon-btn theme-palette-btn" id="themeColorTopBtn" aria-label="เปลี่ยนสีธีมแอป" title="เปลี่ยนสีธีมแอป">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/><circle cx="13.5" cy="6.5" r=".9" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".9" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".9" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".9" fill="currentColor"/></svg>
+        <span class="palette-active-dot" id="themePaletteDot"></span>
       </button>
       <div class="clock-pill" id="liveClockPill" aria-label="วันที่และเวลาปัจจุบัน" aria-live="off">
         <span class="clock-date" id="liveClockDate">-- --- ----</span>
@@ -3280,8 +3639,138 @@
     </div>
   </header>
 
+  <div class="theme-popover-backdrop" id="themePopoverBackdrop"></div>
+  <div class="theme-popover" id="themeColorPopover" role="dialog" aria-label="เปลี่ยนสีธีมแอป">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:4px;">
+      <div style="display:flex; align-items:center; gap:7px;">
+        <span style="font-size:15px; font-weight:800; color:var(--text);">🎨 สีธีมของแอป</span>
+        <span class="chip ok" id="themeColorActiveChip" style="font-size:10.5px;">#06C755</span>
+      </div>
+      <button type="button" class="btn btn-outline btn-sm" id="btnCloseThemePopover" aria-label="ปิด" style="padding:4px 9px; font-size:13px; line-height:1;">×</button>
+    </div>
+    <div style="font-size:11.2px; color:var(--text-muted); margin-bottom:2px;">แตะสีแนะนำเพื่อเปลี่ยนทันที หรือเลือกเฉดสีเองด้านล่าง</div>
+    <div class="theme-swatch-grid" id="themeSwatchGrid"></div>
+    <div class="theme-custom-row">
+      <input type="color" id="setThemeColorPicker" class="theme-color-picker" value="#06C755" aria-label="เลือกเฉดสีเอง">
+      <div style="flex:1; min-width:0;">
+        <div style="font-size:12px; font-weight:700; color:var(--text);">เลือกเฉดสีเองได้ไม่จำกัด</div>
+        <div style="font-size:10.8px; color:var(--text-muted);" id="themeColorHexLabel">สีปัจจุบัน: #06C755</div>
+      </div>
+      <button type="button" class="btn btn-outline btn-sm" id="btnResetThemeColor" style="white-space:nowrap;">คืนค่าเดิม</button>
+    </div>
+  </div>
+
   <!-- VIEW 1: บันทึกวันนี้ -->
-  <main id="view-log" class="view active">
+  <!-- VIEW 0: หน้าหลัก (Dashboard) -->
+  <main id="view-home" class="view active">
+    <div id="homeAlertsWrap" class="home-alerts" style="display:none;"></div>
+
+    <section class="home-hero-card" id="homeHeroCard">
+      <div class="home-hero-top" id="homeTodayTap" style="cursor:pointer;">
+        <div>
+          <div class="home-hero-lbl" id="homeTodayLbl">รายได้หลังหักต้นทุนวันนี้</div>
+          <div class="home-hero-val" id="homeTodayVal">฿0</div>
+          <div class="home-hero-meta" id="homeTodayMeta">ยังไม่มีบันทึกงานวันนี้ • แตะเพื่อเริ่มบันทึก</div>
+        </div>
+        <span class="chip" id="homeTodayChip" style="background:rgba(255,255,255,0.16); color:#FFF; border-color:transparent;">วันนี้</span>
+      </div>
+      <div class="home-hero-goal" id="homeGoalWrap" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:11.6px;">
+          <span id="homeGoalTitle" style="color:rgba(255,255,255,0.88); font-weight:600;">เป้าหมายเดือนนี้</span>
+          <span id="homeGoalPct" style="font-weight:800;">0%</span>
+        </div>
+        <div class="home-goal-track"><div class="home-goal-fill" id="homeGoalFill" style="width:0%; background:#38BDF8;"></div></div>
+        <div style="display:flex; justify-content:space-between; font-size:11px; color:rgba(255,255,255,0.8);">
+          <span id="homeGoalEarned">฿0 / ฿0</span>
+          <span id="homeGoalRemain">ขาดอีก ฿0</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="home-actions">
+      <button type="button" class="btn btn-primary" id="btnHomeStartShift" style="width:100%; font-size:13px; padding:11px 10px;">🚀 เริ่มงานวันนี้</button>
+      <button type="button" class="btn btn-outline" id="btnHomeQuickMonth" style="width:100%; font-size:13px; padding:11px 10px;">📊 ดูสรุปเดือนนี้</button>
+    </div>
+
+    <div class="home-kpi-grid">
+      <button type="button" class="home-kpi" id="homeKpiHr">
+        <div class="home-kpi-k">⏱ เฉลี่ย/ชม. (เดือนนี้)</div>
+        <div class="home-kpi-v" id="homeKpiHrVal">฿0</div>
+        <div class="home-kpi-sub" id="homeKpiHrSub">เป้า ฿100/ชม.</div>
+      </button>
+      <button type="button" class="home-kpi" id="homeKpiKm">
+        <div class="home-kpi-k">🛣 เฉลี่ย/กม. (เดือนนี้)</div>
+        <div class="home-kpi-v" id="homeKpiKmVal">฿0</div>
+        <div class="home-kpi-sub" id="homeKpiKmSub">เป้า ฿10/กม.</div>
+      </button>
+      <button type="button" class="home-kpi" id="homeKpiJph">
+        <div class="home-kpi-k">📦 ออเดอร์/ชม. (เดือนนี้)</div>
+        <div class="home-kpi-v" id="homeKpiJphVal">0.0</div>
+        <div class="home-kpi-sub" id="homeKpiJphSub">เฉลี่ยต่อชั่วโมงทำงาน</div>
+      </button>
+      <button type="button" class="home-kpi" id="homeKpiDays">
+        <div class="home-kpi-k">✅ วันผ่านเกณฑ์ (เดือนนี้)</div>
+        <div class="home-kpi-v" id="homeKpiDaysVal">0 / 0</div>
+        <div class="home-kpi-sub" id="homeKpiDaysSub">ยังไม่มีข้อมูลเดือนนี้</div>
+      </button>
+      <button type="button" class="home-kpi" id="homeKpiOil" style="grid-column: span 2;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div class="home-kpi-k" style="margin:0;">🔧 ดูแลรถตามระยะทาง</div>
+          <span class="chip" id="homeKpiMaintChip" style="font-size:10px; padding:2px 7px;">0 รายการ</span>
+        </div>
+        <div class="home-kpi-v" id="homeKpiOilVal" style="font-size:15px; margin-top:4px;">ยังไม่ตั้งค่ารายการดูแลรถ</div>
+        <div class="home-kpi-sub" id="homeKpiOilSub">แตะเพื่อดูทุกรายการ หรือเพิ่มรายการใหม่ (น้ำมันเครื่อง, สายพาน, ฯลฯ)</div>
+        <div class="oil-progress-track" style="margin-top:6px; display:none;" id="homeKpiOilTrack"><div class="oil-progress-fill" id="homeKpiOilFill" style="width:0%;"></div></div>
+      </button>
+    </div>
+
+    <section class="card" id="homeRecentCard">
+      <div class="card-head" style="margin-bottom:4px;">
+        <h2 class="card-title">🕒 บันทึกล่าสุด</h2>
+        <button type="button" class="btn btn-outline btn-sm" id="btnHomeViewAllHist" style="padding:4px 9px; font-size:11.5px;">ดูทั้งหมด ›</button>
+      </div>
+      <div id="homeRecentList" style="font-size:12.5px; color:var(--text-muted);">ยังไม่มีรายการบันทึก</div>
+    </section>
+
+    <section class="card" id="homeChartCard" style="cursor:pointer;">
+      <div class="card-head" style="margin-bottom:6px;">
+        <h2 class="card-title" id="homeChartTitle">📈 กราฟรายได้เดือนนี้</h2>
+        <span class="chip" id="homeChartChip" style="font-size:10.5px;">0 วัน</span>
+      </div>
+      <div id="homeChartMeta" style="font-size:11.2px; color:var(--text-muted); margin-bottom:6px;">ยังไม่มีข้อมูลเดือนนี้ • เริ่มบันทึกงานเพื่อดูกราฟรายวัน</div>
+      <div id="homeChartBars" style="display:flex; align-items:flex-end; gap:4px; height:76px; padding-top:6px; border-bottom:1px dashed var(--border);"></div>
+      <div id="homeChartLegend" style="display:flex; justify-content:space-between; font-size:10.2px; color:var(--text-muted); margin-top:5px;">
+        <span id="homeChartFirst">-</span>
+        <span>เขียว=ผ่าน • ส้ม=ใกล้เคียง • แดง=ติดลบ</span>
+        <span id="homeChartLast">-</span>
+      </div>
+    </section>
+
+    <section class="card" id="homeTrendCard" style="cursor:pointer;">
+      <div class="card-head" style="margin-bottom:6px;">
+        <h2 class="card-title" id="homeTrendTitle">📉 แนวโน้มรายได้เดือนนี้</h2>
+        <span class="chip" id="homeTrendChip" style="font-size:10.5px;">-</span>
+      </div>
+      <div id="homeTrendMeta" style="font-size:11.2px; color:var(--text-muted); margin-bottom:6px;">ต้องมีข้อมูลอย่างน้อย 2 วันเพื่อแสดงแนวโน้ม</div>
+      <div id="homeTrendSvgWrap" style="width:100%; overflow:hidden;"></div>
+      <div id="homeTrendLegend" style="display:none; justify-content:space-between; font-size:10.2px; color:var(--text-muted); margin-top:4px;">
+        <span id="homeTrendFirst">-</span>
+        <span>เส้นประสีเทา=เฉลี่ย • เส้นประสี=แนวโน้ม</span>
+        <span id="homeTrendLast">-</span>
+      </div>
+    </section>
+
+    <section class="card" id="homePlatChartCard" style="cursor:pointer;">
+      <div class="card-head" style="margin-bottom:8px;">
+        <h2 class="card-title">📊 สัดส่วนรายได้ตามค่าย (เดือนนี้)</h2>
+        <span class="chip" id="homePlatChip" style="font-size:10.5px;">฿0</span>
+      </div>
+      <div id="homePlatBars" style="display:flex; flex-direction:column; gap:7px; font-size:12px; color:var(--text-muted);">ยังไม่มีข้อมูลรายได้เดือนนี้</div>
+    </section>
+
+  </main>
+
+  <main id="view-log" class="view">
     <!-- Live Verdict Card -->
     <section id="liveVerdict" class="verdict-card idle">
       <div class="verdict-top">
@@ -3298,7 +3787,7 @@
         <div class="vm-item"><div class="v" id="lvGross">฿0</div><div class="k">รายได้รวม</div></div>
         <div class="vm-item"><div class="v" id="lvCost">฿0</div><div class="k">ต้นทุนรวม</div></div>
         <div class="vm-item"><div class="v" id="lvPerKm">฿0.00</div><div class="k">รายได้/กม. (หักต้นทุน)</div></div>
-        <div class="vm-item"><div class="v" id="lvPerHr">฿0</div><div class="k">รายได้/ชม. (หักต้นทุน)</div></div>
+        <div class="vm-item"><div class="v" id="lvPerHr">฿0</div><div class="k">รายได้/ชม. <span id="lvJphTag" style="opacity:.85;"></span></div></div>
       </div>
       <div id="lvIncentiveBar" style="display:none; margin-top:8px; padding-top:7px; border-top:1px dashed rgba(255,255,255,0.28); font-size:11.5px; opacity:0.95;"></div>
     </section>
@@ -3336,7 +3825,7 @@
 
       <div class="grid-2">
         <div class="field">
-          <label for="startTime">เวลาเริ่มออกจากบ้าน <span style="color:var(--danger);">*</span></label>
+          <label for="startTime">⏰ เวลาเริ่มออกจากบ้าน <span style="color:var(--danger);">*</span></label>
           <div class="time-wrap" id="startTimeWrap">
             <input id="startTime" class="input" type="time">
             <span class="time-ph">--:-- น.</span>
@@ -3344,7 +3833,7 @@
           <div id="errStartTime" class="err-msg">กรุณาเลือกเวลาเริ่ม</div>
         </div>
         <div class="field">
-          <label for="endTime">เวลากลับถึงบ้าน <span style="color:var(--danger);">*</span></label>
+          <label for="endTime">🏁 เวลากลับถึงบ้าน <span style="color:var(--danger);">*</span></label>
           <div class="time-wrap" id="endTimeWrap">
             <input id="endTime" class="input" type="time">
             <span class="time-ph">--:-- น.</span>
@@ -3365,13 +3854,13 @@
 
       <div class="grid-2">
         <div class="field">
-          <label for="startOdo">ไมล์เริ่ม (ออกจากบ้าน) <span style="color:var(--danger);">*</span></label>
-          <input id="startOdo" class="input" type="number" inputmode="decimal" step="0.1" placeholder="เช่น 899">
+          <label for="startOdo"><span id="startOdoLabel">ไมล์เริ่ม (ออกจากบ้าน)</span> <span style="color:var(--danger);">*</span></label>
+          <input id="startOdo" class="input" type="text" inputmode="decimal" placeholder="เช่น 899">
           <div id="errStartOdo" class="err-msg">กรุณากรอกไมล์เริ่ม</div>
         </div>
         <div class="field">
-          <label for="endOdo">ไมล์จบ (กลับถึงบ้าน) <span style="color:var(--danger);">*</span></label>
-          <input id="endOdo" class="input" type="number" inputmode="decimal" step="0.1" placeholder="เช่น 15">
+          <label for="endOdo"><span id="endOdoLabel">ไมล์จบ (กลับถึงบ้าน)</span> <span style="color:var(--danger);">*</span></label>
+          <input id="endOdo" class="input" type="text" inputmode="decimal" placeholder="เช่น 15">
           <div id="errEndOdo" class="err-msg">กรุณากรอกไมล์จบ</div>
         </div>
       </div>
@@ -3382,6 +3871,13 @@
           <span id="rolloverChip" class="chip warn" style="display:none; margin-left:4px;">วนรอบอัตโนมัติ</span>
         </div>
         <div style="font-size:12px; color:var(--text-muted);">ค่าเสื่อม: <strong id="calcDepr" style="font-size:13.5px;">฿0.00</strong></div>
+      </div>
+      <div id="odoRangeAlert" class="odo-range-alert">
+        <div><strong>⛔ ทำไม่ได้: ไมล์จบน้อยกว่าไมล์เริ่ม</strong></div>
+        <div class="odo-range-alert-row">
+          <span>แก้เลขไมล์ให้ถูกต้อง หรือตั้งค่าเลขไมล์สูงสุดของหน้าปัด</span>
+          <button type="button" class="odo-range-alert-btn" id="btnGoMeterSetting">ไปตั้งค่าหน้าปัด ›</button>
+        </div>
       </div>
     </section>
 
@@ -3414,12 +3910,12 @@
 
       <div class="grid-2" style="margin-bottom:8px;">
         <div class="field">
-          <label for="incAmount">ยอดรายได้รอบวิ่ง (บาท) <span style="color:var(--danger);">*</span></label>
+          <label for="incAmount">💰 ยอดรายได้รอบวิ่ง (บาท) <span style="color:var(--danger);">*</span></label>
           <input id="incAmount" class="input" type="text" inputmode="decimal" placeholder="เช่น 550.00">
           <div id="errIncAmount" class="err-msg">กรุณากรอกรายได้รอบวิ่งก่อน</div>
         </div>
         <div class="field">
-          <label for="incJobs">จำนวนออเดอร์ <span style="color:var(--danger);">*</span></label>
+          <label for="incJobs">📦 จำนวนออเดอร์ <span style="color:var(--danger);">*</span></label>
           <input id="incJobs" class="input" type="number" inputmode="numeric" placeholder="เช่น 12">
           <div id="errIncJobs" class="err-msg">กรุณากรอกจำนวนออเดอร์</div>
         </div>
@@ -3473,7 +3969,7 @@
 
       <div class="grid-2" style="margin-bottom:8px;">
         <div class="field">
-          <label for="expCategory">ประเภทรายจ่าย</label>
+          <label for="expCategory">📂 ประเภทรายจ่าย</label>
           <select id="expCategory" class="select">
             <option value="fuel">⛽ ค่าน้ำมัน</option>
             <option value="food">🍚 ค่าข้าว / อาหาร</option>
@@ -3486,14 +3982,14 @@
           </select>
         </div>
         <div class="field">
-          <label for="expAmount">จำนวนเงิน (บาท) <span style="color:var(--danger);">*</span></label>
+          <label for="expAmount">💸 จำนวนเงิน (บาท) <span style="color:var(--danger);">*</span></label>
           <input id="expAmount" class="input" type="text" inputmode="decimal" placeholder="เช่น 60.00">
           <div id="errExpAmount" class="err-msg">กรุณากรอกจำนวนรายจ่าย</div>
         </div>
       </div>
 
       <div class="field" style="margin-bottom:8px;">
-        <label for="expNote">หมายเหตุ (ไม่บังคับ)</label>
+        <label for="expNote">📝 หมายเหตุ (ไม่บังคับ)</label>
         <input id="expNote" class="input" type="text" placeholder="เช่น แก๊สโซฮอล์ 95 เต็มถัง, ข้าวมันไก่">
       </div>
 
@@ -3511,7 +4007,7 @@
     <!-- Notes & Save -->
     <section class="card">
       <div class="field">
-        <label for="shiftNote">โน้ตประจำวัน (โซนวิ่ง, สภาพอากาศ, ปัญหา)</label>
+        <label for="shiftNote">🗒️ โน้ตประจำวัน (โซนวิ่ง, สภาพอากาศ, ปัญหา)</label>
         <textarea id="shiftNote" class="textarea" placeholder="เช่น ฝนตกช่วงเย็น งานโซนบางพลีเด้งดี..."></textarea>
       </div>
       <div class="save-sticky">
@@ -3853,6 +4349,19 @@
         </button>
       </div>
     </section>
+    <section class="card" id="monthlyGoalSettingsCard">
+      <div class="card-head">
+        <h2 class="card-title" id="monthlyGoalCardTitle">เป้าหมายรายได้รายเดือน</h2>
+        <span class="chip ok" id="monthlyGoalSettingsChip">เปิดอยู่</span>
+      </div>
+      <div class="field" style="margin-bottom:4px;">
+        <label for="setMonthlyTarget">เป้ารายได้หลังหักต้นทุนต่อเดือน (บาท)</label>
+        <input id="setMonthlyTarget" class="input" type="text" inputmode="decimal" placeholder="เช่น 15,000.00">
+      </div>
+      <div style="font-size:11.5px; color:var(--text-muted);">ใส่ <code>0</code> หากต้องการปิดแถบความคืบหน้าเป้าหมายในหน้าสรุปผล</div>
+    </section>
+
+
     <section class="card" id="vehicleSettingsCard">
       <div class="card-head">
         <h2 class="card-title">🏍️ ข้อมูลรถที่ใช้งานประจำ</h2>
@@ -3910,24 +4419,103 @@
       </div>
     </section>
 
-    <details class="settings-acc" id="oilSettingsAcc" open>
+    <section class="card" id="meterModeSettingsCard">
+      <div class="card-head">
+        <h2 class="card-title">โหมดหน้าปัดไมล์รถ</h2>
+        <span class="chip ok" id="meterModeChip">Trip Meter</span>
+      </div>
+      <div style="display:flex; gap:6px; background:var(--surface-2, #F1F5F9); padding:4px; border-radius:10px; margin-bottom:8px;">
+        <button type="button" class="btn btn-sm" id="oilModeTripBtn" style="flex:1; border:none; border-radius:8px; padding:7px 8px; font-size:12px; font-weight:600;">Trip Meter</button>
+        <button type="button" class="btn btn-sm" id="oilModeOdoBtn" style="flex:1; border:none; border-radius:8px; padding:7px 8px; font-size:12px; font-weight:600;">ไมล์สะสม ODO</button>
+      </div>
+      <div id="meterNoRollRow" style="margin-bottom:8px;">
+        <label style="display:flex; align-items:center; gap:8px; font-size:12.5px; cursor:pointer; color:var(--text); margin-bottom:8px;">
+          <input type="checkbox" id="setOilNoRollover" style="width:16px; height:16px; accent-color:var(--primary);">
+          <span>Trip ไม่วนรอบ (ไม่จำกัดระยะต่อทริป)</span>
+        </label>
+        <div class="field" id="meterTripMaxWrap">
+          <label for="setMaxTrip">เพดานรอบ Trip (กม.) <span class="req-star">*</span></label>
+          <input id="setMaxTrip" class="input" type="text" inputmode="numeric" required placeholder="เช่น 1,000">
+        </div>
+      </div>
+      <div id="meterOdoMaxWrap" style="display:none; margin-bottom:8px;">
+        <div class="field" style="margin-bottom:6px;">
+          <label for="setOdoMaxLimit">เลขไมล์สูงสุดของหน้าปัด (ไม่บังคับ)</label>
+          <input id="setOdoMaxLimit" class="input" type="text" inputmode="decimal" placeholder="เช่น 99,999.99 หรือ 999,999.99">
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline btn-sm odo-preset-btn" data-val="99999.99" style="font-size:11px; padding:4px 8px;">99,999.99 (อนาล็อก)</button>
+          <button type="button" class="btn btn-outline btn-sm odo-preset-btn" data-val="999999.99" style="font-size:11px; padding:4px 8px;">999,999.99 (ดิจิตอล)</button>
+          <button type="button" class="btn btn-outline btn-sm odo-preset-btn" data-val="" style="font-size:11px; padding:4px 8px;">ไม่จำกัด</button>
+        </div>
+      </div>
+      <div id="meterModeDesc" style="font-size:11.3px; color:var(--text-muted); line-height:1.45;">ใช้กับการคำนวณระยะทางใน <strong>หน้าบันทึกงาน</strong> และ <strong>รอบเปลี่ยนน้ำมันเครื่อง</strong></div>
+    </section>
+
+    <section class="card" id="maintSettingsCard">
+      <div class="card-head">
+        <h2 class="card-title">🔧 รายการดูแลรถตามระยะทาง</h2>
+        <button type="button" class="btn btn-primary btn-sm" id="btnSettingsAddMaint" style="padding:4px 10px; font-size:11.5px;">➕ เพิ่มรายการ</button>
+      </div>
+      <div style="font-size:11.3px; color:var(--text-muted); margin-bottom:8px;">กำหนดรายการอะไหล่และรอบเปลี่ยน (ดูความคืบหน้าและกดรีเซ็ตได้ที่ <strong>หน้าหลัก</strong>)</div>
+      <div id="settingsMaintList" style="display:flex; flex-direction:column; gap:6px;"></div>
+    </section>
+
+    <details class="settings-acc" id="oilSettingsAcc" style="display:none;">
       <summary><span id="oilAccTitle">รอบเปลี่ยนน้ำมันเครื่อง (เตือน 3,000 / 3,500 / 4,000 กม.)</span></summary>
       <div class="acc-body">
+        <div id="oilModeRefNote" style="font-size:11.2px; color:var(--text-muted); margin-bottom:8px;">อิงตามโหมดหน้าปัดด้านบน: Trip Meter</div>
+        <div class="field" style="margin-bottom:8px;">
+          <label for="setOilIntervalKm">รอบเปลี่ยนหลัก (กม.)</label>
+          <input id="setOilIntervalKm" class="input" type="text" inputmode="numeric" placeholder="เช่น 3,000">
+        </div>
+        <div style="margin-bottom:8px;">
+          <label style="display:flex; align-items:center; gap:8px; font-size:12.5px; cursor:pointer; color:var(--text); margin-bottom:6px;">
+            <input type="checkbox" id="setOilRepeatEnabled" style="width:16px; height:16px; accent-color:var(--primary);">
+            <span>แจ้งเตือนซ้ำเมื่อยังไม่เปลี่ยน (2 รอบ)</span>
+          </label>
+          <div id="oilRepeatFields" class="grid-2" style="margin-bottom:4px;">
+            <div class="field">
+              <label for="setOilRepeatStep1">ซ้ำรอบ 1 (อีก กม.)</label>
+              <input id="setOilRepeatStep1" class="input" type="text" inputmode="numeric" placeholder="เช่น 500">
+            </div>
+            <div class="field">
+              <label for="setOilRepeatStep2">ซ้ำรอบ 2 (อีก กม.)</label>
+              <input id="setOilRepeatStep2" class="input" type="text" inputmode="numeric" placeholder="เช่น 500">
+            </div>
+          </div>
+          <div id="oilThresholdsHint" style="font-size:11px; color:var(--text-muted);">จุดเตือน: 3,000 → 3,500 → 4,000 กม.</div>
+        </div>
         <div class="field" style="margin-bottom:8px;">
           <label for="setOilChangeDate">วันที่เปลี่ยนน้ำมันเครื่องล่าสุด</label>
           <input id="setOilChangeDate" class="input" type="date">
         </div>
-        <div class="grid-2" style="margin-bottom:6px;">
-          <div class="field">
-            <label for="setOilManualOdo">ไมล์ Trip ตอนนี้ (ไม่บังคับ)</label>
-            <input id="setOilManualOdo" class="input" type="number" inputmode="decimal" step="0.1" min="0" placeholder="เช่น 256">
+        <div id="oilTripFields">
+          <div class="grid-2" id="oilTripGrid" style="margin-bottom:6px;">
+            <div class="field">
+              <label for="setOilManualOdo">ไมล์ Trip ตอนนี้ (ไม่บังคับ)</label>
+              <input id="setOilManualOdo" class="input" type="text" inputmode="decimal" placeholder="เช่น 256">
+            </div>
+            <div class="field" id="oilRolloverField">
+              <label for="setOilRolloverCount" id="oilRolloverLabel">ผ่านรอบ 1,000 กม. (รอบ)</label>
+              <input id="setOilRolloverCount" class="input" type="number" inputmode="numeric" step="1" min="0" placeholder="เช่น 1">
+            </div>
           </div>
-          <div class="field">
-            <label for="setOilRolloverCount">ผ่านรอบ 1,000 กม. (รอบ)</label>
-            <input id="setOilRolloverCount" class="input" type="number" inputmode="numeric" step="1" min="0" placeholder="เช่น 1">
-          </div>
+          <div id="oilTripHint" style="font-size:11.2px; color:var(--text-muted); margin-bottom:8px;">ตัวอย่าง: ไมล์ขึ้น 256 กม. และผ่านรอบ 1,000 กม. ไป 1 รอบ = วิ่งไปแล้ว 1,256 กม. (เว้นว่างได้ถ้าจะนับจากประวัติบันทึกอย่างเดียว)</div>
         </div>
-        <div style="font-size:11.2px; color:var(--text-muted); margin-bottom:8px;">ตัวอย่าง: ไมล์ขึ้น 256 กม. และผ่านรอบ 1,000 กม. ไป 1 รอบ = วิ่งไปแล้ว 1,256 กม. (เว้นว่างได้ถ้าจะนับจากประวัติบันทึกอย่างเดียว)</div>
+        <div id="oilOdoFields" style="display:none;">
+          <div class="grid-2" style="margin-bottom:6px;">
+            <div class="field">
+              <label for="setOilStartOdo">เลขไมล์ตอนเปลี่ยน (กม.)</label>
+              <input id="setOilStartOdo" class="input" type="text" inputmode="decimal" placeholder="เช่น 45,000">
+            </div>
+            <div class="field">
+              <label for="setOilCurrentOdo">ไมล์ตอนนี้ (ไม่บังคับ)</label>
+              <input id="setOilCurrentOdo" class="input" type="text" inputmode="decimal" placeholder="เช่น 45,650">
+            </div>
+          </div>
+          <div id="oilOdoHint" style="font-size:11.2px; color:var(--text-muted); margin-bottom:8px;">เหมาะกับรถเก่าไมล์เข็ม/อนาล็อก หรือรถที่รีเซ็ต Trip ไม่ได้ • ถ้าเว้นช่อง "ไมล์ตอนนี้" ไว้ แอปจะบวกระยะทางวิ่งงานจริงให้อัตโนมัติ</div>
+        </div>
         <div id="settingsOilPreview" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;"></div>
         <div style="display:flex; gap:8px;">
           <button type="button" class="btn btn-primary btn-sm" id="btnSaveOilManual" style="flex:1;">บันทึกค่าไมล์สะสมนี้</button>
@@ -3936,30 +4524,12 @@
       </div>
     </details>
 
-    <section class="card" id="monthlyGoalSettingsCard">
-      <div class="card-head">
-        <h2 class="card-title" id="monthlyGoalCardTitle">เป้าหมายรายได้รายเดือน</h2>
-        <span class="chip ok" id="monthlyGoalSettingsChip">เปิดอยู่</span>
-      </div>
-      <div class="field" style="margin-bottom:4px;">
-        <label for="setMonthlyTarget">เป้ารายได้หลังหักต้นทุนต่อเดือน (บาท)</label>
-        <input id="setMonthlyTarget" class="input" type="text" inputmode="decimal" placeholder="เช่น 15,000.00">
-      </div>
-      <div style="font-size:11.5px; color:var(--text-muted);">ใส่ <code>0</code> หากต้องการปิดแถบความคืบหน้าเป้าหมายในหน้าสรุปผล</div>
-    </section>
-
     <section class="card">
       <div class="card-head"><h2 class="card-title">ตั้งค่าอัตรา & เกณฑ์ความคุ้มค่า</h2></div>
 
-      <div class="grid-2" style="margin-bottom:10px;">
-        <div class="field">
-          <label for="setDeprRate">ค่าเสื่อม (บ./กม.) <span class="req-star">*</span></label>
-          <input id="setDeprRate" class="input" type="text" inputmode="decimal" required placeholder="เช่น 0.70">
-        </div>
-        <div class="field">
-          <label for="setMaxTrip">เพดาน Trip (กม.) <span class="req-star">*</span></label>
-          <input id="setMaxTrip" class="input" type="text" inputmode="numeric" required placeholder="เช่น 1,000">
-        </div>
+      <div class="field" style="margin-bottom:10px;">
+        <label for="setDeprRate">ค่าเสื่อม (บ./กม.) <span class="req-star">*</span></label>
+        <input id="setDeprRate" class="input" type="text" inputmode="decimal" required placeholder="เช่น 0.70">
       </div>
 
       <div class="grid-2" style="margin-bottom:10px;">
@@ -3973,15 +4543,24 @@
         </div>
       </div>
 
+      <div class="field" style="margin-bottom:10px;">
+        <label for="setTargetPassPct">เกณฑ์ผ่านเป้า (%) <span class="req-star">*</span></label>
+        <input id="setTargetPassPct" class="input" type="number" inputmode="decimal" step="1" min="50" max="150" required placeholder="90">
+      </div>
       <div class="grid-2" style="margin-bottom:10px;">
         <div class="field">
-          <label for="setTargetPassPct">เกณฑ์ผ่านเป้า (%) <span class="req-star">*</span></label>
-          <input id="setTargetPassPct" class="input" type="number" inputmode="decimal" step="1" min="50" max="150" required placeholder="90">
+          <label for="setCommuteDeduct">หักเวลาเดินทาง (ชม./วัน)</label>
+          <input id="setCommuteDeduct" class="input" type="number" inputmode="decimal" step="0.25" min="0" max="8" placeholder="เช่น 1">
         </div>
         <div class="field">
-          <label for="setIncentiveWht">ภาษี Inc (%) <span class="req-star">*</span></label>
-          <input id="setIncentiveWht" class="input" type="number" inputmode="decimal" step="0.1" min="0" max="35" required placeholder="เช่น 3">
+          <label for="setCommuteDeductKm">หักระยะทาง (กม./วัน)</label>
+          <input id="setCommuteDeductKm" class="input" type="number" inputmode="decimal" step="0.5" min="0" max="100" placeholder="เช่น 10">
         </div>
+      </div>
+      <div style="font-size:11.2px; color:var(--text-muted); margin:-4px 0 10px;">เผื่อเวลา/ระยะทางเดินทางไป-กลับบ้าน เช่น วิ่งรวม 12 ชม. / 120 กม. หัก 2 ชม. / 10 กม. = คิดทำงานจริง 10 ชม. / 110 กม. (ใส่ 0 หากไม่หัก • รอบดูแลรถยังนับระยะวิ่งจริงรวมทั้งหมด)</div>
+      <div class="field" style="margin-bottom:10px;">
+        <label for="setIncentiveWht">ภาษี Inc (%) <span class="req-star">*</span></label>
+        <input id="setIncentiveWht" class="input" type="number" inputmode="decimal" step="0.1" min="0" max="35" required placeholder="เช่น 3">
       </div>
       <div style="font-size:11.5px; color:var(--text-muted); margin-bottom:10px;">ทุกช่องที่มีเครื่องหมาย <span class="req-star">*</span> จำเป็นต้องกรอกให้ครบ • การตั้งค่าทั้งหมดในหน้านี้จะใช้เฉพาะรายการที่บันทึกใหม่ ไม่มีผลย้อนหลังกับข้อมูลเก่า</div>
 
@@ -4076,7 +4655,11 @@
 <nav class="bottom-nav">
   <div class="bottom-nav-inner" id="bottomNavInner">
     <div class="nav-glass-thumb" id="navGlassThumb" aria-hidden="true"></div>
-    <button type="button" class="nav-btn active" data-tab="log">
+    <button type="button" class="nav-btn active" data-tab="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9 20v-6h6v6"/></svg>
+      <span>หน้าหลัก</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="log">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
       <span>บันทึก</span>
     </button>
@@ -4122,6 +4705,103 @@
   </div>
 </div>
 <!-- Confirm Modal -->
+<!-- Start Shift Modal -->
+<div id="startShiftModal" class="modal-backdrop" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.55); z-index:9990; align-items:center; justify-content:center; padding:16px;">
+  <div class="card" style="width:100%; max-width:380px; margin:0; box-shadow:0 18px 40px rgba(0,0,0,0.28);">
+    <div class="card-head" style="margin-bottom:8px;">
+      <h2 class="card-title">🚀 เริ่มงานวันนี้</h2>
+      <button type="button" class="btn btn-outline btn-sm" id="btnCloseStartShift" style="padding:3px 9px;">✕</button>
+    </div>
+    <div id="startShiftNowInfo" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">กรอกเลขไมล์ก่อนออกจากบ้านเพื่อเริ่มจับเวลาทันที</div>
+    <div class="field" style="margin-bottom:12px;">
+      <label for="startShiftOdoInput">🛣️ เลขไมล์เริ่มต้น (จำเป็น) <span style="color:var(--danger);">*</span></label>
+      <input id="startShiftOdoInput" class="input" type="text" inputmode="decimal" placeholder="เช่น 256 หรือ 45,200" autocomplete="off">
+      <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">ปุ่มยืนยันจะกดได้เมื่อกรอกเลขไมล์เริ่มต้นถูกต้องแล้วเท่านั้น</div>
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button type="button" class="btn btn-outline" id="btnCancelStartShift" style="flex:1;">ยกเลิก</button>
+      <button type="button" class="btn btn-primary" id="btnConfirmStartShift" style="flex:1.4;" disabled>ยืนยัน & เริ่มนับเวลา</button>
+    </div>
+  </div>
+</div>
+
+<!-- Maintenance List Modal -->
+<div id="maintListModal" class="modal-backdrop" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.55); z-index:9991; align-items:center; justify-content:center; padding:16px;">
+  <div class="card" style="width:100%; max-width:440px; max-height:84vh; overflow-y:auto; margin:0; box-shadow:0 18px 40px rgba(0,0,0,0.28);">
+    <div class="card-head" style="margin-bottom:10px;">
+      <h2 class="card-title">🔧 รายการดูแลรถทั้งหมด</h2>
+      <button type="button" class="btn btn-outline btn-sm" id="btnCloseMaintList" style="padding:3px 9px;">✕</button>
+    </div>
+    <div id="maintListModalBody" style="display:flex; flex-direction:column; gap:10px;"></div>
+    <div style="display:flex; gap:8px; margin-top:12px;">
+      <button type="button" class="btn btn-primary btn-sm" id="btnMaintAddFromModal" style="flex:1;">➕ เพิ่มรายการใหม่</button>
+      <button type="button" class="btn btn-outline btn-sm" id="btnMaintGoSettings" style="flex:1;">⚙️ จัดการในตั้งค่า</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add/Edit Maintenance Item Modal -->
+<div id="maintEditModal" class="modal-backdrop" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.55); z-index:9992; align-items:center; justify-content:center; padding:16px;">
+  <div class="card" style="width:100%; max-width:420px; max-height:88vh; overflow-y:auto; margin:0; box-shadow:0 18px 40px rgba(0,0,0,0.28);">
+    <div class="card-head" style="margin-bottom:8px;">
+      <h2 class="card-title" id="maintEditTitle">➕ เพิ่มรายการดูแลรถ</h2>
+      <button type="button" class="btn btn-outline btn-sm" id="btnCloseMaintEdit" style="padding:3px 9px;">✕</button>
+    </div>
+    <div style="display:flex; gap:5px; flex-wrap:wrap; margin-bottom:10px;">
+      <button type="button" class="btn btn-outline btn-sm maint-preset" data-name="น้ำมันเครื่อง" data-icon="🛢" data-iv="3000">🛢 น้ำมันเครื่อง</button>
+      <button type="button" class="btn btn-outline btn-sm maint-preset" data-name="สายพาน" data-icon="🔗" data-iv="20000">🔗 สายพาน</button>
+      <button type="button" class="btn btn-outline btn-sm maint-preset" data-name="ผ้าเบรก" data-icon="🛑" data-iv="10000">🛑 ผ้าเบรก</button>
+      <button type="button" class="btn btn-outline btn-sm maint-preset" data-name="ยางรถ" data-icon="🛞" data-iv="15000">🛞 ยางรถ</button>
+      <button type="button" class="btn btn-outline btn-sm maint-preset" data-name="ไส้กรองอากาศ" data-icon="💨" data-iv="12000">💨 ไส้กรอง</button>
+      <button type="button" class="btn btn-outline btn-sm maint-preset" data-name="น้ำมันเฟืองท้าย" data-icon="⚙️" data-iv="8000">⚙️ เฟืองท้าย</button>
+    </div>
+    <input type="hidden" id="maintEditId" value="">
+    <input type="hidden" id="maintEditIcon" value="🔧">
+    <div class="field" style="margin-bottom:8px;">
+      <label for="maintEditName">ชื่อรายการ <span style="color:var(--danger);">*</span></label>
+      <input id="maintEditName" class="input" type="text" placeholder="เช่น น้ำมันเครื่อง, สายพาน">
+    </div>
+    <div class="grid-2" style="margin-bottom:8px;">
+      <div class="field">
+        <label for="maintEditInterval">รอบเปลี่ยน (กม.) <span style="color:var(--danger);">*</span></label>
+        <input id="maintEditInterval" class="input" type="text" inputmode="numeric" placeholder="เช่น 3,000">
+      </div>
+      <div class="field">
+        <label for="maintEditDate">วันที่เปลี่ยนล่าสุด</label>
+        <input id="maintEditDate" class="input" type="date">
+      </div>
+    </div>
+    <label style="display:flex; align-items:center; gap:8px; font-size:12px; cursor:pointer; margin-bottom:6px;">
+      <input type="checkbox" id="maintEditRepOn" checked style="width:15px; height:15px; accent-color:var(--primary);">
+      <span>เตือนซ้ำเมื่อยังไม่เปลี่ยน (2 รอบ)</span>
+    </label>
+    <div class="grid-2" id="maintEditRepBox" style="margin-bottom:8px;">
+      <div class="field">
+        <label for="maintEditStep1">ซ้ำรอบ 1 (อีก กม.)</label>
+        <input id="maintEditStep1" class="input" type="text" inputmode="numeric" value="500">
+      </div>
+      <div class="field">
+        <label for="maintEditStep2">ซ้ำรอบ 2 (อีก กม.)</label>
+        <input id="maintEditStep2" class="input" type="text" inputmode="numeric" value="500">
+      </div>
+    </div>
+    <div class="grid-2" style="margin-bottom:10px;">
+      <div class="field">
+        <label for="maintEditBaseOdo" id="maintEditBaseOdoLbl">ไมล์ตอนเปลี่ยน/ปัจจุบัน (ไม่บังคับ)</label>
+        <input id="maintEditBaseOdo" class="input" type="text" inputmode="decimal" placeholder="เว้นว่าง = นับจากประวัติ">
+      </div>
+      <div class="field">
+        <label for="maintEditRoll" id="maintEditRollLbl">ผ่านรอบ (ไม่บังคับ)</label>
+        <input id="maintEditRoll" class="input" type="number" inputmode="numeric" min="0" placeholder="เช่น 0">
+      </div>
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button type="button" class="btn btn-outline" id="btnCancelMaintEdit" style="flex:1;">ยกเลิก</button>
+      <button type="button" class="btn btn-primary" id="btnSaveMaintEdit" style="flex:1.4;">บันทึกรายการ</button>
+    </div>
+  </div>
+</div>
+
 <div id="confirmModal" class="modal-backdrop">
   <div class="modal-box">
     <h3 id="modalTitle">ยืนยันการดำเนินการ</h3>
@@ -4200,14 +4880,27 @@
     vehiclePlate: '',
     monthlyTargetNet: 15000,
     iconStyle: 'emoji',
+    commuteDeductHours: 0,
+    commuteDeductKm: 0,
+    maintenanceItems: [],
+    oilMode: 'trip',
+    oilNoRollover: false,
+    odoMaxLimit: '',
+    oilIntervalKm: 3000,
+    oilRepeatEnabled: true,
+    oilRepeatStep1Km: 500,
+    oilRepeatStep2Km: 500,
     oilChangeDate: '',
     oilChangeAckKm: 0,
     oilManualOdo: '',
     oilRolloverCount: 0,
+    oilStartOdo: '',
+    oilCurrentOdo: '',
     oilBaseKm: 0,
     oilBaseDate: '',
     oilBaseAckKm: 0,
-    darkMode: false
+    darkMode: false,
+    themeColor: '#06C755'
   };
 
   let state = {
@@ -4217,7 +4910,7 @@
     entries: [],
     deletedEntries: [],
     auditLog: [],
-    activeTab: 'log',
+    activeTab: 'home',
     summaryPeriod: 'today',
     summaryDay: getTodayStr(),
     summaryMonth: getTodayStr().slice(0, 7),
@@ -5443,13 +6136,18 @@
   }
 
   function calcOilChangeStatus() {
+    const mode = state.settings.oilMode === 'odo' ? 'odo' : 'trip';
     const oilDate = String(state.settings.oilChangeDate || '').trim();
     const ackKm = num(state.settings.oilChangeAckKm) || 0;
     const baseKm = num(state.settings.oilBaseKm) || 0;
     const baseDate = String(state.settings.oilBaseDate || '').trim();
     const baseAckKm = num(state.settings.oilBaseAckKm) || 0;
-    if (!oilDate && baseKm <= 0) {
-      return { configured: false, date: '', km: 0, level: 'none', pct: 0, message: '', isManualBase: false };
+    const startOdo = num(state.settings.oilStartOdo) || 0;
+    const isConfigured = mode === 'odo'
+      ? (Boolean(oilDate) || startOdo > 0 || baseKm > 0)
+      : (Boolean(oilDate) || baseKm > 0);
+    if (!isConfigured) {
+      return { configured: false, mode, date: '', km: 0, startOdo: 0, estOdo: 0, level: 'none', pct: 0, message: '', isManualBase: false };
     }
     let km = 0;
     let isManualBase = false;
@@ -5458,51 +6156,84 @@
       let afterKm = 0, sameDayKm = 0;
       (state.entries || []).forEach(e => {
         if (!e.date) return;
-        const dist = evaluateEntry(e, e.settingsSnapshot || state.settings).distance;
+        const _evM = evaluateEntry(e, e.settingsSnapshot || state.settings); const dist = (_evM.rawDistance > 0 ? _evM.rawDistance : _evM.distance);
         if (e.date > baseDate) afterKm += dist;
         else if (e.date === baseDate) sameDayKm += dist;
       });
       km = Math.max(0, baseKm + afterKm + Math.max(0, sameDayKm - baseAckKm));
-    } else {
+    } else if (oilDate) {
       let afterKm = 0, sameDayKm = 0;
       (state.entries || []).forEach(e => {
         if (!e.date) return;
-        const dist = evaluateEntry(e, e.settingsSnapshot || state.settings).distance;
+        const _evM = evaluateEntry(e, e.settingsSnapshot || state.settings); const dist = (_evM.rawDistance > 0 ? _evM.rawDistance : _evM.distance);
         if (e.date > oilDate) afterKm += dist;
         else if (e.date === oilDate) sameDayKm += dist;
       });
       km = Math.max(0, afterKm + Math.max(0, sameDayKm - ackKm));
     }
+    const t1 = Math.max(100, num(state.settings.oilIntervalKm) || 3000);
+    const repOn = state.settings.oilRepeatEnabled !== false;
+    const step1 = Math.max(0, state.settings.oilRepeatStep1Km !== undefined ? num(state.settings.oilRepeatStep1Km) : 500);
+    const step2 = Math.max(0, state.settings.oilRepeatStep2Km !== undefined ? num(state.settings.oilRepeatStep2Km) : 500);
+    const t2 = t1 + step1;
+    const t3 = t2 + step2;
+    const t1Txt = t1.toLocaleString('th-TH', { maximumFractionDigits: 0 });
+    const t2Txt = t2.toLocaleString('th-TH', { maximumFractionDigits: 0 });
+    const t3Txt = t3.toLocaleString('th-TH', { maximumFractionDigits: 0 });
+
+    const estOdo = (mode === 'odo' && startOdo > 0) ? (startOdo + km) : 0;
+    const remainTxt = Math.max(0, t1 - km).toLocaleString('th-TH', { maximumFractionDigits: 0 });
     let level = 'ok';
-    let message = `เปลี่ยนล่าสุด ${fmtDateTh(oilDate)} • อีก ${Math.max(0, 3000 - km).toLocaleString('th-TH', { maximumFractionDigits: 0 })} กม. ครบ 3,000 กม.`;
-    if (km >= 4000) {
+    let message = oilDate
+      ? `เปลี่ยนล่าสุด ${fmtDateTh(oilDate)} • อีก ${remainTxt} กม. ครบ ${t1Txt} กม.`
+      : `อีก ${remainTxt} กม. ครบ ${t1Txt} กม.`;
+    if (mode === 'odo' && startOdo > 0) {
+      const nextWarn = startOdo + t1;
+      message = `ไมล์คาดการณ์ ~${estOdo.toLocaleString('th-TH', { maximumFractionDigits: 1 })} กม. • เตือนที่ ${nextWarn.toLocaleString('th-TH', { maximumFractionDigits: 0 })} กม.`;
+    }
+    if (repOn && step2 > 0 && km >= t3) {
       level = 'warn4k';
-      message = `🚨 เกิน 4,000 กม. แล้ว! เปลี่ยนน้ำมันเครื่องด่วน`;
-    } else if (km >= 3500) {
+      message = `🚨 เกิน ${t3Txt} กม. แล้ว! เปลี่ยนน้ำมันเครื่องด่วน`;
+    } else if (repOn && step1 > 0 && km >= t2) {
       level = 'warn35k';
-      message = `🟠 เกิน 3,500 กม. แล้ว! รีบเปลี่ยนน้ำมันเครื่อง`;
-    } else if (km >= 3000) {
+      message = `🟠 เกิน ${t2Txt} กม. แล้ว! รีบเปลี่ยนน้ำมันเครื่อง`;
+    } else if (km >= t1) {
       level = 'warn3k';
-      message = `⚠️ ครบ 3,000 กม. แล้ว! ควรเปลี่ยนน้ำมันเครื่อง`;
+      message = `⚠️ ครบ ${t1Txt} กม. แล้ว! ควรเปลี่ยนน้ำมันเครื่อง`;
     }
     return {
       configured: true,
+      mode,
       date: oilDate,
       km,
+      t1,
+      t2,
+      t3,
+      repOn,
+      step1,
+      step2,
+      startOdo,
+      estOdo,
       level,
-      pct: Math.min(100, (km / 3000) * 100),
-      message
+      pct: Math.min(100, (km / t1) * 100),
+      message,
+      isManualBase
     };
   }
 
   function resetOilChangeToDate(isoDate) {
     const targetDate = isoDate || getTodayStr();
+    const curSt = calcOilChangeStatus();
     let sameDayKm = 0;
     (state.entries || []).forEach(e => {
       if (e.date === targetDate) {
         sameDayKm += evaluateEntry(e, e.settingsSnapshot || state.settings).distance;
       }
     });
+    if (state.settings.oilMode === 'odo' && curSt.estOdo > 0) {
+      state.settings.oilStartOdo = Math.round(curSt.estOdo * 10) / 10;
+      state.settings.oilCurrentOdo = '';
+    }
     state.settings.oilChangeDate = targetDate;
     state.settings.oilChangeAckKm = targetDate === getTodayStr() ? sameDayKm : 0;
     state.settings.oilBaseKm = 0;
@@ -5526,8 +6257,11 @@
     bar.style.display = 'block';
     bar.className = `oil-bar ${st.level !== 'ok' ? st.level : ''}`;
     const kmTxt = st.km.toLocaleString('th-TH', { minimumFractionDigits: 0, maximumFractionDigits: 1 });
+    const odoSuffix = (st.mode === 'odo' && st.estOdo > 0)
+      ? ` <span style="font-size:10.5px; color:var(--text-muted);">(~${st.estOdo.toLocaleString('th-TH', { maximumFractionDigits: 0 })} กม.)</span>`
+      : '';
     const titleTxt = st.level === 'ok'
-      ? `น้ำมันเครื่อง: <strong>${kmTxt}</strong> / 3,000 กม.`
+      ? `น้ำมันเครื่อง: <strong>${kmTxt}</strong> / ${st.t1.toLocaleString('th-TH', { maximumFractionDigits: 0 })} กม.${odoSuffix}`
       : `${st.message} (${kmTxt} กม.)`;
     const btnHtml = st.level !== 'ok'
       ? `<button type="button" class="oil-reset-btn" id="btnQuickOilReset">เปลี่ยนแล้ว</button>`
@@ -5542,9 +6276,12 @@
     const qBtn = document.getElementById('btnQuickOilReset');
     if (qBtn) {
       qBtn.addEventListener('click', () => {
+        const isOdo = state.settings.oilMode === 'odo';
         openConfirm(
           'บันทึกเปลี่ยนน้ำมันเครื่องวันนี้?',
-          'ระบบจะรีเซ็ตระยะทางสะสมสำหรับรอบเปลี่ยนน้ำมันเครื่องเป็น 0 กม. เริ่มนับจากวันนี้ทันที',
+          isOdo
+            ? 'ระบบจะเลื่อนเลขไมล์เริ่มต้นเป็นเลขไมล์คาดการณ์ล่าสุด และเริ่มนับรอบใหม่ 0 กม. จากวันนี้'
+            : 'ระบบจะรีเซ็ตระยะทางสะสมสำหรับรอบเปลี่ยนน้ำมันเครื่องเป็น 0 กม. เริ่มนับจากวันนี้ทันที',
           () => {
             resetOilChangeToDate(getTodayStr());
             showToast('รีเซ็ตระยะทางเปลี่ยนน้ำมันเครื่องเป็น 0 กม. แล้ว');
@@ -5555,19 +6292,138 @@
   }
 
   function renderOilSettingsPreview() {
-    const el = document.getElementById('settingsOilPreview');
+    const mode = state.settings.oilMode === 'odo' ? 'odo' : 'trip';
+    const noRoll = Boolean(state.settings.oilNoRollover);
+    const maxTripVal = num(state.settings.maxTrip) || 1000;
+    const maxTripTxt = maxTripVal.toLocaleString('th-TH', { maximumFractionDigits: 1 });
+
+    const tripBtn = document.getElementById('oilModeTripBtn');
+    const odoBtn = document.getElementById('oilModeOdoBtn');
+    if (tripBtn && odoBtn) {
+      const actStyle = 'background:var(--card, #FFFFFF); color:var(--primary); box-shadow:0 1px 3px rgba(0,0,0,0.08);';
+      const offStyle = 'background:transparent; color:var(--text-muted); box-shadow:none;';
+      tripBtn.style.cssText = 'flex:1; border:none; border-radius:8px; padding:7px 8px; font-size:12px; font-weight:600;' + (mode === 'trip' ? actStyle : offStyle);
+      odoBtn.style.cssText = 'flex:1; border:none; border-radius:8px; padding:7px 8px; font-size:12px; font-weight:600;' + (mode === 'odo' ? actStyle : offStyle);
+    }
+
+    const tripFields = document.getElementById('oilTripFields');
+    const odoFields = document.getElementById('oilOdoFields');
+    if (tripFields) tripFields.style.display = mode === 'trip' ? 'block' : 'none';
+    if (odoFields) odoFields.style.display = mode === 'odo' ? 'block' : 'none';
+
+    const noRollEl = document.getElementById('setOilNoRollover');
+    if (noRollEl) noRollEl.checked = noRoll;
+    const meterChip = document.getElementById('meterModeChip');
+    const meterNoRollRow = document.getElementById('meterNoRollRow');
+    const meterDesc = document.getElementById('meterModeDesc');
+    const oilRefNote = document.getElementById('oilModeRefNote');
+    const modeLabel = mode === 'odo'
+      ? 'ไมล์สะสม ODO'
+      : (noRoll ? 'Trip ไม่วนรอบ' : `Trip วนรอบ ${maxTripTxt} กม.`);
+    if (meterChip) {
+      meterChip.textContent = modeLabel;
+      meterChip.className = mode === 'odo' ? 'chip warn' : 'chip ok';
+    }
+    const tripMaxWrap = document.getElementById('meterTripMaxWrap');
+    const odoMaxWrap = document.getElementById('meterOdoMaxWrap');
+    const odoMaxEl = document.getElementById('setOdoMaxLimit');
+    const odoMaxRaw = state.settings.odoMaxLimit;
+    const odoMaxNum = (odoMaxRaw !== '' && odoMaxRaw != null) ? num(odoMaxRaw) : 0;
+    const odoMaxTxt = odoMaxNum > 0 ? odoMaxNum.toLocaleString('th-TH', { maximumFractionDigits: 2 }) : '';
+    if (odoMaxEl && document.activeElement !== odoMaxEl) {
+      odoMaxEl.value = odoMaxNum > 0 ? fmtInputComma(odoMaxNum, 2) : '';
+    }
+    if (meterNoRollRow) meterNoRollRow.style.display = mode === 'trip' ? 'block' : 'none';
+    if (tripMaxWrap) tripMaxWrap.style.display = (mode === 'trip' && !noRoll) ? 'block' : 'none';
+    if (odoMaxWrap) odoMaxWrap.style.display = mode === 'odo' ? 'block' : 'none';
+    if (meterDesc) {
+      meterDesc.innerHTML = mode === 'odo'
+        ? (odoMaxNum > 0
+            ? `เหมาะกับรถเก่าไมล์เข็ม/ดิจิตอลที่วนรอบที่ ${odoMaxTxt} กม. • พอเลขไมล์เกินแล้ววนกลับเป็น 0 แอปจะคำนวณระยะทางต่อให้อัตโนมัติ`
+            : 'เหมาะกับรถเก่าไมล์เข็ม/อนาล็อก หรือรถที่รีเซ็ต Trip ไม่ได้ • หน้าบันทึกงานจะไม่วนรอบและเตือนถ้าไมล์จบน้อยกว่าไมล์เริ่ม')
+        : (noRoll
+            ? 'เหมาะกับรถที่หน้าปัด Trip นับต่อเนื่องไม่วนรอบ • หน้าบันทึกงานจะไม่วนรอบและเตือนถ้าไมล์จบน้อยกว่าไมล์เริ่ม'
+            : `เหมาะกับรถที่หน้าปัด Trip รีเซ็ตวนรอบทุก ${maxTripTxt} กม. • เปลี่ยนเพดานรอบได้ที่ช่องด้านบน`);
+    }
+    if (oilRefNote) {
+      oilRefNote.textContent = `อิงตามโหมดหน้าปัดด้านบน: ${modeLabel}`;
+    }
+    const rollField = document.getElementById('oilRolloverField');
+    const tripGrid = document.getElementById('oilTripGrid');
+    const rollLabel = document.getElementById('oilRolloverLabel');
+    const tripHint = document.getElementById('oilTripHint');
+    if (rollField) rollField.style.display = noRoll ? 'none' : 'block';
+    if (tripGrid) tripGrid.className = noRoll ? '' : 'grid-2';
+    if (rollLabel) rollLabel.textContent = `ผ่านรอบ ${maxTripTxt} กม. (รอบ)`;
+    if (tripHint) {
+      tripHint.textContent = noRoll
+        ? 'โหมด Trip ไม่วนรอบ: กรอกเลขไมล์ Trip ปัจจุบันตรงๆ ได้เลย หรือเว้นว่างเพื่อให้นับจากประวัติวิ่งงานอย่างเดียว'
+        : `ตัวอย่าง: ไมล์ขึ้น 256 กม. และผ่านรอบ ${maxTripTxt} กม. ไป 1 รอบ = วิ่งไปแล้ว ${(maxTripVal + 256).toLocaleString('th-TH', { maximumFractionDigits: 1 })} กม. (เว้นว่างได้ถ้าจะนับจากประวัติบันทึกอย่างเดียว)`;
+    }
+
+    const saveBtn = document.getElementById('btnSaveOilManual');
+    if (saveBtn) saveBtn.textContent = mode === 'odo' ? 'บันทึกเลขไมล์ ODO นี้' : 'บันทึกค่าไมล์สะสมนี้';
+
     const dtEl = document.getElementById('setOilChangeDate');
     if (dtEl && dtEl.value !== (state.settings.oilChangeDate || '')) {
       dtEl.value = state.settings.oilChangeDate || '';
     }
     const moEl = document.getElementById('setOilManualOdo');
-    if (moEl && document.activeElement !== moEl) moEl.value = state.settings.oilManualOdo !== undefined ? state.settings.oilManualOdo : '';
+    if (moEl && document.activeElement !== moEl) {
+      moEl.value = (state.settings.oilManualOdo !== '' && state.settings.oilManualOdo !== undefined) ? fmtInputComma(state.settings.oilManualOdo, 1) : '';
+    }
     const rcEl = document.getElementById('setOilRolloverCount');
     if (rcEl && document.activeElement !== rcEl) rcEl.value = state.settings.oilRolloverCount || '';
+    const soEl = document.getElementById('setOilStartOdo');
+    if (soEl && document.activeElement !== soEl) {
+      soEl.value = (state.settings.oilStartOdo !== '' && state.settings.oilStartOdo !== undefined) ? fmtInputComma(state.settings.oilStartOdo, 1) : '';
+    }
+    const coEl = document.getElementById('setOilCurrentOdo');
+    if (coEl && document.activeElement !== coEl) {
+      coEl.value = (state.settings.oilCurrentOdo !== '' && state.settings.oilCurrentOdo !== undefined) ? fmtInputComma(state.settings.oilCurrentOdo, 1) : '';
+    }
+
+    const t1Val = Math.max(100, num(state.settings.oilIntervalKm) || 3000);
+    const repOnVal = state.settings.oilRepeatEnabled !== false;
+    const s1Val = Math.max(0, state.settings.oilRepeatStep1Km !== undefined ? num(state.settings.oilRepeatStep1Km) : 500);
+    const s2Val = Math.max(0, state.settings.oilRepeatStep2Km !== undefined ? num(state.settings.oilRepeatStep2Km) : 500);
+    const t2Val = t1Val + s1Val;
+    const t3Val = t2Val + s2Val;
+    const t1Txt = t1Val.toLocaleString('th-TH', { maximumFractionDigits: 0 });
+    const t2Txt = t2Val.toLocaleString('th-TH', { maximumFractionDigits: 0 });
+    const t3Txt = t3Val.toLocaleString('th-TH', { maximumFractionDigits: 0 });
+
+    const ivEl = document.getElementById('setOilIntervalKm');
+    if (ivEl && document.activeElement !== ivEl) ivEl.value = fmtInputComma(t1Val, 0);
+    const repEl = document.getElementById('setOilRepeatEnabled');
+    if (repEl) repEl.checked = repOnVal;
+    const repBox = document.getElementById('oilRepeatFields');
+    if (repBox) repBox.style.display = repOnVal ? 'grid' : 'none';
+    const r1El = document.getElementById('setOilRepeatStep1');
+    if (r1El && document.activeElement !== r1El) r1El.value = fmtInputComma(s1Val, 0);
+    const r2El = document.getElementById('setOilRepeatStep2');
+    if (r2El && document.activeElement !== r2El) r2El.value = fmtInputComma(s2Val, 0);
+
+    const accTitle = document.getElementById('oilAccTitle');
+    const hintEl = document.getElementById('oilThresholdsHint');
+    if (repOnVal) {
+      const parts = [t1Txt];
+      if (s1Val > 0) parts.push(t2Txt);
+      if (s2Val > 0) parts.push(t3Txt);
+      if (accTitle) accTitle.textContent = `รอบเปลี่ยนน้ำมันเครื่อง (เตือน ${parts.join(' / ')} กม.)`;
+      if (hintEl) hintEl.textContent = `จุดเตือน: ${parts.join(' → ')} กม.`;
+    } else {
+      if (accTitle) accTitle.textContent = `รอบเปลี่ยนน้ำมันเครื่อง (เตือนที่ ${t1Txt} กม.)`;
+      if (hintEl) hintEl.textContent = `จุดเตือนครั้งเดียวที่ ${t1Txt} กม. (ปิดการแจ้งเตือนซ้ำ)`;
+    }
+
+    const el = document.getElementById('settingsOilPreview');
     if (!el) return;
     const st = calcOilChangeStatus();
     if (!st.configured) {
-      el.innerHTML = 'ยังไม่ได้ระบุวันที่เปลี่ยนน้ำมันเครื่องล่าสุด — เลือกวันที่ด้านบนหรือกดปุ่มรีเซ็ตวันนี้เพื่อเริ่มนับ 0 → 3,000 กม.';
+      el.innerHTML = mode === 'odo'
+        ? `ยังไม่ได้ตั้งค่า — กรอก "เลขไมล์ตอนเปลี่ยน" และ/หรือเลือกวันที่เปลี่ยนด้านบน เพื่อเริ่มนับ 0 → ${t1Txt} กม.`
+        : `ยังไม่ได้ระบุวันที่เปลี่ยนน้ำมันเครื่องล่าสุด — เลือกวันที่ด้านบนหรือกดปุ่มรีเซ็ตวันนี้เพื่อเริ่มนับ 0 → ${t1Txt} กม.`;
       return;
     }
     const kmTxt = st.km.toLocaleString('th-TH', { maximumFractionDigits: 1 });
@@ -5740,7 +6596,12 @@
       vehicleBrand: srcS.vehicleBrand || '',
       vehicleModel: srcS.vehicleModel || '',
       vehicleCc: srcS.vehicleCc ? num(srcS.vehicleCc) : '',
-      vehiclePlate: srcS.vehiclePlate || ''
+      vehiclePlate: srcS.vehiclePlate || '',
+      oilMode: srcS.oilMode === 'odo' ? 'odo' : 'trip',
+      oilNoRollover: Boolean(srcS.oilNoRollover),
+      odoMaxLimit: (srcS.odoMaxLimit !== '' && srcS.odoMaxLimit != null) ? num(srcS.odoMaxLimit) : '',
+      commuteDeductHours: Math.max(0, num(srcS.commuteDeductHours) || 0),
+      commuteDeductKm: Math.max(0, num(srcS.commuteDeductKm) || 0)
     };
   }
 
@@ -5863,12 +6724,78 @@
 
   // Toast & Confirm Modal
   let toastTimer = null;
+  let toastBound = false;
+  function hideToast(el) {
+    const t = el || document.getElementById('toast');
+    if (!t) return;
+    if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
+    t.classList.remove('show');
+    t.style.transform = '';
+    t.style.opacity = '';
+  }
+  function bindToastDismiss(el) {
+    if (toastBound || !el) return;
+    toastBound = true;
+    let startY = null;
+    let dragging = false;
+    let movedY = 0;
+    const stopAll = e => { if (e) { e.stopPropagation(); } };
+    el.addEventListener('click', e => {
+      e.preventDefault();
+      e.stopPropagation();
+      hideToast(el);
+    });
+    el.addEventListener('pointerdown', e => {
+      stopAll(e);
+      startY = e.clientY;
+      movedY = 0;
+      dragging = true;
+      el.style.transition = 'none';
+      if (toastTimer) clearTimeout(toastTimer);
+    });
+    el.addEventListener('pointermove', e => {
+      if (!dragging || startY === null) return;
+      stopAll(e);
+      movedY = e.clientY - startY;
+      if (movedY < 0) {
+        el.style.transform = `translateX(-50%) translateY(${movedY}px)`;
+        el.style.opacity = String(Math.max(0.2, 1 + movedY / 90));
+      }
+    });
+    const endDrag = e => {
+      if (!dragging) return;
+      stopAll(e);
+      dragging = false;
+      el.style.transition = '';
+      if (movedY < -20) {
+        el.style.transform = 'translateX(-50%) translateY(-60px)';
+        el.style.opacity = '0';
+        setTimeout(() => hideToast(el), 160);
+      } else if (Math.abs(movedY) < 10) {
+        hideToast(el);
+      } else {
+        el.style.transform = '';
+        el.style.opacity = '';
+        toastTimer = setTimeout(() => hideToast(el), 2200);
+      }
+      startY = null;
+    };
+    el.addEventListener('pointerup', endDrag);
+    el.addEventListener('pointercancel', endDrag);
+    el.addEventListener('touchstart', stopAll, { passive: true });
+    el.addEventListener('touchmove', stopAll, { passive: true });
+    el.addEventListener('touchend', e => { stopAll(e); }, { passive: true });
+  }
   function showToast(msg) {
     const el = document.getElementById('toast');
+    if (!el) return;
+    bindToastDismiss(el);
     el.textContent = msg;
+    el.style.transform = '';
+    el.style.opacity = '';
     el.classList.add('show');
     if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+    toastTimer = setTimeout(() => hideToast(el), 2800);
   }
 
   let pendingConfirm = null;
@@ -5907,15 +6834,40 @@
   }
 
   // Core Calculations
-  function calcDistanceInfo(startVal, endVal, extraLoops, maxTrip) {
+  function getOdoRollMod(rawMax) {
+    if (rawMax === '' || rawMax == null) return 0;
+    const cleaned = String(rawMax).replace(/,/g, '').trim();
+    const v = num(cleaned);
+    if (!cleaned || v <= 0) return 0;
+    // If user enters 99999, 99999.9, 99999.99, 999999.99, rollover modulus is next round power of 10
+    if (/^9+(\.9+)?$/.test(cleaned)) {
+      const dec = cleaned.includes('.') ? cleaned.split('.')[1].length : 0;
+      const step = Math.pow(10, -dec);
+      return Math.round((v + step) * 100) / 100;
+    }
+    return v;
+  }
+
+  function calcDistanceInfo(startVal, endVal, extraLoops, maxTrip, noRollover, odoMaxLimit) {
     const maxT = maxTrip > 0 ? maxTrip : 1000;
     const loops = Math.max(0, parseInt(extraLoops, 10) || 0);
     if (startVal === '' || endVal === '' || startVal == null || endVal == null) {
-      return { distance: 0, rolledOver: false, valid: false };
+      return { distance: 0, rolledOver: false, valid: false, invalidRange: false };
     }
     const s = num(startVal);
     const e = num(endVal);
-    if (s < 0 || e < 0) return { distance: 0, rolledOver: false, valid: false };
+    if (s < 0 || e < 0) return { distance: 0, rolledOver: false, valid: false, invalidRange: false };
+    if (noRollover) {
+      const odoMod = getOdoRollMod(odoMaxLimit);
+      if (e < s) {
+        if (odoMod > 0 && s <= odoMod && e < odoMod) {
+          const dWrap = (odoMod - s) + e + loops * odoMod;
+          return { distance: Math.round(Math.max(0, dWrap) * 100) / 100, rolledOver: true, valid: true, invalidRange: false };
+        }
+        return { distance: 0, rolledOver: false, valid: false, invalidRange: true };
+      }
+      return { distance: Math.round(((e - s) + (odoMod > 0 ? loops * odoMod : 0)) * 100) / 100, rolledOver: false, valid: true, invalidRange: false };
+    }
     let dist = 0;
     let rolledOver = false;
     if (e >= s) {
@@ -5925,7 +6877,7 @@
       rolledOver = true;
     }
     if (dist < 0) dist = 0;
-    return { distance: Math.round(dist * 100) / 100, rolledOver, valid: true };
+    return { distance: Math.round(dist * 100) / 100, rolledOver, valid: true, invalidRange: false };
   }
 
   function calcTimeInfo(startStr, endStr) {
@@ -5954,10 +6906,17 @@
 
   function evaluateEntry(entry, settings) {
     const st = (entry && entry.settingsSnapshot) ? entry.settingsSnapshot : (settings || state.settings);
-    const distInfo = calcDistanceInfo(entry.startOdo, entry.endOdo, entry.extraLoops, st.maxTrip);
-    const distance = distInfo.valid ? distInfo.distance : (num(entry.distance) || 0);
+    const noRoll = st.oilMode === 'odo' || Boolean(st.oilNoRollover);
+    const distInfo = calcDistanceInfo(entry.startOdo, entry.endOdo, entry.extraLoops, st.maxTrip, noRoll, st.oilMode === 'odo' ? st.odoMaxLimit : '');
+    const rawDistance = distInfo.valid ? distInfo.distance : (num(entry.distance) || 0);
+    const commuteDeductKm = Math.max(0, num(st.commuteDeductKm) || 0);
+    const distance = Math.max(0, Math.round((rawDistance - commuteDeductKm) * 100) / 100);
     const timeInfo = calcTimeInfo(entry.startTime, entry.endTime);
-    const minutes = timeInfo.valid ? timeInfo.minutes : Math.round((num(entry.hours) || 0) * 60);
+    const rawMinutes = timeInfo.valid ? timeInfo.minutes : Math.round((num(entry.hours) || 0) * 60);
+    const rawHours = rawMinutes / 60;
+    const commuteDeductHours = Math.max(0, num(st.commuteDeductHours) || 0);
+    const commuteDeductMinutes = Math.round(commuteDeductHours * 60);
+    const minutes = Math.max(0, rawMinutes - commuteDeductMinutes);
     const hours = minutes / 60;
 
     let baseIncome = 0;
@@ -6008,6 +6967,7 @@
     const netPerKm = distance > 0 ? netProfit / distance : 0;
     const grossPerHr = hours > 0 ? grossIncome / hours : 0;
     const netPerHr = hours > 0 ? netProfit / hours : 0;
+    const jobsPerHour = hours > 0 ? totalJobs / hours : 0;
 
     const hasData = grossIncome > 0 || distance > 0 || cashExpenses > 0;
     let verdict = { level: 'idle', title: 'เริ่มกรอกข้อมูลรอบวิ่ง' };
@@ -6038,9 +6998,16 @@
     return {
       distInfo,
       timeInfo,
+      rawDistance,
+      commuteDeductKm,
       distance,
+      rawMinutes,
+      rawHours,
+      commuteDeductHours,
+      commuteDeductMinutes,
       minutes,
       hours,
+      jobsPerHour,
       baseIncome,
       incentiveGross,
       incentiveWht,
@@ -6137,8 +7104,18 @@
     const d = state.draft;
     document.getElementById('entryDate').value = d.date;
     const activeId = document.activeElement ? document.activeElement.id : '';
-    if (activeId !== 'startOdo') document.getElementById('startOdo').value = d.startOdo != null ? d.startOdo : '';
-    if (activeId !== 'endOdo') document.getElementById('endOdo').value = d.endOdo != null ? d.endOdo : '';
+    const isOdoMode = state.settings.oilMode === 'odo';
+    const isNoRoll = isOdoMode || Boolean(state.settings.oilNoRollover);
+    const sLbl = document.getElementById('startOdoLabel');
+    const eLbl = document.getElementById('endOdoLabel');
+    const sEl = document.getElementById('startOdo');
+    const eEl = document.getElementById('endOdo');
+    if (sLbl) sLbl.textContent = isOdoMode ? '🛣️ ไมล์เริ่ม ODO (ออกจากบ้าน)' : '🛣️ ไมล์เริ่ม (ออกจากบ้าน)';
+    if (eLbl) eLbl.textContent = isOdoMode ? '📍 ไมล์จบ ODO (กลับถึงบ้าน)' : '📍 ไมล์จบ (กลับถึงบ้าน)';
+    if (sEl) sEl.placeholder = isOdoMode ? 'เช่น 45,200' : (isNoRoll ? 'เช่น 1,250' : 'เช่น 899');
+    if (eEl) eEl.placeholder = isOdoMode ? 'เช่น 45,320' : (isNoRoll ? 'เช่น 1,370' : 'เช่น 15');
+    if (activeId !== 'startOdo' && sEl) sEl.value = (d.startOdo !== '' && d.startOdo != null) ? fmtInputComma(d.startOdo, 1) : '';
+    if (activeId !== 'endOdo' && eEl) eEl.value = (d.endOdo !== '' && d.endOdo != null) ? fmtInputComma(d.endOdo, 1) : '';
     document.getElementById('startTime').value = d.startTime || '';
     document.getElementById('endTime').value = d.endTime || '';
     document.getElementById('startTimeWrap').classList.toggle('has-val', !!d.startTime);
@@ -6148,17 +7125,46 @@
     renderLogVehicleBar();
     applyIconStyleEverywhere();
     renderOilAlertBar();
-    document.getElementById('tripMaxBadge').textContent = `วนรอบ ${Number(state.settings.maxTrip).toLocaleString('th-TH')} กม.`;
+    const _odoLim = num(state.settings.odoMaxLimit) || 0;
+    document.getElementById('tripMaxBadge').textContent = state.settings.oilMode === 'odo'
+      ? (_odoLim > 0 ? `ODO วน ${_odoLim.toLocaleString('th-TH', { maximumFractionDigits: 2 })} กม.` : 'ไมล์สะสม ODO')
+      : (state.settings.oilNoRollover ? 'Trip ไม่วนรอบ' : `วนรอบ ${Number(state.settings.maxTrip).toLocaleString('th-TH')} กม.`);
     updateCheckinBar();
 
     const ev = evaluateEntry(d, state.settings);
 
     // Trip & Time strips
-    document.getElementById('calcDist').textContent = ev.distance.toFixed(1);
-    document.getElementById('rolloverChip').style.display = ev.distInfo.rolledOver ? 'inline-flex' : 'none';
+    document.getElementById('calcDist').textContent = (ev.commuteDeductKm > 0 && ev.rawDistance > 0)
+      ? `${ev.distance.toFixed(1)} (หักเดินทาง ${ev.commuteDeductKm} กม. จาก ${ev.rawDistance.toFixed(1)})`
+      : ev.distance.toFixed(1);
+    const rcEl = document.getElementById('rolloverChip');
+    const odoAlertEl = document.getElementById('odoRangeAlert');
+    const endOdoInp = document.getElementById('endOdo');
+    if (ev.distInfo.invalidRange) {
+      rcEl.textContent = '⛔ ไมล์จบน้อยกว่าไมล์เริ่ม!';
+      rcEl.className = 'chip danger odo-error-glow';
+      rcEl.style.display = 'inline-flex';
+      if (odoAlertEl) odoAlertEl.style.display = 'block';
+      if (endOdoInp) endOdoInp.classList.add('odo-error-input');
+    } else if (ev.distInfo.rolledOver) {
+      rcEl.textContent = 'วนรอบอัตโนมัติ';
+      rcEl.className = 'chip warn';
+      rcEl.style.display = 'inline-flex';
+      if (odoAlertEl) odoAlertEl.style.display = 'none';
+      if (endOdoInp) endOdoInp.classList.remove('odo-error-input');
+    } else {
+      rcEl.style.display = 'none';
+      if (odoAlertEl) odoAlertEl.style.display = 'none';
+      if (endOdoInp) endOdoInp.classList.remove('odo-error-input');
+    }
     document.getElementById('calcDepr').textContent = fmtMoney(ev.deprCost, 2);
 
-    document.getElementById('calcHours').textContent = formatDuration(ev.minutes);
+    const _durTxt = formatDuration(ev.minutes);
+    document.getElementById('calcHours').textContent = (ev.commuteDeductHours > 0 && ev.rawMinutes > 0)
+      ? `${_durTxt} (หักเดินทาง ${ev.commuteDeductHours} ชม. จาก ${ev.rawHours.toFixed(1)} ชม.)`
+      : _durTxt;
+    const _jphEl = document.getElementById('lvJphTag');
+    if (_jphEl) _jphEl.textContent = ev.hours > 0 ? `• ${ev.jobsPerHour.toFixed(1)} งาน/ชม.` : '';
     document.getElementById('overnightChip').style.display = ev.timeInfo.overnight ? 'inline-flex' : 'none';
     document.getElementById('calcGrossHr').textContent = fmtMoney(ev.grossPerHr, 0);
 
@@ -7174,8 +8180,8 @@
       <div class="detail-sec">
         <div class="detail-sec-title"><span>เวลาทำงานและเลขไมล์</span></div>
         <div class="detail-grid">
-          <div class="detail-kv"><div class="k">เวลาทำงาน</div><div class="v">${e.startTime && e.endTime ? `${e.startTime}–${e.endTime}` : '-'} (${formatDuration(ev.minutes)})</div></div>
-          <div class="detail-kv"><div class="k">เลขไมล์ (Trip)</div><div class="v">${e.startOdo || '-'} → ${e.endOdo || '-'}${ev.distInfo.rolledOver ? ' 🔄' : ''}</div></div>
+          <div class="detail-kv"><div class="k">เวลาทำงาน</div><div class="v">${e.startTime && e.endTime ? `${e.startTime}–${e.endTime}` : '-'} (${formatDuration(ev.minutes)}${ev.commuteDeductHours > 0 ? ` • หักเดินทาง ${ev.commuteDeductHours} ชม.` : ''})</div></div>
+          <div class="detail-kv"><div class="k">${snap.oilMode === 'odo' ? 'เลขไมล์ (ODO)' : 'เลขไมล์ (Trip)'}</div><div class="v">${e.startOdo || '-'} → ${e.endOdo || '-'}${ev.distInfo.rolledOver ? ' 🔄' : ''}</div></div>
           <div class="detail-kv"><div class="k">ระยะทางรวม</div><div class="v">${ev.distance.toFixed(1)} กม.</div></div>
           <div class="detail-kv"><div class="k">รายได้/ชม. (หักต้นทุน)</div><div class="v">${fmtMoney(ev.netPerHr, 0)}</div></div>
           <div class="detail-kv"><div class="k">รายได้รวม</div><div class="v" style="color:var(--ok);">${fmtMoney(ev.grossIncome, 2)}</div></div>
@@ -7325,6 +8331,8 @@
     document.getElementById('setMaxTrip').value = fmtInputComma(s.maxTrip, 0);
     document.getElementById('setTargetKm').value = fmtInputComma(s.targetNetPerKm, 2);
     document.getElementById('setTargetHr').value = fmtInputComma(s.targetNetPerHour, 2);
+    const _cdEl = document.getElementById('setCommuteDeduct'); if (_cdEl) _cdEl.value = s.commuteDeductHours !== undefined ? s.commuteDeductHours : 0;
+    const _cdkEl = document.getElementById('setCommuteDeductKm'); if (_cdkEl) _cdkEl.value = s.commuteDeductKm !== undefined ? s.commuteDeductKm : 0;
     const tpEl = document.getElementById('setTargetPassPct');
     if (tpEl) tpEl.value = s.targetPassPct !== undefined ? s.targetPassPct : 90;
     document.getElementById('setIncentiveWht').value = s.incentiveWhtRate !== undefined ? s.incentiveWhtRate : 3;
@@ -7369,6 +8377,626 @@
     `).join('');
   }
 
+  function ensureMaintenanceMigrated() {
+    if (!Array.isArray(state.settings.maintenanceItems)) state.settings.maintenanceItems = [];
+    if (state.settings.maintenanceItems.length === 0) {
+      const hasLegacy = Boolean(state.settings.oilChangeDate) || num(state.settings.oilStartOdo) > 0 || num(state.settings.oilBaseKm) > 0;
+      if (hasLegacy) {
+        state.settings.maintenanceItems.push({
+          id: 'oil_default',
+          name: 'น้ำมันเครื่อง',
+          icon: '🛢',
+          intervalKm: Math.max(100, num(state.settings.oilIntervalKm) || 3000),
+          repeatEnabled: state.settings.oilRepeatEnabled !== false,
+          repeatStep1Km: Math.max(0, state.settings.oilRepeatStep1Km !== undefined ? num(state.settings.oilRepeatStep1Km) : 500),
+          repeatStep2Km: Math.max(0, state.settings.oilRepeatStep2Km !== undefined ? num(state.settings.oilRepeatStep2Km) : 500),
+          lastDate: String(state.settings.oilChangeDate || '').trim(),
+          ackKm: num(state.settings.oilChangeAckKm) || 0,
+          startOdo: state.settings.oilStartOdo || '',
+          manualOdo: state.settings.oilManualOdo || '',
+          rolloverCount: num(state.settings.oilRolloverCount) || 0,
+          baseKm: num(state.settings.oilBaseKm) || 0,
+          baseDate: String(state.settings.oilBaseDate || '').trim(),
+          baseAckKm: num(state.settings.oilBaseAckKm) || 0
+        });
+      }
+    }
+  }
+
+  function calcMaintenanceItemStatus(item) {
+    const mode = state.settings.oilMode === 'odo' ? 'odo' : 'trip';
+    const dStr = String(item.lastDate || '').trim();
+    const ackKm = num(item.ackKm) || 0;
+    const baseKm = num(item.baseKm) || 0;
+    const baseDate = String(item.baseDate || '').trim();
+    const baseAckKm = num(item.baseAckKm) || 0;
+    const startOdo = num(item.startOdo) || 0;
+    let km = 0;
+    if (baseKm > 0 && baseDate) {
+      let afterKm = 0, sameDayKm = 0;
+      (state.entries || []).forEach(e => {
+        if (!e.date) return;
+        const _evM = evaluateEntry(e, e.settingsSnapshot || state.settings); const dist = (_evM.rawDistance > 0 ? _evM.rawDistance : _evM.distance);
+        if (e.date > baseDate) afterKm += dist;
+        else if (e.date === baseDate) sameDayKm += dist;
+      });
+      km = Math.max(0, baseKm + afterKm + Math.max(0, sameDayKm - baseAckKm));
+    } else if (dStr) {
+      let afterKm = 0, sameDayKm = 0;
+      (state.entries || []).forEach(e => {
+        if (!e.date) return;
+        const _evM = evaluateEntry(e, e.settingsSnapshot || state.settings); const dist = (_evM.rawDistance > 0 ? _evM.rawDistance : _evM.distance);
+        if (e.date > dStr) afterKm += dist;
+        else if (e.date === dStr) sameDayKm += dist;
+      });
+      km = Math.max(0, afterKm + Math.max(0, sameDayKm - ackKm));
+    }
+    const t1 = Math.max(100, num(item.intervalKm) || 3000);
+    const repOn = item.repeatEnabled !== false;
+    const s1 = Math.max(0, item.repeatStep1Km !== undefined ? num(item.repeatStep1Km) : 500);
+    const s2 = Math.max(0, item.repeatStep2Km !== undefined ? num(item.repeatStep2Km) : 500);
+    const t2 = t1 + s1;
+    const t3 = t2 + s2;
+    let level = 'ok';
+    let message = `เหลือ ${Math.max(0, t1 - km).toLocaleString('th-TH', { maximumFractionDigits: 0 })} กม.`;
+    if (repOn && s2 > 0 && km >= t3) {
+      level = 'warn4k';
+      message = `เกิน ${t3.toLocaleString('th-TH')} กม. (ด่วน)`;
+    } else if (repOn && s1 > 0 && km >= t2) {
+      level = 'warn35k';
+      message = `เกิน ${t2.toLocaleString('th-TH')} กม. (รีบเปลี่ยน)`;
+    } else if (km >= t1) {
+      level = 'warn3k';
+      message = `ครบ ${t1.toLocaleString('th-TH')} กม. แล้ว`;
+    }
+    const estOdo = (mode === 'odo' && startOdo > 0) ? (startOdo + km) : 0;
+    return { item, km, t1, t2, t3, pct: Math.min(100, (km / t1) * 100), rawPct: (km / t1) * 100, level, message, estOdo };
+  }
+
+  function getAllMaintenanceStatuses() {
+    ensureMaintenanceMigrated();
+    return (state.settings.maintenanceItems || []).map(calcMaintenanceItemStatus);
+  }
+
+  function resetMaintenanceItem(itemId) {
+    ensureMaintenanceMigrated();
+    const it = (state.settings.maintenanceItems || []).find(x => x.id === itemId);
+    if (!it) return;
+    const today = getTodayStr();
+    const st = calcMaintenanceItemStatus(it);
+    let sameDayKm = 0;
+    (state.entries || []).forEach(e => {
+      if (e.date === today) sameDayKm += evaluateEntry(e, e.settingsSnapshot || state.settings).distance;
+    });
+    if (state.settings.oilMode === 'odo' && st.estOdo > 0) {
+      it.startOdo = Math.round(st.estOdo * 10) / 10;
+    }
+    it.lastDate = today;
+    it.ackKm = sameDayKm;
+    it.baseKm = 0;
+    it.baseDate = '';
+    it.baseAckKm = 0;
+    it.manualOdo = '';
+    it.rolloverCount = 0;
+    saveState();
+    renderThemeSwatchGrid(); applyAccentColorUI(state.settings.themeColor); renderSettingsMaintList();
+    renderMaintListModal();
+    renderHomeView();
+    showToast(`รีเซ็ต "${it.name}" เป็น 0 กม. แล้ว`);
+  }
+
+  function openMaintEditModal(itemId) {
+    ensureMaintenanceMigrated();
+    const modal = document.getElementById('maintEditModal');
+    if (!modal) return;
+    const existing = itemId ? (state.settings.maintenanceItems || []).find(x => x.id === itemId) : null;
+    document.getElementById('maintEditTitle').textContent = existing ? '✏️ แก้ไขรายการดูแลรถ' : '➕ เพิ่มรายการดูแลรถ';
+    document.getElementById('maintEditId').value = existing ? existing.id : '';
+    document.getElementById('maintEditIcon').value = existing ? (existing.icon || '🔧') : '🔧';
+    document.getElementById('maintEditName').value = existing ? existing.name : '';
+    document.getElementById('maintEditInterval').value = fmtInputComma(existing ? existing.intervalKm : 3000, 0);
+    document.getElementById('maintEditDate').value = existing ? (existing.lastDate || getTodayStr()) : getTodayStr();
+    const repOn = existing ? (existing.repeatEnabled !== false) : true;
+    document.getElementById('maintEditRepOn').checked = repOn;
+    document.getElementById('maintEditRepBox').style.display = repOn ? 'grid' : 'none';
+    document.getElementById('maintEditStep1').value = fmtInputComma(existing ? (existing.repeatStep1Km !== undefined ? existing.repeatStep1Km : 500) : 500, 0);
+    document.getElementById('maintEditStep2').value = fmtInputComma(existing ? (existing.repeatStep2Km !== undefined ? existing.repeatStep2Km : 500) : 500, 0);
+    const isOdo = state.settings.oilMode === 'odo';
+    document.getElementById('maintEditBaseOdoLbl').textContent = isOdo ? 'ไมล์ตอนเปลี่ยน ODO (ไม่บังคับ)' : 'ไมล์ Trip ตอนนี้ (ไม่บังคับ)';
+    document.getElementById('maintEditRollLbl').style.display = (isOdo || state.settings.oilNoRollover) ? 'none' : 'block';
+    document.getElementById('maintEditRoll').style.display = (isOdo || state.settings.oilNoRollover) ? 'none' : 'block';
+    document.getElementById('maintEditBaseOdo').value = existing ? (isOdo ? (existing.startOdo || '') : (existing.manualOdo || '')) : '';
+    document.getElementById('maintEditRoll').value = existing ? (existing.rolloverCount || '') : '';
+    modal.style.display = 'flex';
+  }
+
+  function renderSettingsMaintList() {
+    const box = document.getElementById('settingsMaintList');
+    if (!box) return;
+    ensureMaintenanceMigrated();
+    const items = state.settings.maintenanceItems || [];
+    if (items.length === 0) {
+      box.innerHTML = '<div style="font-size:12px; color:var(--text-muted); padding:4px 0;">ยังไม่มีรายการ — กด "เพิ่มรายการ" ด้านบน เช่น น้ำมันเครื่อง, สายพาน, ผ้าเบรก</div>';
+      return;
+    }
+    box.innerHTML = items.map(it => {
+      const ivTxt = Number(it.intervalKm || 3000).toLocaleString('th-TH');
+      const repTxt = it.repeatEnabled !== false ? ` • เตือนซ้ำ +${Number(it.repeatStep1Km || 0).toLocaleString('th-TH')} / +${Number(it.repeatStep2Km || 0).toLocaleString('th-TH')}` : '';
+      return `<div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 10px; border:1px solid var(--border); border-radius:10px;">
+        <div>
+          <div style="font-size:13px; font-weight:700; color:var(--text);">${esc(it.icon || '🔧')} ${esc(it.name)}</div>
+          <div style="font-size:11px; color:var(--text-muted);">รอบ ${ivTxt} กม.${repTxt}</div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn btn-outline btn-sm" data-m-edit="${esc(it.id)}" style="padding:4px 8px; font-size:11px;">แก้ไข</button>
+          <button type="button" class="btn btn-outline btn-sm" data-m-del="${esc(it.id)}" style="padding:4px 8px; font-size:11px; color:var(--danger);">ลบ</button>
+        </div>
+      </div>`;
+    }).join('');
+    box.querySelectorAll('[data-m-edit]').forEach(b => b.addEventListener('click', () => openMaintEditModal(b.getAttribute('data-m-edit'))));
+    box.querySelectorAll('[data-m-del]').forEach(b => b.addEventListener('click', () => {
+      const id = b.getAttribute('data-m-del');
+      const target = (state.settings.maintenanceItems || []).find(x => x.id === id);
+      if (!target) return;
+      openConfirm(`ลบรายการ "${target.name}"?`, 'ข้อมูลรอบเปลี่ยนของรายการนี้จะถูกลบออก', () => {
+        state.settings.maintenanceItems = state.settings.maintenanceItems.filter(x => x.id !== id);
+        saveState();
+        renderSettingsMaintList();
+        renderHomeView();
+        showToast('ลบรายการเรียบร้อย');
+      }, 'ลบรายการ', 'btn-danger');
+    }));
+  }
+
+  function renderMaintListModal() {
+    const body = document.getElementById('maintListModalBody');
+    if (!body) return;
+    const sts = getAllMaintenanceStatuses().sort((a, b) => b.rawPct - a.rawPct);
+    if (sts.length === 0) {
+      body.innerHTML = '<div style="font-size:12.5px; color:var(--text-muted); padding:10px 0;">ยังไม่มีรายการดูแลรถ — กดปุ่ม "เพิ่มรายการใหม่" ด้านล่างได้เลย</div>';
+      return;
+    }
+    body.innerHTML = sts.map(s => {
+      const color = s.level === 'warn4k' ? '#EF4444' : (s.level === 'warn35k' ? '#F97316' : (s.level === 'warn3k' ? '#F59E0B' : 'var(--primary)'));
+      const chipCls = s.level === 'ok' ? 'ok' : (s.level === 'warn4k' ? 'danger' : 'warn');
+      const mGlow = s.level === 'warn4k' ? 'maint-item-danger' : (s.level !== 'ok' ? 'maint-item-warn' : '');
+      return `<div class="maint-modal-item ${mGlow}" style="padding:10px 12px; border:1px solid var(--border); border-radius:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <div style="font-weight:700; font-size:13.5px;">${esc(s.item.icon || '🔧')} ${esc(s.item.name)}</div>
+          <span class="chip ${chipCls}" style="font-size:10.5px;">${esc(s.message)}</span>
+        </div>
+        <div style="font-size:11.8px; color:var(--text-muted); margin-top:4px;">
+          วิ่งไป <strong>${s.km.toLocaleString('th-TH', { maximumFractionDigits: 1 })}</strong> / ${s.t1.toLocaleString('th-TH')} กม. (${Math.round(s.rawPct)}%)
+        </div>
+        <div class="oil-progress-track" style="margin:6px 0 8px;"><div class="oil-progress-fill" style="width:${s.pct.toFixed(1)}%; background:${color};"></div></div>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn btn-primary btn-sm" data-m-reset="${esc(s.item.id)}" style="flex:1; font-size:11.5px; padding:5px 8px;">✅ เปลี่ยนแล้ว (รีเซ็ต 0)</button>
+          <button type="button" class="btn btn-outline btn-sm" data-m-edit2="${esc(s.item.id)}" style="font-size:11.5px; padding:5px 10px;">แก้ไข</button>
+        </div>
+      </div>`;
+    }).join('');
+    body.querySelectorAll('[data-m-reset]').forEach(b => b.addEventListener('click', () => {
+      const id = b.getAttribute('data-m-reset');
+      const it = (state.settings.maintenanceItems || []).find(x => x.id === id);
+      if (!it) return;
+      openConfirm(`ยืนยันเปลี่ยน "${it.name}" แล้ว?`, 'จะรีเซ็ตระยะทางสะสมของรายการนี้เริ่มนับใหม่ 0 กม. จากวันนี้', () => resetMaintenanceItem(id));
+    }));
+    body.querySelectorAll('[data-m-edit2]').forEach(b => b.addEventListener('click', () => {
+      document.getElementById('maintListModal').style.display = 'none';
+      openMaintEditModal(b.getAttribute('data-m-edit2'));
+    }));
+  }
+
+  function renderHomeView() {
+    const today = getTodayStr();
+    const curMonth = today.slice(0, 7);
+    const entries = state.entries || [];
+    const targetMonthly = num(state.settings.monthlyTargetNet) || 0;
+    const tKm = num(state.settings.targetNetPerKm) || 0;
+    const tHr = num(state.settings.targetNetPerHour) || 0;
+    const passPct = num(state.settings.targetPassPct) || 90;
+
+    // 1) Today summary
+    const todayEntries = entries.filter(e => e.date === today);
+    let todayNet = 0, todayKm = 0, todayHrs = 0, todayJobs = 0;
+    todayEntries.forEach(e => {
+      const ev = evaluateEntry(e, state.settings);
+      todayNet += ev.netProfit;
+      todayKm += ev.distance;
+      todayHrs += ev.hours;
+      todayJobs += ev.totalJobs;
+    });
+    const tLbl = document.getElementById('homeTodayLbl');
+    const tVal = document.getElementById('homeTodayVal');
+    const tMeta = document.getElementById('homeTodayMeta');
+    const tChip = document.getElementById('homeTodayChip');
+    if (tLbl) tLbl.textContent = `รายได้หลังหักต้นทุนวันนี้ (${fmtDateTh(today)})`;
+    if (tVal) tVal.textContent = fmtMoney(todayNet, 0);
+    if (todayEntries.length > 0) {
+      if (tMeta) tMeta.textContent = `${todayKm.toFixed(1)} กม. • ${todayHrs.toFixed(1)} ชม. • ${todayJobs} ออเดอร์`;
+      const dayPct = calcPassPct(todayKm > 0 ? todayNet / todayKm : 0, todayHrs > 0 ? todayNet / todayHrs : 0, tKm, tHr);
+      if (tChip) {
+        if (todayNet < 0) {
+          tChip.textContent = 'ติดลบ';
+          tChip.style.background = 'rgba(239,68,68,0.85)';
+        } else if (dayPct >= passPct) {
+          tChip.textContent = 'ผ่านเกณฑ์';
+          tChip.style.background = 'rgba(16,185,129,0.85)';
+        } else {
+          tChip.textContent = `${Math.round(dayPct)}%`;
+          tChip.style.background = 'rgba(245,158,11,0.85)';
+        }
+      }
+    } else {
+      if (tMeta) tMeta.textContent = 'ยังไม่มีบันทึกงานวันนี้ • แตะเพื่อเริ่มบันทึก';
+      if (tChip) {
+        tChip.textContent = 'ยังไม่บันทึก';
+        tChip.style.background = 'rgba(255,255,255,0.18)';
+      }
+    }
+
+    // 2) Monthly totals
+    const monthEntries = entries.filter(e => (e.date || '').slice(0, 7) === curMonth);
+    let mNet = 0, mKm = 0, mHrs = 0, mPassDays = 0;
+    const byDate = {};
+    monthEntries.forEach(e => {
+      const ev = evaluateEntry(e, state.settings);
+      mNet += ev.netProfit;
+      mKm += ev.distance;
+      mHrs += ev.hours;
+      if (!byDate[e.date]) byDate[e.date] = { net: 0, km: 0, hrs: 0 };
+      byDate[e.date].net += ev.netProfit;
+      byDate[e.date].km += ev.distance;
+      byDate[e.date].hrs += ev.hours;
+    });
+    const mDays = Object.keys(byDate);
+    mDays.forEach(dk => {
+      const dd = byDate[dk];
+      const pKm = dd.km > 0 ? dd.net / dd.km : 0;
+      const pHr = dd.hrs > 0 ? dd.net / dd.hrs : 0;
+      const avgP = ((tKm > 0 ? (pKm / tKm) * 100 : 100) + (tHr > 0 ? (pHr / tHr) * 100 : 100)) / 2;
+      if (dd.net >= 0 && avgP >= passPct) mPassDays++;
+    });
+
+    // Monthly goal bar inside hero
+    const gWrap = document.getElementById('homeGoalWrap');
+    if (gWrap) {
+      if (targetMonthly > 0) {
+        gWrap.style.display = 'block';
+        const pct = Math.max(0, (mNet / targetMonthly) * 100);
+        const rem = Math.max(0, targetMonthly - mNet);
+        let fillBg = '#EF4444';
+        if (pct >= 100) fillBg = '#34D399';
+        else if (pct >= 75) fillBg = '#38BDF8';
+        else if (pct >= 40) fillBg = '#FBBF24';
+        document.getElementById('homeGoalTitle').textContent = `เป้าหมายเดือน ${fmtMonthTh(curMonth)}`;
+        document.getElementById('homeGoalPct').textContent = `${Math.round(pct)}%`;
+        const gf = document.getElementById('homeGoalFill');
+        gf.style.width = `${Math.min(100, pct).toFixed(1)}%`;
+        gf.style.background = fillBg;
+        document.getElementById('homeGoalEarned').textContent = `${fmtMoney(mNet, 0)} / ${fmtMoney(targetMonthly, 0)}`;
+        document.getElementById('homeGoalRemain').textContent = rem > 0 ? `ขาดอีก ${fmtMoney(rem, 0)}` : '🎉 ถึงเป้าแล้ว!';
+      } else {
+        gWrap.style.display = 'none';
+      }
+    }
+
+    // 3) 2x2 KPI Grid
+    const avgHr = mHrs > 0 ? (mNet / mHrs) : 0;
+    const avgKm = mKm > 0 ? (mNet / mKm) : 0;
+    document.getElementById('homeKpiHrVal').textContent = fmtMoney(avgHr, 0);
+    document.getElementById('homeKpiHrSub').textContent = `เป้า ${fmtMoney(tHr, 0)}/ชม.`;
+    document.getElementById('homeKpiKmVal').textContent = fmtMoney(avgKm, 1);
+    document.getElementById('homeKpiKmSub').textContent = `เป้า ${fmtMoney(tKm, 1)}/กม.`;
+
+    const mJobs = monthEntries.reduce((sum, e) => sum + evaluateEntry(e, state.settings).totalJobs, 0);
+    const avgJph = mHrs > 0 ? (mJobs / mHrs) : 0;
+    const jphValEl = document.getElementById('homeKpiJphVal');
+    const jphSubEl = document.getElementById('homeKpiJphSub');
+    if (jphValEl) jphValEl.textContent = avgJph.toFixed(1);
+    if (jphSubEl) jphSubEl.textContent = mJobs > 0 ? `${mJobs} ออเดอร์ / ${mHrs.toFixed(1)} ชม.` : 'ยังไม่มีออเดอร์เดือนนี้';
+
+    const startBtn = document.getElementById('btnHomeStartShift');
+    if (startBtn) {
+      const runningToday = state.draft && state.draft.date === today && state.draft.startTime && !state.draft.endTime;
+      startBtn.textContent = runningToday ? `⏱ กำลังวิ่งงาน (เริ่ม ${state.draft.startTime})` : '🚀 เริ่มงานวันนี้';
+    }
+
+    const chCard = document.getElementById('homeChartCard');
+    const chBars = document.getElementById('homeChartBars');
+    const chMeta = document.getElementById('homeChartMeta');
+    const chLegend = document.getElementById('homeChartLegend');
+    if (chCard && chBars) {
+      chCard.style.display = 'block';
+      document.getElementById('homeChartTitle').textContent = `📈 กราฟรายได้เดือน ${fmtMonthTh(curMonth)}`;
+      const sortedDates = mDays.slice().sort();
+      document.getElementById('homeChartChip').textContent = `${sortedDates.length} วัน`;
+      if (sortedDates.length >= 1) {
+        const recentDates = sortedDates.slice(-22);
+        const maxAbs = Math.max(100, ...recentDates.map(dk => Math.abs(byDate[dk].net)));
+        const avgDayNet = mNet / sortedDates.length;
+        if (chMeta) chMeta.textContent = `รวม ${fmtMoney(mNet, 0)} • เฉลี่ยวันละ ${fmtMoney(avgDayNet, 0)} (สูงสุด ${fmtMoney(Math.max(...recentDates.map(dk => byDate[dk].net)), 0)})`;
+        if (chLegend) chLegend.style.display = 'flex';
+        chBars.style.height = '76px';
+        chBars.innerHTML = recentDates.map(dk => {
+          const dd = byDate[dk];
+          const h = Math.max(8, Math.round((Math.abs(dd.net) / maxAbs) * 66));
+          const pKm = dd.km > 0 ? dd.net / dd.km : 0;
+          const pHr = dd.hrs > 0 ? dd.net / dd.hrs : 0;
+          const avgP = ((tKm > 0 ? (pKm / tKm) * 100 : 100) + (tHr > 0 ? (pHr / tHr) * 100 : 100)) / 2;
+          const bg = dd.net < 0 ? '#EF4444' : (avgP >= passPct ? '#10B981' : '#F59E0B');
+          return `<div title="${fmtDateTh(dk)}: ${fmtMoney(dd.net, 0)}" style="flex:1; height:${h}px; background:${bg}; border-radius:4px 4px 2px 2px; opacity:0.93;"></div>`;
+        }).join('');
+        document.getElementById('homeChartFirst').textContent = recentDates[0].slice(8, 10) + '/' + recentDates[0].slice(5, 7);
+        document.getElementById('homeChartLast').textContent = recentDates[recentDates.length - 1].slice(8, 10) + '/' + recentDates[recentDates.length - 1].slice(5, 7);
+      } else {
+        if (chMeta) chMeta.textContent = 'ยังไม่มีข้อมูลเดือนนี้ • กด "เริ่มงานวันนี้" หรือนำเข้าข้อมูลตัวอย่างเพื่อดูกราฟ';
+        if (chLegend) chLegend.style.display = 'none';
+        chBars.style.height = '28px';
+        chBars.innerHTML = '<div style="width:100%; text-align:center; font-size:11.5px; color:var(--text-muted); padding-bottom:6px;">รอข้อมูลรอบวิ่งเดือนนี้</div>';
+      }
+    }
+
+    // Monthly Trend Line Chart (SVG)
+    const trCard = document.getElementById('homeTrendCard');
+    const trWrap = document.getElementById('homeTrendSvgWrap');
+    const trMeta = document.getElementById('homeTrendMeta');
+    const trChip = document.getElementById('homeTrendChip');
+    const trLegend = document.getElementById('homeTrendLegend');
+    const trTitle = document.getElementById('homeTrendTitle');
+    if (trCard && trWrap) {
+      if (trTitle) trTitle.textContent = `📉 แนวโน้มรายได้เดือน ${fmtMonthTh(curMonth)}`;
+      const tDates = mDays.slice().sort().slice(-22);
+      if (tDates.length >= 2) {
+        const vals = tDates.map(dk => byDate[dk].net);
+        const n = vals.length;
+        const sumX = (n - 1) * n / 2;
+        const sumY = vals.reduce((a, b) => a + b, 0);
+        const sumXY = vals.reduce((acc, v, i) => acc + i * v, 0);
+        const sumX2 = (n - 1) * n * (2 * n - 1) / 6;
+        const denom = (n * sumX2 - sumX * sumX) || 1;
+        const slope = (n * sumXY - sumX * sumY) / denom;
+        const intercept = (sumY - slope * sumX) / n;
+        const avgY = sumY / n;
+
+        const trendStart = intercept;
+        const trendEnd = intercept + slope * (n - 1);
+        const minV = Math.min(0, ...vals, trendStart, trendEnd);
+        const maxV = Math.max(100, ...vals, trendStart, trendEnd);
+        const span = (maxV - minV) || 1;
+
+        const W = 320, H = 96, padL = 8, padR = 8, padT = 10, padB = 10;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+        const px = i => padL + (i / (n - 1)) * plotW;
+        const py = v => padT + (1 - (v - minV) / span) * plotH;
+
+        const linePts = vals.map((v, i) => `${px(i).toFixed(1)},${py(v).toFixed(1)}`).join(' ');
+        const baseY = py(Math.max(minV, 0)).toFixed(1);
+        const areaPts = `${px(0).toFixed(1)},${baseY} ${linePts} ${px(n - 1).toFixed(1)},${baseY}`;
+        const avgLineY = py(avgY).toFixed(1);
+        const trendColor = slope > 5 ? '#10B981' : (slope < -5 ? '#EF4444' : '#F59E0B');
+        const trendLabel = slope > 5
+          ? `↗ ขึ้น +${fmtMoney(Math.abs(slope), 0)}/วัน`
+          : (slope < -5 ? `↘ ลง -${fmtMoney(Math.abs(slope), 0)}/วัน` : '→ ทรงตัว');
+        if (trChip) {
+          trChip.textContent = trendLabel;
+          trChip.className = slope > 5 ? 'chip ok' : (slope < -5 ? 'chip danger' : 'chip warn');
+        }
+        if (trMeta) {
+          trMeta.textContent = `เฉลี่ย ${fmtMoney(avgY, 0)}/วัน • ต่ำสุด ${fmtMoney(Math.min(...vals), 0)} • สูงสุด ${fmtMoney(Math.max(...vals), 0)}`;
+        }
+        const dots = tDates.map((dk, i) => {
+          const dd = byDate[dk];
+          const pKm = dd.km > 0 ? dd.net / dd.km : 0;
+          const pHr = dd.hrs > 0 ? dd.net / dd.hrs : 0;
+          const avgP = ((tKm > 0 ? (pKm / tKm) * 100 : 100) + (tHr > 0 ? (pHr / tHr) * 100 : 100)) / 2;
+          const dc = dd.net < 0 ? '#EF4444' : (avgP >= passPct ? '#10B981' : '#F59E0B');
+          return `<circle cx="${px(i).toFixed(1)}" cy="${py(dd.net).toFixed(1)}" r="2.8" fill="${dc}"><title>${esc(fmtDateTh(dk))}: ${fmtMoney(dd.net, 0)}</title></circle>`;
+        }).join('');
+        trWrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%; height:96px; display:block;" aria-label="กราฟแนวโน้มรายได้รายวัน">
+          <defs>
+            <linearGradient id="homeTrendGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#10B981" stop-opacity="0.22"/>
+              <stop offset="100%" stop-color="#10B981" stop-opacity="0.01"/>
+            </linearGradient>
+          </defs>
+          <line x1="${padL}" y1="${avgLineY}" x2="${W - padR}" y2="${avgLineY}" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3,3"/>
+          <polygon points="${areaPts}" fill="url(#homeTrendGrad)"/>
+          <polyline fill="none" stroke="#10B981" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="${linePts}"/>
+          <line x1="${px(0).toFixed(1)}" y1="${py(trendStart).toFixed(1)}" x2="${px(n - 1).toFixed(1)}" y2="${py(trendEnd).toFixed(1)}" stroke="${trendColor}" stroke-width="1.8" stroke-dasharray="5,3" opacity="0.9"/>
+          ${dots}
+        </svg>`;
+        if (trLegend) trLegend.style.display = 'flex';
+        const tf = document.getElementById('homeTrendFirst');
+        const tl = document.getElementById('homeTrendLast');
+        if (tf) tf.textContent = tDates[0].slice(8, 10) + '/' + tDates[0].slice(5, 7);
+        if (tl) tl.textContent = tDates[tDates.length - 1].slice(8, 10) + '/' + tDates[tDates.length - 1].slice(5, 7);
+      } else {
+        if (trChip) { trChip.textContent = `${tDates.length} วัน`; trChip.className = 'chip'; }
+        if (trMeta) trMeta.textContent = 'ต้องมีข้อมูลอย่างน้อย 2 วันเพื่อแสดงกราฟแนวโน้ม';
+        trWrap.innerHTML = '<div style="text-align:center; font-size:11.5px; color:var(--text-muted); padding:10px 0;">รอข้อมูลรอบวิ่งเดือนนี้</div>';
+        if (trLegend) trLegend.style.display = 'none';
+      }
+    }
+
+    // Monthly Platform Breakdown Chart
+    const pBars = document.getElementById('homePlatBars');
+    const pChip = document.getElementById('homePlatChip');
+    if (pBars) {
+      const platTotals = {};
+      let platGrand = 0;
+      monthEntries.forEach(e => {
+        (e.incomes || []).forEach(inc => {
+          const amt = num(inc.amount) + (inc.incentiveStatus === 'paid' ? calcItemIncentive(inc, (e.settingsSnapshot || state.settings).incentiveWhtRate).net : 0);
+          if (amt <= 0) return;
+          const nm = (inc.platformName || inc.platform || 'อื่นๆ').trim();
+          platTotals[nm] = (platTotals[nm] || 0) + amt;
+          platGrand += amt;
+        });
+      });
+      if (pChip) pChip.textContent = fmtMoney(platGrand, 0);
+      const pList = Object.entries(platTotals).sort((a, b) => b[1] - a[1]);
+      if (pList.length === 0) {
+        pBars.innerHTML = '<div style="font-size:12px; color:var(--text-muted);">ยังไม่มีข้อมูลรายได้เดือนนี้</div>';
+      } else {
+        const pColors = ['#10B981', '#0284C7', '#F97316', '#8B5CF6', '#EC4899', '#64748B'];
+        pBars.innerHTML = pList.slice(0, 6).map(([nm, val], idx) => {
+          const pct = platGrand > 0 ? (val / platGrand) * 100 : 0;
+          const col = pColors[idx % pColors.length];
+          return `<div>
+            <div style="display:flex; justify-content:space-between; font-size:11.8px; margin-bottom:3px;">
+              <span style="font-weight:700; color:var(--text);">${esc(nm)}</span>
+              <span style="color:var(--text-muted);">${fmtMoney(val, 0)} (${Math.round(pct)}%)</span>
+            </div>
+            <div style="height:8px; border-radius:999px; background:var(--border); overflow:hidden;">
+              <div style="height:100%; width:${pct.toFixed(1)}%; background:${col}; border-radius:999px;"></div>
+            </div>
+          </div>`;
+        }).join('');
+      }
+    }
+
+    const maintStatuses = getAllMaintenanceStatuses().sort((a, b) => b.rawPct - a.rawPct);
+    const dueCount = maintStatuses.filter(x => x.level !== 'ok' || x.pct >= 85).length;
+    const hasUrgent = maintStatuses.some(x => x.level === 'warn4k');
+    const hasWarn = !hasUrgent && maintStatuses.some(x => x.level === 'warn35k' || x.level === 'warn3k');
+    const mChip = document.getElementById('homeKpiMaintChip');
+    if (mChip) {
+      mChip.textContent = dueCount > 0 ? `${dueCount} ใกล้ครบ/เลยรอบ` : `${maintStatuses.length} รายการ`;
+      mChip.className = hasUrgent ? 'chip danger' : (dueCount > 0 ? 'chip warn' : 'chip ok');
+    }
+    const oCard = document.getElementById('homeKpiOil');
+    if (oCard) {
+      oCard.classList.toggle('maint-glow-danger', hasUrgent);
+      oCard.classList.toggle('maint-glow-warn', hasWarn);
+    }
+    const oVal = document.getElementById('homeKpiOilVal');
+    const oSub = document.getElementById('homeKpiOilSub');
+    const oTrack = document.getElementById('homeKpiOilTrack');
+    const oFill = document.getElementById('homeKpiOilFill');
+    if (maintStatuses.length > 0) {
+      const top = maintStatuses[0];
+      oVal.textContent = `${top.item.icon || '🔧'} ${top.item.name}: ${top.km.toLocaleString('th-TH', { maximumFractionDigits: 0 })} / ${top.t1.toLocaleString('th-TH')} กม.`;
+      oSub.textContent = `${top.message} • แตะเพื่อดูทั้งหมด ${maintStatuses.length} รายการ`;
+      oTrack.style.display = 'block';
+      oFill.style.width = `${top.pct.toFixed(1)}%`;
+      oFill.style.background = top.level === 'warn4k' ? '#EF4444' : (top.level === 'warn35k' ? '#F97316' : (top.level === 'warn3k' ? '#F59E0B' : 'var(--primary)'));
+    } else {
+      oVal.textContent = 'ยังไม่ตั้งค่ารายการดูแลรถ';
+      oSub.textContent = 'แตะเพื่อเพิ่มรายการ (น้ำมันเครื่อง, สายพาน, ฯลฯ)';
+      oTrack.style.display = 'none';
+    }
+
+    document.getElementById('homeKpiDaysVal').textContent = `${mPassDays} / ${mDays.length}`;
+    document.getElementById('homeKpiDaysSub').textContent = mDays.length > 0
+      ? `ผ่าน ${Math.round((mPassDays / mDays.length) * 100)}% ของวันที่วิ่ง`
+      : 'ยังไม่มีข้อมูลเดือนนี้';
+
+    // 4) Actionable Alerts Strip
+    let pendingIncTotal = 0, pendingIncCount = 0;
+    entries.forEach(e => {
+      const ev = evaluateEntry(e, state.settings);
+      if (ev.incentivePendingNet > 0) {
+        pendingIncTotal += ev.incentivePendingNet;
+        pendingIncCount++;
+      }
+    });
+    const alerts = [];
+    maintStatuses.filter(s => s.level !== 'ok' || s.pct >= 85).slice(0, 3).forEach(s => {
+      alerts.push({
+        cls: s.level === 'warn4k' ? 'danger' : 'warn',
+        text: `${s.item.icon || '🔧'} ${s.item.name}: ${s.message} (${s.km.toLocaleString('th-TH', { maximumFractionDigits: 0 })} / ${s.t1.toLocaleString('th-TH')} กม.)`,
+        action: 'oil'
+      });
+    });
+    if (pendingIncCount > 0) {
+      alerts.push({
+        cls: 'info',
+        text: `💸 มี Incentive รอเงินเข้า ${pendingIncCount} วัน รวม ${fmtMoney(pendingIncTotal, 0)}`,
+        action: 'pending'
+      });
+    }
+    if (cloudState && cloudState.email && cloudState.status === 'error') {
+      alerts.push({
+        cls: 'danger',
+        text: `☁️ ซิงค์ข้อมูลขึ้น Google Sheet ไม่สำเร็จ: ${cloudState.statusMsg || 'แตะเพื่อลองซิงค์ใหม่'}`,
+        action: 'cloud'
+      });
+    }
+    const alertsWrap = document.getElementById('homeAlertsWrap');
+    if (alertsWrap) {
+      if (alerts.length === 0) {
+        alertsWrap.style.display = 'none';
+        alertsWrap.innerHTML = '';
+      } else {
+        alertsWrap.style.display = 'flex';
+        alertsWrap.innerHTML = alerts.map(a =>
+          `<button type="button" class="home-alert-item ${a.cls}" data-home-alert="${a.action}"><span>${esc(a.text)}</span><span style="font-size:14px; opacity:0.7;">›</span></button>`
+        ).join('');
+        alertsWrap.querySelectorAll('[data-home-alert]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const act = btn.getAttribute('data-home-alert');
+            if (act === 'oil') {
+              renderMaintListModal();
+              document.getElementById('maintListModal').style.display = 'flex';
+            } else if (act === 'pending') {
+              state.historyPendingOnly = true;
+              if (state.histFilter) state.histFilter.incStatus = 'pending';
+              switchTab('history');
+            } else if (act === 'cloud') {
+              switchTab('settings');
+              setTimeout(() => {
+                const c = document.getElementById('cloudSyncCard');
+                if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }, 120);
+            }
+          });
+        });
+      }
+    }
+
+    // 5) Recent 3 entries
+    const recBox = document.getElementById('homeRecentList');
+    if (recBox) {
+      const sorted = [...entries].sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 3);
+      if (sorted.length === 0) {
+        recBox.innerHTML = '<div style="padding:8px 0; color:var(--text-muted);">ยังไม่มีรายการบันทึก — กด "เริ่มงานวันนี้" ด้านบนเพื่อเริ่มต้น</div>';
+      } else {
+        recBox.innerHTML = sorted.map(e => {
+          const ev = evaluateEntry(e, state.settings);
+          const vSnap = e.settingsSnapshot || state.settings;
+          const vName = [vSnap.vehicleBrand, vSnap.vehicleModel].filter(Boolean).join(' ') || 'ไม่ระบุรถ';
+          const cCls = ev.netProfit < 0 ? 'danger' : (ev.verdict && (ev.verdict.level === 'great' || ev.verdict.level === 'met') ? 'ok' : 'warn');
+          const cTxt = ev.netProfit < 0 ? 'ติดลบ' : (ev.verdict ? ev.verdict.title : '-');
+          return `<div class="home-recent-row" data-home-entry-id="${esc(e.id)}">
+            <div>
+              <div style="font-weight:700; color:var(--text); font-size:13px;">${esc(fmtDateTh(e.date))}</div>
+              <div style="font-size:11.2px; color:var(--text-muted);">${esc(vName)} • ${ev.distance.toFixed(1)} กม. • ${ev.totalJobs} ออเดอร์</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-weight:800; color:${ev.netProfit < 0 ? 'var(--danger)' : 'var(--text)'}; font-size:13.5px;">${fmtMoney(ev.netProfit, 0)}</div>
+              <span class="chip ${cCls}" style="font-size:10px; padding:2px 6px;">${esc(cTxt)}</span>
+            </div>
+          </div>`;
+        }).join('');
+        recBox.querySelectorAll('[data-home-entry-id]').forEach(row => {
+          row.addEventListener('click', () => {
+            const id = row.getAttribute('data-home-entry-id');
+            if (typeof openDetailModal === 'function') openDetailModal(id);
+            else switchTab('history');
+          });
+        });
+      }
+    }
+  }
+
+  function calcPassPct(pKm, pHr, tKm, tHr) {
+    const a = tKm > 0 ? (pKm / tKm) * 100 : 100;
+    const b = tHr > 0 ? (pHr / tHr) * 100 : 100;
+    return (a + b) / 2;
+  }
+
   function switchTab(tab) {
     state.activeTab = tab;
     document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
@@ -7380,6 +9008,7 @@
     }
     document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
     if (typeof positionNavThumb === 'function') positionNavThumb(tab);
+    if (tab === 'home') renderHomeView();
     if (tab === 'log') renderLogView();
     if (tab === 'summary') renderSummaryView();
     if (tab === 'history') {
@@ -7392,7 +9021,7 @@
       }
       renderHistoryView();
     }
-    if (tab === 'settings') renderSettingsView();
+    if (tab === 'settings') { renderSettingsView(); renderSettingsMaintList(); }
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
@@ -7598,7 +9227,7 @@
   function bindEvents() {
     // Brand logo click -> go back to home tab
     const brandBtn = document.getElementById('brandHomeBtn');
-    brandBtn.addEventListener('click', () => switchTab('log'));
+    brandBtn.addEventListener('click', () => switchTab('home'));
     brandBtn.addEventListener('keydown', e => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
@@ -7666,15 +9295,17 @@
       updateCheckinBar();
     });
     document.getElementById('startOdo').addEventListener('input', e => {
-      state.draft.startOdo = e.target.value;
-      if (e.target.value !== '') clearFieldError('startOdo', 'errStartOdo');
+      const clean = (e.target.value || '').replace(/,/g, '');
+      state.draft.startOdo = clean;
+      if (clean !== '') clearFieldError('startOdo', 'errStartOdo');
       checkClearOdoTimeCardError();
       saveState();
       renderLogView();
     });
     document.getElementById('endOdo').addEventListener('input', e => {
-      state.draft.endOdo = e.target.value;
-      if (e.target.value !== '') clearFieldError('endOdo', 'errEndOdo');
+      const clean = (e.target.value || '').replace(/,/g, '');
+      state.draft.endOdo = clean;
+      if (clean !== '') clearFieldError('endOdo', 'errEndOdo');
       checkClearOdoTimeCardError();
       saveState();
       renderLogView();
@@ -8043,6 +9674,14 @@
       if (state.draft.endOdo === '' || state.draft.endOdo == null) {
         setFieldError('endOdo', 'errEndOdo');
         missing.push('ไมล์จบ');
+        if (!firstEl) firstEl = document.getElementById('endOdo');
+      } else if ((state.settings.oilMode === 'odo' || state.settings.oilNoRollover) &&
+                 !(state.settings.oilMode === 'odo' && getOdoRollMod(state.settings.odoMaxLimit) > 0) &&
+                 state.draft.startOdo !== '' && state.draft.startOdo != null &&
+                 num(state.draft.endOdo) < num(state.draft.startOdo)) {
+        setFieldError('endOdo', 'errEndOdo');
+        missing.push('ไมล์จบต้อง ≥ ไมล์เริ่ม');
+        document.getElementById('odoTimeCard').classList.add('card-error');
         if (!firstEl) firstEl = document.getElementById('endOdo');
       }
       if (!state.draft.startTime) {
@@ -8569,6 +10208,15 @@
     attachCommaInput('incAmount', 2);
     attachCommaInput('incIncentive', 2);
     attachCommaInput('expAmount', 2);
+    attachCommaInput('startOdo', 1);
+    attachCommaInput('endOdo', 1);
+    attachCommaInput('setOilManualOdo', 1);
+    attachCommaInput('setOilStartOdo', 1);
+    attachCommaInput('setOilCurrentOdo', 1);
+    attachCommaInput('setOilIntervalKm', 0);
+    attachCommaInput('setOilRepeatStep1', 0);
+    attachCommaInput('setOilRepeatStep2', 0);
+    attachCommaInput('setOdoMaxLimit', 2);
 
     // === v1.0 Event Listeners ===
     const logVehBarEl = document.getElementById('logVehicleBar');
@@ -8609,33 +10257,174 @@
         showToast(setOilDateEl.value ? 'อัปเดตวันที่เปลี่ยนน้ำมันเครื่องแล้ว' : 'ปิดการเตือนเปลี่ยนน้ำมันเครื่องแล้ว');
       });
     }
+    const saveOilIntervalFromUI = () => {
+      const ivRaw = (document.getElementById('setOilIntervalKm').value || '').replace(/,/g, '').trim();
+      const s1Raw = (document.getElementById('setOilRepeatStep1').value || '').replace(/,/g, '').trim();
+      const s2Raw = (document.getElementById('setOilRepeatStep2').value || '').replace(/,/g, '').trim();
+      const ivVal = Math.max(100, num(ivRaw) || 3000);
+      const s1Val = s1Raw === '' ? 0 : Math.max(0, num(s1Raw));
+      const s2Val = s2Raw === '' ? 0 : Math.max(0, num(s2Raw));
+      state.settings.oilIntervalKm = ivVal;
+      state.settings.oilRepeatEnabled = Boolean(document.getElementById('setOilRepeatEnabled').checked);
+      state.settings.oilRepeatStep1Km = s1Val;
+      state.settings.oilRepeatStep2Km = s2Val;
+      saveState();
+      renderOilAlertBar();
+      renderOilSettingsPreview();
+    };
+    ['setOilIntervalKm', 'setOilRepeatStep1', 'setOilRepeatStep2'].forEach(id => {
+      const inp = document.getElementById(id);
+      if (inp) {
+        inp.addEventListener('change', saveOilIntervalFromUI);
+        inp.addEventListener('input', () => {
+          const ivRaw = (document.getElementById('setOilIntervalKm').value || '').replace(/,/g, '').trim();
+          const s1Raw = (document.getElementById('setOilRepeatStep1').value || '').replace(/,/g, '').trim();
+          const s2Raw = (document.getElementById('setOilRepeatStep2').value || '').replace(/,/g, '').trim();
+          state.settings.oilIntervalKm = Math.max(100, num(ivRaw) || 3000);
+          state.settings.oilRepeatStep1Km = s1Raw === '' ? 0 : Math.max(0, num(s1Raw));
+          state.settings.oilRepeatStep2Km = s2Raw === '' ? 0 : Math.max(0, num(s2Raw));
+          renderOilAlertBar();
+          renderOilSettingsPreview();
+        });
+      }
+    });
+    const setOilRepEl = document.getElementById('setOilRepeatEnabled');
+    if (setOilRepEl) {
+      setOilRepEl.addEventListener('change', saveOilIntervalFromUI);
+    }
+    const oilModeTripBtn = document.getElementById('oilModeTripBtn');
+    const oilModeOdoBtn = document.getElementById('oilModeOdoBtn');
+    if (oilModeTripBtn) {
+      oilModeTripBtn.addEventListener('click', () => {
+        state.settings.oilMode = 'trip';
+        saveState();
+        renderOilAlertBar();
+        renderOilSettingsPreview();
+        renderLogView();
+      });
+    }
+    if (oilModeOdoBtn) {
+      oilModeOdoBtn.addEventListener('click', () => {
+        state.settings.oilMode = 'odo';
+        saveState();
+        renderOilAlertBar();
+        renderOilSettingsPreview();
+        renderLogView();
+      });
+    }
+    const setOilNoRolloverEl = document.getElementById('setOilNoRollover');
+    if (setOilNoRolloverEl) {
+      setOilNoRolloverEl.addEventListener('change', () => {
+        state.settings.oilNoRollover = setOilNoRolloverEl.checked;
+        if (state.settings.oilNoRollover) state.settings.oilRolloverCount = 0;
+        saveState();
+        renderOilAlertBar();
+        renderOilSettingsPreview();
+        renderLogView();
+      });
+    }
     const btnSaveOilManual = document.getElementById('btnSaveOilManual');
     if (btnSaveOilManual) {
       btnSaveOilManual.addEventListener('click', () => {
-        const odoRaw = (document.getElementById('setOilManualOdo').value || '').trim();
-        const rollRaw = (document.getElementById('setOilRolloverCount').value || '').trim();
-        const odoVal = odoRaw === '' ? 0 : Math.max(0, num(odoRaw));
-        const rollVal = rollRaw === '' ? 0 : Math.max(0, parseInt(rollRaw, 10) || 0);
-        const maxTrip = num(state.settings.maxTrip) || 1000;
-        const totalKm = (rollVal * maxTrip) + odoVal;
+        const mode = state.settings.oilMode === 'odo' ? 'odo' : 'trip';
         const today = getTodayStr();
         let sameDayKm = 0;
         (state.entries || []).forEach(e => {
           if (e.date === today) sameDayKm += evaluateEntry(e, e.settingsSnapshot || state.settings).distance;
         });
+        if (!state.settings.oilChangeDate && document.getElementById('setOilChangeDate').value) {
+          state.settings.oilChangeDate = document.getElementById('setOilChangeDate').value;
+        }
+        if (mode === 'odo') {
+          const startRaw = (document.getElementById('setOilStartOdo').value || '').replace(/,/g, '').trim();
+          const curRaw = (document.getElementById('setOilCurrentOdo').value || '').replace(/,/g, '').trim();
+          const startVal = startRaw === '' ? '' : Math.max(0, num(startRaw));
+          const curVal = curRaw === '' ? '' : Math.max(0, num(curRaw));
+          if (startVal !== '' && curVal !== '' && curVal < startVal) {
+            showToast('ไมล์ตอนนี้ต้องมากกว่าหรือเท่ากับเลขไมล์ตอนเปลี่ยน');
+            return;
+          }
+          state.settings.oilStartOdo = startVal;
+          state.settings.oilCurrentOdo = curVal;
+          if (startVal !== '' && curVal !== '') {
+            const diffKm = Math.max(0, curVal - startVal);
+            state.settings.oilBaseKm = diffKm;
+            state.settings.oilBaseDate = today;
+            state.settings.oilBaseAckKm = sameDayKm;
+            saveState();
+            renderOilAlertBar();
+            renderOilSettingsPreview();
+            showToast(`บันทึก ODO แล้ว (วิ่งไป ${diffKm.toLocaleString('th-TH', { maximumFractionDigits: 1 })} กม.)`);
+          } else {
+            state.settings.oilBaseKm = 0;
+            state.settings.oilBaseDate = '';
+            state.settings.oilBaseAckKm = 0;
+            saveState();
+            renderOilAlertBar();
+            renderOilSettingsPreview();
+            showToast(startVal !== '' ? `บันทึกเลขไมล์เริ่มต้น ${Number(startVal).toLocaleString('th-TH')} กม. แล้ว` : 'ล้างค่าเลขไมล์ ODO แล้ว');
+          }
+          return;
+        }
+        const odoRaw = (document.getElementById('setOilManualOdo').value || '').replace(/,/g, '').trim();
+        const rollRaw = (document.getElementById('setOilRolloverCount').value || '').trim();
+        const odoVal = odoRaw === '' ? 0 : Math.max(0, num(odoRaw));
+        const noRoll = Boolean(state.settings.oilNoRollover);
+        const rollVal = (noRoll || rollRaw === '') ? 0 : Math.max(0, parseInt(rollRaw, 10) || 0);
+        const maxTrip = num(state.settings.maxTrip) || 1000;
+        const totalKm = noRoll ? odoVal : ((rollVal * maxTrip) + odoVal);
         state.settings.oilManualOdo = odoRaw === '' ? '' : odoVal;
         state.settings.oilRolloverCount = rollVal;
         state.settings.oilBaseKm = totalKm;
         state.settings.oilBaseDate = totalKm > 0 ? today : '';
         state.settings.oilBaseAckKm = totalKm > 0 ? sameDayKm : 0;
-        if (!state.settings.oilChangeDate && document.getElementById('setOilChangeDate').value) {
-          state.settings.oilChangeDate = document.getElementById('setOilChangeDate').value;
-        }
         saveState();
         renderOilAlertBar();
         renderOilSettingsPreview();
         showToast(totalKm > 0 ? `บันทึกไมล์สะสม ${totalKm.toLocaleString('th-TH', { maximumFractionDigits: 1 })} กม. แล้ว` : 'ล้างค่าไมล์กรอกเองแล้ว (นับจากวันที่เปลี่ยน)');
       });
+    }
+    const setOdoMaxEl = document.getElementById('setOdoMaxLimit');
+    if (setOdoMaxEl) {
+      const saveOdoMax = () => {
+        const raw = (setOdoMaxEl.value || '').replace(/,/g, '').trim();
+        state.settings.odoMaxLimit = (raw !== '' && num(raw) > 0) ? num(raw) : '';
+        saveState();
+        renderOilSettingsPreview();
+        renderLogView();
+      };
+      setOdoMaxEl.addEventListener('change', saveOdoMax);
+      setOdoMaxEl.addEventListener('input', () => {
+        const raw = (setOdoMaxEl.value || '').replace(/,/g, '').trim();
+        state.settings.odoMaxLimit = (raw !== '' && num(raw) > 0) ? num(raw) : '';
+        renderOilSettingsPreview();
+        renderLogView();
+      });
+    }
+    document.querySelectorAll('.odo-preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const v = btn.getAttribute('data-val') || '';
+        state.settings.odoMaxLimit = v === '' ? '' : num(v);
+        if (setOdoMaxEl) setOdoMaxEl.value = v === '' ? '' : fmtInputComma(v, 2);
+        saveState();
+        renderOilSettingsPreview();
+        renderLogView();
+        showToast(v === '' ? 'ตั้งค่าไมล์ ODO แบบไม่จำกัดแล้ว' : `ตั้งค่าไมล์สูงสุด ${fmtInputComma(v, 2)} กม. แล้ว`);
+      });
+    });
+    const setMaxTripEl = document.getElementById('setMaxTrip');
+    if (setMaxTripEl) {
+      const syncMaxTrip = () => {
+        const raw = (setMaxTripEl.value || '').replace(/,/g, '').trim();
+        const v = num(raw);
+        if (v >= 100) {
+          state.settings.maxTrip = Math.round(v);
+          renderOilSettingsPreview();
+          renderLogView();
+        }
+      };
+      setMaxTripEl.addEventListener('input', syncMaxTrip);
+      setMaxTripEl.addEventListener('change', syncMaxTrip);
     }
     const setMtEl = document.getElementById('setMonthlyTarget');
     if (setMtEl) {
@@ -8649,6 +10438,211 @@
         }
       });
     }
+    const btnGoMeter = document.getElementById('btnGoMeterSetting');
+    if (btnGoMeter) {
+      btnGoMeter.addEventListener('click', () => {
+        switchTab('settings');
+        setTimeout(() => {
+          const c = document.getElementById('meterModeSettingsCard');
+          if (c) c.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 120);
+      });
+    }
+    const homeTodayTap = document.getElementById('homeTodayTap');
+    if (homeTodayTap) homeTodayTap.addEventListener('click', () => switchTab('log'));
+    const homeGoalWrap = document.getElementById('homeGoalWrap');
+    if (homeGoalWrap) homeGoalWrap.addEventListener('click', () => { state.summaryPeriod = 'month'; switchTab('summary'); });
+    const homeChartCard = document.getElementById('homeChartCard');
+    if (homeChartCard) homeChartCard.addEventListener('click', () => { state.summaryPeriod = 'month'; switchTab('summary'); });
+    const topPalBtn = document.getElementById('themeColorTopBtn');
+    const palPopover = document.getElementById('themeColorPopover');
+    const palBackdrop = document.getElementById('themePopoverBackdrop');
+    const palCloseBtn = document.getElementById('btnCloseThemePopover');
+    const closeThemePopover = () => {
+      if (palPopover) palPopover.classList.remove('open');
+      if (palBackdrop) palBackdrop.classList.remove('open');
+    };
+    const toggleThemePopover = () => {
+      if (!palPopover || !palBackdrop) return;
+      const willOpen = !palPopover.classList.contains('open');
+      if (willOpen) {
+        renderThemeSwatchGrid();
+        applyAccentColorUI(state.settings.themeColor);
+      }
+      palPopover.classList.toggle('open', willOpen);
+      palBackdrop.classList.toggle('open', willOpen);
+    };
+    if (topPalBtn) topPalBtn.addEventListener('click', e => { e.stopPropagation(); toggleThemePopover(); });
+    if (palBackdrop) palBackdrop.addEventListener('click', closeThemePopover);
+    if (palCloseBtn) palCloseBtn.addEventListener('click', closeThemePopover);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeThemePopover(); });
+    const themePicker = document.getElementById('setThemeColorPicker');
+    if (themePicker) {
+      themePicker.addEventListener('input', () => {
+        const hx = normalizeHexColor(themePicker.value);
+        state.settings.themeColor = hx;
+        applyAccentColorUI(hx);
+      });
+      themePicker.addEventListener('change', () => {
+        const hx = normalizeHexColor(themePicker.value);
+        state.settings.themeColor = hx;
+        applyAccentColorUI(hx);
+        saveData();
+        showToast(`บันทึกสีธีม ${hx} แล้ว`);
+      });
+    }
+    const resetThemeBtn = document.getElementById('btnResetThemeColor');
+    if (resetThemeBtn) {
+      resetThemeBtn.addEventListener('click', () => {
+        state.settings.themeColor = '#06C755';
+        applyAccentColorUI('#06C755');
+        saveData();
+        showToast('คืนค่าสีธีมเริ่มต้น (เขียว) แล้ว');
+      });
+    }
+    const homeTrendCard = document.getElementById('homeTrendCard');
+    if (homeTrendCard) homeTrendCard.addEventListener('click', () => { state.summaryPeriod = 'month'; switchTab('summary'); });
+    const homePlatCard = document.getElementById('homePlatChartCard');
+    if (homePlatCard) homePlatCard.addEventListener('click', () => { state.summaryPeriod = 'month'; switchTab('summary'); });
+    const homeKpiJph = document.getElementById('homeKpiJph');
+    if (homeKpiJph) homeKpiJph.addEventListener('click', () => { state.summaryPeriod = 'month'; switchTab('summary'); });
+
+    const openStartShift = () => {
+      const today = getTodayStr();
+      if (state.draft && state.draft.date === today && state.draft.startTime && !state.draft.endTime) {
+        switchTab('log');
+        return;
+      }
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      document.getElementById('startShiftNowInfo').textContent = `วันที่ ${fmtDateTh(today)} • เวลาเริ่ม ${hh}:${mm} น. (กรอกเลขไมล์เริ่มต้นก่อนยืนยัน)`;
+      const inp = document.getElementById('startShiftOdoInput');
+      const btn = document.getElementById('btnConfirmStartShift');
+      inp.value = '';
+      btn.disabled = true;
+      document.getElementById('startShiftModal').style.display = 'flex';
+      setTimeout(() => inp.focus(), 100);
+    };
+    const btnStartShift = document.getElementById('btnHomeStartShift');
+    if (btnStartShift) btnStartShift.addEventListener('click', openStartShift);
+    const sOdoInp = document.getElementById('startShiftOdoInput');
+    const sConfirmBtn = document.getElementById('btnConfirmStartShift');
+    if (sOdoInp && sConfirmBtn) {
+      attachCommaInput('startShiftOdoInput', 1);
+      const checkStartValid = () => {
+        const clean = (sOdoInp.value || '').replace(/,/g, '').trim();
+        sConfirmBtn.disabled = !(clean !== '' && !isNaN(Number(clean)) && Number(clean) >= 0);
+      };
+      sOdoInp.addEventListener('input', checkStartValid);
+      sConfirmBtn.addEventListener('click', () => {
+        const clean = (sOdoInp.value || '').replace(/,/g, '').trim();
+        if (clean === '' || isNaN(Number(clean)) || Number(clean) < 0) return;
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        state.draft.date = getTodayStr();
+        state.draft.startTime = `${hh}:${mm}`;
+        state.draft.startOdo = clean;
+        state.draft.endTime = '';
+        state.draft.endOdo = '';
+        saveState();
+        document.getElementById('startShiftModal').style.display = 'none';
+        switchTab('log');
+        showToast(`เริ่มนับเวลาแล้ว (${hh}:${mm} น. • ไมล์ ${fmtInputComma(clean, 1)})`);
+      });
+    }
+    ['startShiftModal', 'maintListModal', 'maintEditModal'].forEach(mid => {
+      const m = document.getElementById(mid);
+      if (m) m.addEventListener('click', ev => { if (ev.target === m) m.style.display = 'none'; });
+    });
+    ['btnCloseStartShift', 'btnCancelStartShift'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('click', () => { document.getElementById('startShiftModal').style.display = 'none'; });
+    });
+    document.getElementById('btnCloseMaintList').addEventListener('click', () => { document.getElementById('maintListModal').style.display = 'none'; });
+    ['btnCloseMaintEdit', 'btnCancelMaintEdit'].forEach(id => {
+      document.getElementById(id).addEventListener('click', () => { document.getElementById('maintEditModal').style.display = 'none'; });
+    });
+    document.getElementById('btnMaintAddFromModal').addEventListener('click', () => { document.getElementById('maintListModal').style.display = 'none'; openMaintEditModal(''); });
+    document.getElementById('btnMaintGoSettings').addEventListener('click', () => {
+      document.getElementById('maintListModal').style.display = 'none';
+      switchTab('settings');
+      setTimeout(() => { const c = document.getElementById('maintSettingsCard'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 120);
+    });
+    document.getElementById('btnSettingsAddMaint').addEventListener('click', () => openMaintEditModal(''));
+    document.getElementById('maintEditRepOn').addEventListener('change', e => {
+      document.getElementById('maintEditRepBox').style.display = e.target.checked ? 'grid' : 'none';
+    });
+    document.querySelectorAll('.maint-preset').forEach(p => p.addEventListener('click', () => {
+      document.getElementById('maintEditName').value = p.getAttribute('data-name') || '';
+      document.getElementById('maintEditIcon').value = p.getAttribute('data-icon') || '🔧';
+      document.getElementById('maintEditInterval').value = fmtInputComma(p.getAttribute('data-iv') || 3000, 0);
+    }));
+    attachCommaInput('maintEditInterval', 0);
+    attachCommaInput('maintEditStep1', 0);
+    attachCommaInput('maintEditStep2', 0);
+    attachCommaInput('maintEditBaseOdo', 1);
+    document.getElementById('btnSaveMaintEdit').addEventListener('click', () => {
+      ensureMaintenanceMigrated();
+      const id = (document.getElementById('maintEditId').value || '').trim();
+      const name = (document.getElementById('maintEditName').value || '').trim();
+      const icon = (document.getElementById('maintEditIcon').value || '🔧').trim();
+      const iv = Math.max(100, num((document.getElementById('maintEditInterval').value || '').replace(/,/g, '')) || 0);
+      if (!name || iv < 100) { showToast('กรุณากรอกชื่อรายการและรอบเปลี่ยน (≥ 100 กม.)'); return; }
+      const repOn = document.getElementById('maintEditRepOn').checked;
+      const s1 = Math.max(0, num((document.getElementById('maintEditStep1').value || '').replace(/,/g, '')) || 0);
+      const s2 = Math.max(0, num((document.getElementById('maintEditStep2').value || '').replace(/,/g, '')) || 0);
+      const dt = document.getElementById('maintEditDate').value || getTodayStr();
+      const baseRaw = (document.getElementById('maintEditBaseOdo').value || '').replace(/,/g, '').trim();
+      const rollRaw = (document.getElementById('maintEditRoll').value || '').trim();
+      const isOdo = state.settings.oilMode === 'odo';
+      const today = getTodayStr();
+      let sameDayKm = 0;
+      (state.entries || []).forEach(e => { if (e.date === today) sameDayKm += evaluateEntry(e, e.settingsSnapshot || state.settings).distance; });
+      const rec = {
+        id: id || ('m_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
+        name, icon, intervalKm: iv, repeatEnabled: repOn, repeatStep1Km: s1, repeatStep2Km: s2, lastDate: dt,
+        ackKm: 0, startOdo: '', manualOdo: '', rolloverCount: 0, baseKm: 0, baseDate: '', baseAckKm: 0
+      };
+      if (baseRaw !== '') {
+        const bv = Math.max(0, num(baseRaw));
+        if (isOdo) {
+          rec.startOdo = bv;
+        } else {
+          const rv = Math.max(0, parseInt(rollRaw, 10) || 0);
+          const maxT = num(state.settings.maxTrip) || 1000;
+          rec.manualOdo = bv;
+          rec.rolloverCount = state.settings.oilNoRollover ? 0 : rv;
+          rec.baseKm = state.settings.oilNoRollover ? bv : (rv * maxT + bv);
+          rec.baseDate = today;
+          rec.baseAckKm = sameDayKm;
+        }
+      }
+      const idx = state.settings.maintenanceItems.findIndex(x => x.id === id);
+      if (idx >= 0) state.settings.maintenanceItems[idx] = rec;
+      else state.settings.maintenanceItems.push(rec);
+      saveState();
+      document.getElementById('maintEditModal').style.display = 'none';
+      renderSettingsMaintList();
+      renderHomeView();
+      showToast(idx >= 0 ? `แก้ไข "${name}" แล้ว` : `เพิ่มรายการ "${name}" แล้ว`);
+    });
+    const btnHomeQuickMonth = document.getElementById('btnHomeQuickMonth');
+    if (btnHomeQuickMonth) btnHomeQuickMonth.addEventListener('click', () => { state.summaryPeriod = 'month'; switchTab('summary'); });
+    const homeKpiHr = document.getElementById('homeKpiHr');
+    if (homeKpiHr) homeKpiHr.addEventListener('click', () => { state.summaryPeriod = 'month'; switchTab('summary'); });
+    const homeKpiKm = document.getElementById('homeKpiKm');
+    if (homeKpiKm) homeKpiKm.addEventListener('click', () => { state.summaryPeriod = 'month'; switchTab('summary'); });
+    const homeKpiDays = document.getElementById('homeKpiDays');
+    if (homeKpiDays) homeKpiDays.addEventListener('click', () => { state.summaryPeriod = 'month'; switchTab('summary'); });
+    const homeKpiOil = document.getElementById('homeKpiOil');
+    if (homeKpiOil) homeKpiOil.addEventListener('click', () => {
+      renderMaintListModal();
+      document.getElementById('maintListModal').style.display = 'flex';
+    });
+    const btnHomeViewAllHist = document.getElementById('btnHomeViewAllHist');
+    if (btnHomeViewAllHist) btnHomeViewAllHist.addEventListener('click', () => switchTab('history'));
     const btnResetOilToday = document.getElementById('btnResetOilToday');
     if (btnResetOilToday) {
       btnResetOilToday.addEventListener('click', () => {
@@ -8871,6 +10865,8 @@
         targetNetPerHour: Number(targetHrRaw),
         targetPassPct: Number(targetPassRaw),
         incentiveWhtRate: Number(whtRaw),
+        commuteDeductHours: Math.max(0, num((document.getElementById('setCommuteDeduct') || {}).value) || 0),
+        commuteDeductKm: Math.max(0, num((document.getElementById('setCommuteDeductKm') || {}).value) || 0),
         fuelMode: document.getElementById('setFuelMode').value,
         kmPerLiter: Number(kmPerLRaw),
         fuelPrice: Number(fuelPriceRaw),
@@ -9018,7 +11014,130 @@
     }
   }
 
+  const THEME_COLOR_PRESETS = [
+    { hex: '#06C755', name: 'เขียว' },
+    { hex: '#14B8A6', name: 'มิ้นต์' },
+    { hex: '#0EA5E9', name: 'ฟ้าน้ำทะเล' },
+    { hex: '#2563EB', name: 'น้ำเงิน' },
+    { hex: '#8B5CF6', name: 'ม่วง' },
+    { hex: '#EC4899', name: 'ชมพู' },
+    { hex: '#EF4444', name: 'แดง' },
+    { hex: '#F97316', name: 'ส้ม' },
+    { hex: '#F59E0B', name: 'ทอง' },
+    { hex: '#475569', name: 'เทาเข้ม' }
+  ];
+
+  function normalizeHexColor(c) {
+    const s = String(c || '').trim();
+    return /^#[0-9a-fA-F]{6}$/.test(s) ? s.toUpperCase() : '#06C755';
+  }
+
+  function hexToRgbTuple(hex) {
+    const h = normalizeHexColor(hex).slice(1);
+    return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+  }
+
+  function darkenHex(hex, factor = 0.80) {
+    const [r, g, b] = hexToRgbTuple(hex);
+    const toHex = n => Math.max(0, Math.min(255, Math.round(n * factor))).toString(16).padStart(2, '0');
+    return `#${toHex(r)}${toHex(g)}${toHex(b)}`.toUpperCase();
+  }
+
+  function rgbToHsl(r, g, b) {
+    r /= 255; g /= 255; b /= 255;
+    const max = Math.max(r, g, b), min = Math.min(r, g, b);
+    let h = 0, s = 0;
+    const l = (max + min) / 2;
+    if (max !== min) {
+      const d = max - min;
+      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+      switch (max) {
+        case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+        case g: h = (b - r) / d + 2; break;
+        case b: h = (r - g) / d + 4; break;
+      }
+      h /= 6;
+    }
+    return [h * 360, s, l];
+  }
+
+  function computeLogoFilter(hex) {
+    const col = normalizeHexColor(hex);
+    if (col === '#06C755') return 'none';
+    const [r, g, b] = hexToRgbTuple(col);
+    const [h, s, l] = rgbToHsl(r, g, b);
+    if (s < 0.22) {
+      return 'grayscale(0.88) brightness(0.92) contrast(1.08)';
+    }
+    const baseHue = 145;
+    let delta = Math.round(h - baseHue);
+    if (delta > 180) delta -= 360;
+    if (delta < -180) delta += 360;
+    const sat = Math.max(0.75, Math.min(1.45, +(s / 0.85).toFixed(2)));
+    const bri = Math.max(0.86, Math.min(1.16, +(l / 0.48).toFixed(2)));
+    return `hue-rotate(${delta}deg) saturate(${sat}) brightness(${bri})`;
+  }
+
+  function applyAccentColorUI(hex) {
+    const col = normalizeHexColor(hex);
+    const darkCol = darkenHex(col, 0.80);
+    const [r, g, b] = hexToRgbTuple(col);
+    const rootStyle = document.documentElement.style;
+    rootStyle.setProperty('--primary', col);
+    rootStyle.setProperty('--primary-dark', darkCol);
+    rootStyle.setProperty('--primary-rgb', `${r}, ${g}, ${b}`);
+    rootStyle.setProperty('--logo-filter', computeLogoFilter(col));
+    const picker = document.getElementById('setThemeColorPicker');
+    if (picker && picker.value.toUpperCase() !== col) picker.value = col;
+    const chip = document.getElementById('themeColorActiveChip');
+    if (chip) {
+      const preset = THEME_COLOR_PRESETS.find(p => p.hex === col);
+      chip.textContent = preset ? preset.name : col;
+      chip.style.background = `rgba(${r}, ${g}, ${b}, 0.14)`;
+      chip.style.color = col;
+      chip.style.borderColor = `rgba(${r}, ${g}, ${b}, 0.35)`;
+    }
+    const palDot = document.getElementById('themePaletteDot');
+    if (palDot) palDot.style.background = col;
+    const hexLbl = document.getElementById('themeColorHexLabel');
+    if (hexLbl) hexLbl.textContent = `สีปัจจุบัน: ${col}`;
+    const grid = document.getElementById('themeSwatchGrid');
+    if (grid) {
+      grid.querySelectorAll('.theme-swatch-btn').forEach(btn => {
+        const isAct = (btn.dataset.hex || '').toUpperCase() === col;
+        btn.classList.toggle('active', isAct);
+        const dot = btn.querySelector('.theme-swatch-dot');
+        if (dot) dot.textContent = isAct ? '✓' : '';
+      });
+    }
+  }
+
+  function renderThemeSwatchGrid() {
+    const grid = document.getElementById('themeSwatchGrid');
+    if (!grid) return;
+    const cur = normalizeHexColor(state.settings.themeColor);
+    grid.innerHTML = THEME_COLOR_PRESETS.map(p => {
+      const act = p.hex === cur;
+      return `<button type="button" class="theme-swatch-btn${act ? ' active' : ''}" data-hex="${p.hex}" aria-label="ใช้สี${p.name}">
+        <span class="theme-swatch-dot" style="background:${p.hex};">${act ? '✓' : ''}</span>
+        <span>${p.name}</span>
+      </button>`;
+    }).join('');
+    grid.querySelectorAll('.theme-swatch-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const hx = normalizeHexColor(btn.dataset.hex);
+        state.settings.themeColor = hx;
+        applyAccentColorUI(hx);
+        saveData();
+        const preset = THEME_COLOR_PRESETS.find(p => p.hex === hx);
+        showToast(`เปลี่ยนสีธีมเป็น "${preset ? preset.name : hx}" แล้ว`);
+      });
+    });
+  }
+
   function applyThemeUI() {
+    applyAccentColorUI(state.settings.themeColor);
+    renderThemeSwatchGrid();
     const isDark = !!state.settings.darkMode;
     document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
     const btn = document.getElementById('themeToggleBtn');
@@ -9064,12 +11183,11 @@
       wBtn.style.borderColor = isDark ? '#334155' : '#E2E8F0';
       wBtn.style.color = isDark ? '#F8FAFC' : '#0F172A';
     }
-    const topEx = document.getElementById('topbarExitBtn');
-    if (topEx) {
-      topEx.style.backgroundColor = isDark ? 'rgba(127, 29, 29, 0.38)' : '#FEF2F2';
-      topEx.style.borderColor = isDark ? 'rgba(248, 113, 113, 0.35)' : 'rgba(220, 38, 38, 0.28)';
-      topEx.style.color = isDark ? '#F87171' : '#DC2626';
-      void topEx.offsetHeight;
+    const topPal = document.getElementById('themeColorTopBtn');
+    if (topPal) {
+      topPal.style.backgroundColor = isDark ? 'rgba(30, 41, 59, 0.85)' : '#FFFFFF';
+      topPal.style.borderColor = isDark ? '#334155' : '#E5EAF0';
+      void topPal.offsetHeight;
     }
     if (cPill) {
       cPill.style.backgroundColor = isDark ? '#1E293B' : '#F8FAFC';
@@ -9319,6 +11437,7 @@
       if (text) text.textContent = `ซิงค์ล่าสุด: ${lastStr}`;
       if (sub) sub.innerHTML = '<span class="cloud-dot ok"></span>ซิงค์ Google Sheet แล้ว';
     } else if (cloudState.status === 'needs_token') {
+      if (cloudState.pendingPush && !cloudState.statusMsg) cloudState.statusMsg = 'มีรายการบันทึกในเครื่องรอซิงค์ • แตะเชื่อม Google ใหม่'; 
       if (badge) { badge.textContent = 'รอเชื่อมต่อใหม่'; badge.className = 'chip warn'; }
       if (dot) dot.className = 'cloud-dot warn';
       if (text) text.textContent = cloudState.statusMsg || `แตะ "ซิงค์เดี๋ยวนี้" เพื่อเชื่อมต่อใหม่ (ล่าสุด: ${lastStr})`;
@@ -9461,6 +11580,98 @@
     return rows.length ? rows : [['{}']];
   }
 
+  function entryStamp(e) {
+    return String((e && (e.updatedAt || e.createdAt || e.date)) || '');
+  }
+
+  function mergeCloudPayloadSafe(parsed) {
+    const localEntries = ensureEntriesPrimaryKeys(state.entries || []);
+    const remoteEntries = Array.isArray(parsed.entries) ? ensureEntriesPrimaryKeys(parsed.entries) : [];
+    const localDel = Array.isArray(state.deletedEntries) ? state.deletedEntries : [];
+    const remoteDel = Array.isArray(parsed.deletedEntries) ? parsed.deletedEntries : [];
+
+    // Union deleted entries by id so deletions propagate without resurrecting
+    const delMap = new Map();
+    remoteDel.forEach(d => { if (d && d.id) delMap.set(d.id, d); });
+    localDel.forEach(d => {
+      if (!d || !d.id) return;
+      const prev = delMap.get(d.id);
+      if (!prev || String(d.deletedAt || '') >= String(prev.deletedAt || '')) delMap.set(d.id, d);
+    });
+    const mergedDeleted = Array.from(delMap.values());
+    const localDelIds = new Set(localDel.map(d => d && d.id).filter(Boolean));
+    const remoteDelIds = new Set(remoteDel.map(d => d && d.id).filter(Boolean));
+
+    const map = new Map();
+    let localAdded = 0;
+    let localUpdated = 0;
+
+    // Seed with remote entries (unless deleted locally)
+    remoteEntries.forEach(re => {
+      if (!re || !re.id) return;
+      if (localDelIds.has(re.id)) return;
+      map.set(re.id, re);
+    });
+
+    // Merge local entries: never drop unsynced local entries!
+    localEntries.forEach(le => {
+      if (!le || !le.id) return;
+      const re = map.get(le.id);
+      if (!re) {
+        // Keep local entry unless explicitly deleted on remote AND not marked pendingPush
+        if (!remoteDelIds.has(le.id) || cloudState.pendingPush) {
+          map.set(le.id, le);
+          localAdded++;
+        }
+      } else {
+        const lTs = entryStamp(le);
+        const rTs = entryStamp(re);
+        if (cloudState.pendingPush && lTs >= rTs) {
+          if (JSON.stringify(le) !== JSON.stringify(re)) {
+            map.set(le.id, le);
+            localUpdated++;
+          }
+        } else if (lTs > rTs) {
+          map.set(le.id, le);
+          localUpdated++;
+        }
+      }
+    });
+
+    const mergedEntries = Array.from(map.values()).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+    // Union auditLog safely
+    const localAudit = Array.isArray(state.auditLog) ? state.auditLog : [];
+    const remoteAudit = Array.isArray(parsed.auditLog) ? parsed.auditLog : [];
+    const auditMap = new Map();
+    remoteAudit.concat(localAudit).forEach(a => {
+      if (!a) return;
+      const k = a.id || `${a.at || ''}|${a.action || ''}|${a.summary || ''}`;
+      if (!auditMap.has(k)) auditMap.set(k, a);
+    });
+    const mergedAudit = Array.from(auditMap.values()).sort((a, b) => String(b.at || '').localeCompare(String(a.at || ''))).slice(0, 200);
+
+    // Settings: keep local if pendingPush and newer/equal, otherwise prefer newer settingsUpdatedAt
+    const lSetAt = String(state.settingsUpdatedAt || '');
+    const rSetAt = String(parsed.settingsUpdatedAt || '');
+    const keepLocalSettings = cloudState.pendingPush && (!rSetAt || lSetAt >= rSetAt);
+    const mergedSettings = keepLocalSettings
+      ? Object.assign({}, DEFAULT_SETTINGS, state.settings || {})
+      : Object.assign({}, DEFAULT_SETTINGS, parsed.settings || state.settings || {});
+    const mergedSettingsAt = keepLocalSettings ? (state.settingsUpdatedAt || rSetAt) : (parsed.settingsUpdatedAt !== undefined ? parsed.settingsUpdatedAt : state.settingsUpdatedAt);
+
+    return {
+      entries: mergedEntries,
+      deletedEntries: mergedDeleted,
+      auditLog: mergedAudit,
+      settings: mergedSettings,
+      settingsUpdatedAt: mergedSettingsAt,
+      settingsHistory: Array.isArray(parsed.settingsHistory) && !keepLocalSettings ? parsed.settingsHistory : (state.settingsHistory || []),
+      localChangesCount: localAdded + localUpdated + (localDel.length > remoteDel.length ? 1 : 0),
+      localAdded
+    };
+  }
+
   async function pushToCloud(silent) {
     if (!cloudAccessToken || !cloudState.spreadsheetId) return;
     if (cloudSyncInFlight) return;
@@ -9500,6 +11711,7 @@
       cloudState.lastSyncAt = new Date().toISOString();
       cloudState.status = 'synced';
       cloudState.statusMsg = '';
+      cloudState.pendingPush = false;
       saveCloudMeta();
       renderCloudUI();
       if (!silent) showToast('ซิงค์ขึ้น Google Sheet สำเร็จแล้ว');
@@ -9528,21 +11740,30 @@
       const joined = rows.map(r => (r && r[0]) ? r[0] : '').join('');
       if (!joined || joined === '{}') return false;
       const parsed = JSON.parse(joined);
-      if (parsed.settings) state.settings = Object.assign({}, DEFAULT_SETTINGS, parsed.settings);
-      if (parsed.settingsUpdatedAt !== undefined) state.settingsUpdatedAt = parsed.settingsUpdatedAt;
-      if (Array.isArray(parsed.settingsHistory)) state.settingsHistory = parsed.settingsHistory;
-      if (Array.isArray(parsed.entries)) state.entries = ensureEntriesPrimaryKeys(parsed.entries);
-      if (Array.isArray(parsed.deletedEntries)) state.deletedEntries = parsed.deletedEntries;
-      if (Array.isArray(parsed.auditLog)) state.auditLog = parsed.auditLog;
+      const merged = mergeCloudPayloadSafe(parsed);
+      state.settings = merged.settings;
+      state.settingsUpdatedAt = merged.settingsUpdatedAt;
+      state.settingsHistory = merged.settingsHistory;
+      state.entries = merged.entries;
+      state.deletedEntries = merged.deletedEntries;
+      state.auditLog = merged.auditLog;
 
       suppressCloudSync = true;
       saveState();
       suppressCloudSync = false;
 
-      cloudState.lastSyncAt = new Date().toISOString();
-      cloudState.status = 'synced';
-      cloudState.statusMsg = '';
-      saveCloudMeta();
+      const hadLocalUnsynced = merged.localChangesCount > 0 || !!cloudState.pendingPush;
+      if (hadLocalUnsynced) {
+        cloudState.pendingPush = true;
+        saveCloudMeta();
+        await pushToCloud(true);
+      } else {
+        cloudState.lastSyncAt = new Date().toISOString();
+        cloudState.status = 'synced';
+        cloudState.statusMsg = '';
+        cloudState.pendingPush = false;
+        saveCloudMeta();
+      }
       applyThemeUI();
       renderLogView();
       renderSettingsView();
@@ -9563,7 +11784,19 @@
   }
 
   function scheduleCloudSync() {
-    if (!cloudAccessToken || !cloudState.spreadsheetId) return;
+    if (cloudState && cloudState.email) {
+      cloudState.pendingPush = true;
+      saveCloudMeta();
+    }
+    if (!cloudAccessToken || !cloudState.spreadsheetId) {
+      if (cloudState && cloudState.email && cloudState.status !== 'needs_token') {
+        cloudState.status = 'needs_token';
+        cloudState.statusMsg = 'บันทึกในเครื่องแล้ว • รอล็อกอินใหม่เพื่อซิงค์ขึ้น Sheet';
+        saveCloudMeta();
+        renderCloudUI();
+      }
+      return;
+    }
     if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
     cloudSyncTimer = setTimeout(() => {
       pushToCloud(true);
@@ -9661,7 +11894,7 @@
           }
           await pushToCloud(true);
         }
-        showToast(`เชื่อมต่อ ${cloudState.email} แล้ว (${state.entries.length} รายการ)`);
+        showToast(`เชื่อมต่อ ${cloudState.email} แล้ว • รวมข้อมูลครบ ${state.entries.length} รายการ`);
       } else {
         sheetId = await createDbSpreadsheet();
         cloudState.spreadsheetId = sheetId;
@@ -9770,7 +12003,7 @@
       }
       setAppMode('local');
       hideWelcomeOverlay();
-      switchTab('log');
+      switchTab('home');
       showToast('เริ่มใช้งานในเครื่อง (ออฟไลน์) แล้ว');
     });
 
@@ -9938,12 +12171,10 @@
     };
     const exitBtn = document.getElementById('btnExitClearCache');
     if (exitBtn) exitBtn.addEventListener('click', runExitClearCache);
-    const topExitBtn = document.getElementById('topbarExitBtn');
-    if (topExitBtn) topExitBtn.addEventListener('click', runExitClearCache);
   }
 
   // Draggable iOS Liquid Glass Bottom Nav Lens
-  const NAV_ORDER = ['log', 'summary', 'history', 'settings'];
+  const NAV_ORDER = ['home', 'log', 'summary', 'history', 'settings'];
   function positionNavThumb(tab, customX, isDragging) {
     const inner = document.getElementById('bottomNavInner');
     const thumb = document.getElementById('navGlassThumb');
@@ -10044,9 +12275,12 @@
   updateLiveClock();
   if (liveClockTimer) clearInterval(liveClockTimer);
   liveClockTimer = setInterval(updateLiveClock, 1000);
+  ensureMaintenanceMigrated();
   bindEvents();
   renderLogView();
+  switchTab('home');
 })();
 </script>
+
 </body>
 </html>
