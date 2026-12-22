@@ -3235,6 +3235,43 @@
     height: 18px;
     border-radius: 5px;
   }
+  .veh-logo-badge.veh-sym-badge {
+    background: var(--surface-alt, #F1F5F9);
+    border: 1px solid var(--border, #E2E8F0);
+    box-shadow: none;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Helvetica Neue", Arial, sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .veh-logo-badge.veh-sym-badge.sm {
+    font-size: 9.5px;
+    border-radius: 5px;
+  }
+  [data-theme="dark"] .veh-logo-badge.veh-sym-badge {
+    background: rgba(255,255,255,0.06);
+    border-color: rgba(255,255,255,0.12);
+  }
+  .plat-ico.plat-sym-ico {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Helvetica Neue", Arial, sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    border: 1px solid rgba(255,255,255,0.22);
+    box-shadow: none;
+  }
+  .plat-mini-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: currentColor;
+    opacity: 0.78;
+    display: inline-block;
+    margin-right: 5px;
+    flex-shrink: 0;
+    vertical-align: middle;
+  }
   .veh-brand-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -4963,6 +5000,17 @@
 
       <div class="switch-row">
         <div>
+          <div style="font-weight:700; font-size:14px;">แสดงโลโก้ยี่ห้อรถและค่ายที่ขับ</div>
+          <div style="font-size:12px; color:var(--text-muted);" id="showLogosSubtext">ปิดอยู่ — ใช้สัญลักษณ์ตัวอักษรแบบมินิมอลแทน</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="setShowLogos">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="switch-row">
+        <div>
           <div style="font-weight:700; font-size:14px;">โหมดกลางคืน (Dark Mode)</div>
           <div style="font-size:12px; color:var(--text-muted);">ถนอมสายตาเวลาวิ่งงานกะดึก</div>
         </div>
@@ -5049,7 +5097,7 @@
     <section class="card" id="appVersionCard">
       <div class="card-head">
         <h2 class="card-title">เวอร์ชันแอป & อัปเดต</h2>
-        <span class="chip ok" id="appVersionChip">v1.10</span>
+        <span class="chip ok" id="appVersionChip">v1.11</span>
       </div>
       <p style="font-size:12px; color:var(--text-muted); margin:0 0 10px; line-height:1.45;">
         หากอัปโหลด <code>index.html</code> ตัวใหม่แล้วหน้าจอบน iPhone ยังไม่เปลี่ยน กดปุ่มด้านล่างเพื่อดึงไฟล์ล่าสุดทันที (หากปิดแล้วเปิดใหม่ยังเด้งกลับเวอร์ชันเดิม ให้ลบไอคอนแล้วเพิ่มใหม่ หรือล้างข้อมูลเว็บไซต์เฉพาะโดเมนนี้ในตั้งค่า Safari)
@@ -5284,6 +5332,7 @@
     vehiclePlate: '',
     monthlyTargetNet: 15000,
     iconStyle: 'emoji',
+    showBrandPlatformLogos: false,
     commuteDeductHours: 0,
     commuteDeductKm: 0,
     maintenanceItems: [],
@@ -5471,11 +5520,39 @@
 
 
   // Inline brand vector badge icons (100% offline-safe, no external requests)
+  function useBrandPlatformLogos() {
+    return Boolean(state && state.settings && state.settings.showBrandPlatformLogos === true);
+  }
+
   function getPlatformIconSvg(platId, size, isMini) {
     const p = getPlatformById(platId);
     const sz = size || 20;
     const cls = isMini ? 'plat-mini-ico' : 'plat-ico';
     const id = String(platId || 'custom').toLowerCase();
+    if (!useBrandPlatformLogos()) {
+      if (isMini) {
+        return `<span class="plat-mini-dot" aria-hidden="true"></span>`;
+      }
+      const monoMap = {
+        lineman: 'LM',
+        grab: 'GR',
+        shopeefood: 'SF',
+        lalamove: 'LL',
+        robinhood: 'RH',
+        skootar: 'SK',
+        deliveree: 'DL',
+        bolt: 'BT',
+        indrive: 'iD',
+        maxim: 'MX',
+        tada: 'TD',
+        '7delivery': '7D',
+        yindii: 'YD',
+        foodpanda: 'FP'
+      };
+      const mono = monoMap[id] || String(p.name || '•').trim().slice(0, 1).toUpperCase();
+      const fs = Math.max(8, Math.round(sz * (mono.length > 1 ? 0.42 : 0.5)));
+      return `<span class="${cls} plat-sym-ico" style="width:${sz}px;height:${sz}px;background:${esc(p.color || '#64748B')};color:${esc(p.text || '#FFFFFF')};font-size:${fs}px;" aria-hidden="true">${esc(mono)}</span>`;
+    }
     const icons = {
       lineman: `<svg viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#06C755"/><rect x="1" y="1" width="22" height="22" rx="5.2" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="0.9"/><path d="M12 4.3c-4.3 0-7.7 2.8-7.7 6.2 0 3 2.7 5.5 6.2 6.1l-.4 2.7 3.4-2.5c3.6-.3 6.2-3 6.2-6.3 0-3.4-3.4-6.2-7.7-6.2z" fill="#FFFFFF"/><text x="12" y="12.5" text-anchor="middle" font-size="6.1" font-weight="900" font-family="Arial,sans-serif" letter-spacing="-0.2" fill="#06C755">LM</text><path d="M7.5 14.3h9" stroke="#06C755" stroke-width="0.9" stroke-linecap="round" opacity="0.35"/></svg>`,
       grab: `<svg viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#00B14F"/><rect x="1" y="1" width="22" height="22" rx="5.2" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.9"/><path d="M15.8 8.3A5.8 5.8 0 1 0 17.5 13h-5.2" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.2 9.8A3.7 3.7 0 1 0 15.2 13" fill="none" stroke="#D1FAE5" stroke-width="1.2" stroke-linecap="round"/></svg>`,
@@ -6092,6 +6169,41 @@
     const cls = isSmall ? 'veh-logo-badge sm' : 'veh-logo-badge';
     const sz = isSmall ? 18 : 30;
     const id = b.id;
+    if (!useBrandPlatformLogos()) {
+      const isDark = Boolean(state && state.settings && state.settings.darkMode);
+      const accentRaw = String(b.bg || '#64748B');
+      const lightFallback = ['#0F172A', '#111827', '#1E293B', '#000000', '#141414', '#18181B'];
+      const textCol = (isDark && lightFallback.includes(accentRaw.toUpperCase())) ? '#E2E8F0' : accentRaw;
+      const tintBg = isDark
+        ? `background:color-mix(in srgb, ${accentRaw} 18%, rgba(255,255,255,0.05));border-color:color-mix(in srgb, ${accentRaw} 34%, rgba(255,255,255,0.12));`
+        : `background:color-mix(in srgb, ${accentRaw} 10%, #FFFFFF);border-color:color-mix(in srgb, ${accentRaw} 24%, #E2E8F0);`;
+      if (id === 'other') {
+        const dotSz = isSmall ? 10 : 14;
+        return `<span class="${cls} veh-sym-badge" style="color:var(--text-muted);" aria-hidden="true"><svg width="${dotSz}" height="${dotSz}" viewBox="0 0 16 16" fill="currentColor"><circle cx="4.5" cy="4.5" r="1.7"/><circle cx="11.5" cy="4.5" r="1.7"/><circle cx="4.5" cy="11.5" r="1.7"/><circle cx="11.5" cy="11.5" r="1.7"/></svg></span>`;
+      }
+      const brandMonoMap = {
+        honda: 'H',
+        yamaha: 'Y',
+        gpx: 'GP',
+        zontes: 'Z',
+        vespa: 'V',
+        lambretta: 'L',
+        suzuki: 'S',
+        kawasaki: 'K',
+        ducati: 'D',
+        bmw: 'B',
+        triumph: 'T',
+        harley: 'HD',
+        royalenfield: 'RE',
+        benelli: 'BN',
+        qjmotor: 'QJ',
+        aprilia: 'AP',
+        ktm: 'KT'
+      };
+      const mono = brandMonoMap[id] || String(b.name || '?').replace(/\s*\(EV\)/i, '').trim().slice(0, 1).toUpperCase();
+      const fs = isSmall ? (mono.length > 1 ? '8px' : '9.5px') : (mono.length > 1 ? '11px' : '13.5px');
+      return `<span class="${cls} veh-sym-badge" style="${tintBg}color:${textCol};font-size:${fs};" aria-hidden="true">${esc(mono)}</span>`;
+    }
     let bgStyle = `background:${b.bg};`;
     let inner = '';
 
@@ -10986,9 +11098,24 @@
       saveState();
     });
 
+    document.getElementById('setShowLogos')?.addEventListener('change', e => {
+      state.settings.showBrandPlatformLogos = e.target.checked;
+      applyThemeUI();
+      renderVehicleBrandGrid();
+      renderLogVehicleBar();
+      renderPlatformSelector();
+      if (typeof renderHistory === 'function') renderHistory();
+      saveState();
+    });
+
     document.getElementById('setDarkMode').addEventListener('change', e => {
       state.settings.darkMode = e.target.checked;
       applyThemeUI();
+      if (!useBrandPlatformLogos()) {
+        renderVehicleBrandGrid();
+        renderLogVehicleBar();
+        if (typeof renderHistory === 'function') renderHistory();
+      }
       saveState();
     });
 
@@ -11710,6 +11837,7 @@
         fuelPrice: Number(fuelPriceRaw),
         monthlyTargetNet: Math.max(0, num((document.getElementById('setMonthlyTarget') || {}).value)),
         iconStyle: 'emoji',
+        showBrandPlatformLogos: Boolean((document.getElementById('setShowLogos') || {}).checked),
         darkMode: document.getElementById('setDarkMode').checked
       };
       const fieldMeta = [
@@ -11729,6 +11857,7 @@
         ['fuelMode', 'วิธีคำนวณค่าน้ำมัน', v => v === 'auto' ? 'ประมาณจากระยะทาง' : 'กรอกจริงในวันนั้น'],
         ['kmPerLiter', 'อัตราสิ้นเปลือง (กม./ลิตร)', v => v],
         ['fuelPrice', 'ราคาน้ำมันอ้างอิง (บาท/ลิตร)', v => v],
+        ['showBrandPlatformLogos', 'แสดงโลโก้ยี่ห้อรถและค่ายที่ขับ', v => v ? 'เปิด' : 'ปิด'],
         ['darkMode', 'โหมดกลางคืน (Dark Mode)', v => v ? 'เปิด' : 'ปิด']
       ];
       const changes = [];
@@ -12125,6 +12254,13 @@
     }
     const sw = document.getElementById('setDarkMode');
     if (sw) sw.checked = isDark;
+    const logoSw = document.getElementById('setShowLogos');
+    const logoSub = document.getElementById('showLogosSubtext');
+    const showLogos = useBrandPlatformLogos();
+    if (logoSw) logoSw.checked = showLogos;
+    if (logoSub) logoSub.textContent = showLogos
+      ? 'เปิดอยู่ — แสดงโลโก้กราฟิกเต็มรูปแบบ'
+      : 'ปิดอยู่ — ใช้สัญลักษณ์ตัวอักษรแบบมินิมอลแทน';
     const bgCol = isDark ? '#0B1220' : '#FFFFFF';
     const pageBg = isDark ? '#0B1220' : '#F4F6F9';
     document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
@@ -13107,7 +13243,7 @@
     });
   }
 
-  const APP_VERSION = 'v1.10';
+  const APP_VERSION = 'v1.11';
   function bindForceReloadBtn() {
     const chip = document.getElementById('appVersionChip');
     if (chip) chip.textContent = APP_VERSION;
