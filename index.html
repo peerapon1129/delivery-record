@@ -3875,7 +3875,7 @@
     <section class="home-hero-card" id="homeHeroCard">
       <div class="home-hero-top" id="homeTodayTap" style="cursor:pointer;">
         <div>
-          <div class="home-hero-lbl" id="homeTodayLbl">รายได้หลังหักต้นทุนเดือนนี้</div>
+          <div class="home-hero-lbl" id="homeTodayLbl">รายได้หลังหักรายจ่ายเดือนนี้</div>
           <div class="home-hero-val" id="homeTodayVal">฿0</div>
           <div class="home-hero-meta" id="homeTodayMeta">ยังไม่มีบันทึกงานเดือนนี้ • แตะเพื่อเริ่มบันทึก</div>
         </div>
@@ -3987,13 +3987,13 @@
         </div>
         <div class="verdict-net">
           <div class="amt" id="lvNet">฿0.00</div>
-          <div class="lbl">รายได้หลังหักต้นทุน</div>
+          <div class="lbl">รายได้หลังหักรายจ่าย</div>
         </div>
       </div>
       <div class="verdict-metrics">
         <div class="vm-item"><div class="v" id="lvGross">฿0</div><div class="k">รายได้รวม</div></div>
         <div class="vm-item"><div class="v" id="lvCost">฿0</div><div class="k">ต้นทุนรวม</div></div>
-        <div class="vm-item"><div class="v" id="lvPerKm">฿0.00</div><div class="k">รายได้/กม. (หักต้นทุน)</div></div>
+        <div class="vm-item"><div class="v" id="lvPerKm">฿0.00</div><div class="k">รายได้/กม. (หักรายจ่าย)</div></div>
         <div class="vm-item"><div class="v" id="lvPerHr">฿0</div><div class="k">รายได้/ชม. <span id="lvJphTag" style="opacity:.85;"></span></div></div>
       </div>
       <div id="lvIncentiveBar" style="display:none; margin-top:8px; padding-top:7px; border-top:1px dashed rgba(255,255,255,0.28); font-size:11.5px; opacity:0.95;"></div>
@@ -4293,14 +4293,14 @@
         </div>
         <div class="verdict-net">
           <div class="amt" id="sumNet">฿0</div>
-          <div class="lbl">รายได้รวมหลังหักต้นทุน</div>
+          <div class="lbl">รายได้รวมหลังหักรายจ่าย</div>
         </div>
       </div>
       <div class="verdict-metrics">
         <div class="vm-item"><div class="v" id="sumGrossPerKm">฿0.00</div><div class="k">รายได้/กม.</div></div>
         <div class="vm-item"><div class="v" id="sumCostPerKm">฿0.00</div><div class="k">ต้นทุน/กม.</div></div>
-        <div class="vm-item"><div class="v" id="sumNetPerKm">฿0.00</div><div class="k">รายได้/กม. (หักต้นทุน)</div></div>
-        <div class="vm-item"><div class="v" id="sumNetPerHr">฿0</div><div class="k">รายได้/ชม. (หักต้นทุน)</div></div>
+        <div class="vm-item"><div class="v" id="sumNetPerKm">฿0.00</div><div class="k" id="sumNetPerKmLbl">รายได้/กม. (หักรายจ่าย)</div></div>
+        <div class="vm-item"><div class="v" id="sumNetPerHr">฿0</div><div class="k" id="sumNetPerHrLbl">รายได้/ชม. (หักรายจ่าย)</div></div>
       </div>
       <div id="sumSubStatus" class="sum-sub-status" style="display:none;"></div>
     </section>
@@ -4308,7 +4308,7 @@
     <!-- Monthly Goal Progress -->
     <section class="card" id="sumMonthlyGoalCard" style="display:none;">
       <div class="card-head">
-        <h2 class="card-title">เป้ารายได้หลังหักต้นทุนประจำเดือน</h2>
+        <h2 class="card-title" id="sumGoalTitle">เป้ารายได้หลังหักรายจ่ายประจำเดือน</h2>
         <span class="chip ok" id="sumGoalPctChip">0%</span>
       </div>
       <div style="display:flex; justify-content:space-between; align-items:baseline; gap:8px;">
@@ -4325,12 +4325,12 @@
     <div class="dash-rings">
       <div class="ring-card">
         <div id="sumRingKm"></div>
-        <div class="ring-title">รายได้/กม. (หักต้นทุน)</div>
+        <div class="ring-title" id="sumRingKmTitle">รายได้/กม. (หักรายจ่าย)</div>
         <div class="ring-sub" id="sumRingKmSub">เป้า ฿0/กม.</div>
       </div>
       <div class="ring-card">
         <div id="sumRingHr"></div>
-        <div class="ring-title">รายได้/ชม. (หักต้นทุน)</div>
+        <div class="ring-title" id="sumRingHrTitle">รายได้/ชม. (หักรายจ่าย)</div>
         <div class="ring-sub" id="sumRingHrSub">เป้า ฿0/ชม.</div>
       </div>
     </div>
@@ -4341,7 +4341,7 @@
       <div class="kpi-box"><div class="k">ระยะทางรวม</div><div class="v" id="kpiDist">0 กม.</div><div class="sub" id="kpiAvgDist">เฉลี่ย 0 กม./วัน</div></div>
       <div class="kpi-box"><div class="k">เวลาทำงานรวม</div><div class="v" id="kpiHours">0 ชม.</div><div class="sub" id="kpiGrossHr">รายได้ ฿0/ชม.</div></div>
       <div class="kpi-box"><div class="k">เฉลี่ยรายได้/ออเดอร์</div><div class="v" id="kpiAvgOrder" style="color:var(--ok);">฿0.00</div><div class="sub" id="kpiAvgOrderSub">0 ออเดอร์รวม</div></div>
-      <div class="kpi-box"><div class="k">เฉลี่ย/ออเดอร์ (หักต้นทุน)</div><div class="v" id="kpiNetOrder">฿0.00</div><div class="sub" id="kpiBaseOrderSub">เฉพาะค่าออเดอร์ ฿0/ออเดอร์</div></div>
+      <div class="kpi-box"><div class="k">เฉลี่ย/ออเดอร์ (หักรายจ่าย)</div><div class="v" id="kpiNetOrder">฿0.00</div><div class="sub" id="kpiBaseOrderSub">เฉพาะค่าออเดอร์ ฿0/ออเดอร์</div></div>
       <div class="kpi-box"><div class="k">สัดส่วนต้นทุนรวม</div><div class="v" id="kpiCostRatio">0%</div><div class="sub" id="kpiAvgDaySub">เฉลี่ยต่อวัน ฿0</div></div>
       <div class="kpi-box" id="sumPendingBox" style="cursor:pointer;" role="button" tabindex="0"><div class="k">⏳ Incentive รอเงินเข้า</div><div class="v" id="kpiPendingAmt" style="color:var(--warn);">฿0</div><div class="sub" id="kpiPendingSub">แตะไปดูในประวัติ ›</div></div>
     </div>
@@ -4349,7 +4349,7 @@
     <!-- Chart -->
     <section class="card">
       <div class="card-head">
-        <h2 class="card-title">กราฟรายได้ / ต้นทุนรวม / หลังหักต้นทุน</h2>
+        <h2 class="card-title">กราฟรายได้ / ต้นทุนรวม / หลังหักรายจ่าย</h2>
         <span class="chip" id="chartCountChip">0 วัน</span>
       </div>
       <div class="chart-wrap" id="svgChartBox"></div>
@@ -4363,7 +4363,7 @@
       </div>
       <div class="chart-wrap" id="svgTrendBox"></div>
       <div id="trendLegend" style="display:flex; align-items:center; justify-content:center; gap:16px; font-size:11.5px; color:var(--text-muted); margin-top:6px;">
-        <span style="display:inline-flex; align-items:center; gap:5px;"><span style="width:12px; height:3px; border-radius:2px; background:var(--primary); display:inline-block;"></span>รายได้หลังหักต้นทุน</span>
+        <span style="display:inline-flex; align-items:center; gap:5px;"><span style="width:12px; height:3px; border-radius:2px; background:var(--primary); display:inline-block;"></span>รายได้หลังหักรายจ่าย</span>
         <span style="display:inline-flex; align-items:center; gap:5px;"><span style="width:12px; height:0; border-top:2px dashed #3b82f6; display:inline-block;"></span>รายได้รวม</span>
       </div>
     </section>
@@ -4578,7 +4578,7 @@
         <span class="chip ok" id="monthlyGoalSettingsChip">เปิดอยู่</span>
       </div>
       <div class="field" style="margin-bottom:4px;">
-        <label for="setMonthlyTarget">เป้ารายได้หลังหักต้นทุนต่อเดือน (บาท)</label>
+        <label for="setMonthlyTarget">เป้ารายได้หลังหักรายจ่ายต่อเดือน (บาท)</label>
         <input id="setMonthlyTarget" class="input" type="text" inputmode="decimal" placeholder="เช่น 15,000.00">
       </div>
       <div style="font-size:11.5px; color:var(--text-muted);">ใส่ <code>0</code> หากต้องการปิดแถบความคืบหน้าเป้าหมายในหน้าสรุปผล</div>
@@ -6809,11 +6809,13 @@
       if (targetMonthly > 0) {
         gCard.style.display = 'block';
         const activeMonth = (state.summaryPeriod === 'month' && state.summaryMonth) ? state.summaryMonth : getTodayStr().slice(0, 7);
+        const useGrossGoal = Boolean(state.settings.showGrossMode);
         let monthNet = 0;
         (state.entries || []).forEach(e => {
           if ((e.date || '').slice(0, 7) === activeMonth) {
             if (state.summaryVehicle && getVehicleKeyFromSnap(e.settingsSnapshot) !== state.summaryVehicle) return;
-            monthNet += evaluateEntry(e, state.settings).netProfit;
+            const _evG = evaluateEntry(e, state.settings);
+            monthNet += useGrossGoal ? _evG.grossIncome : _evG.netProfit;
           }
         });
         const pct = Math.max(0, (monthNet / targetMonthly) * 100);
@@ -6855,7 +6857,9 @@
         gChipEl.style.color = (pct >= 75 && pct < 100) ? '#0284C7' : '';
         gEarnedEl.textContent = fmtMoney(monthNet, 2);
         gEarnedEl.style.color = gColor;
-        document.getElementById('sumGoalTargetLbl').textContent = `เป้า ${fmtMoney(targetMonthly, 0)} (${fmtMonthTh(activeMonth)})`;
+        const gTitleEl = document.getElementById('sumGoalTitle');
+        if (gTitleEl) gTitleEl.textContent = useGrossGoal ? 'เป้ารายได้รวมประจำเดือน (ยังไม่หักรายจ่าย)' : 'เป้ารายได้หลังหักรายจ่ายประจำเดือน';
+        document.getElementById('sumGoalTargetLbl').textContent = `เป้า ${fmtMoney(targetMonthly, 0)} (${fmtMonthTh(activeMonth)}${useGrossGoal ? ' • ยังไม่หักรายจ่าย' : ''})`;
         gFillEl.style.width = `${Math.min(100, pct).toFixed(1)}%`;
         gFillEl.style.background = gGrad;
         gCard.style.borderColor = gBorder;
@@ -6927,7 +6931,7 @@
             </div>
             <div class="tb-right">
               <div style="font-weight:800; color:${b.net >= 0 ? 'var(--ok)' : 'var(--danger)'};">${fmtMoney(b.net, 2)}</div>
-              <div class="tb-sub">${fmtMoney(b.rate, 2)}/ชม. (หักต้นทุน)</div>
+              <div class="tb-sub">${fmtMoney(b.rate, 2)}/ชม. (หักรายจ่าย)</div>
             </div>
           </div>
         `).join('');
@@ -8012,7 +8016,15 @@
     const sumMainPerKm = useGrossSum ? grossPerKm : netPerKm;
     const sumMainPerHr = useGrossSum ? grossPerHr : netPerHr;
     const sumMainLblEl = sv.querySelector('.verdict-net .lbl');
-    if (sumMainLblEl) sumMainLblEl.textContent = useGrossSum ? 'รายได้รวม (ยังไม่หักรายจ่าย)' : 'รายได้หลังหักต้นทุน';
+    if (sumMainLblEl) sumMainLblEl.textContent = useGrossSum ? 'รายได้รวม (ยังไม่หักรายจ่าย)' : 'รายได้หลังหักรายจ่าย';
+    const sumNetPerKmLblEl = document.getElementById('sumNetPerKmLbl');
+    const sumNetPerHrLblEl = document.getElementById('sumNetPerHrLbl');
+    const sumRingKmTitleEl = document.getElementById('sumRingKmTitle');
+    const sumRingHrTitleEl = document.getElementById('sumRingHrTitle');
+    if (sumNetPerKmLblEl) sumNetPerKmLblEl.textContent = useGrossSum ? 'รายได้/กม. (ยังไม่หัก)' : 'รายได้/กม. (หักรายจ่าย)';
+    if (sumNetPerHrLblEl) sumNetPerHrLblEl.textContent = useGrossSum ? 'รายได้/ชม. (ยังไม่หัก)' : 'รายได้/ชม. (หักรายจ่าย)';
+    if (sumRingKmTitleEl) sumRingKmTitleEl.textContent = useGrossSum ? 'รายได้/กม. (ยังไม่หักรายจ่าย)' : 'รายได้/กม. (หักรายจ่าย)';
+    if (sumRingHrTitleEl) sumRingHrTitleEl.textContent = useGrossSum ? 'รายได้/ชม. (ยังไม่หักรายจ่าย)' : 'รายได้/ชม. (หักรายจ่าย)';
 
     sv.className = `verdict-card ${vClass}`;
     document.getElementById('sumTitle').textContent = useGrossSum ? `${vTitle} • โหมดยังไม่หักรายจ่าย` : vTitle;
@@ -8211,7 +8223,7 @@
         <div style="display:flex; gap:12px; font-size:11.5px; color:var(--text-muted); margin-bottom:6px; font-weight:600;">
           <span><i style="display:inline-block;width:9px;height:9px;background:#0EA5E9;border-radius:2px;margin-right:4px;"></i>รายได้</span>
           <span><i style="display:inline-block;width:9px;height:9px;background:#F97316;border-radius:2px;margin-right:4px;"></i>ต้นทุนรวม</span>
-          <span><i style="display:inline-block;width:9px;height:9px;background:#06C755;border-radius:2px;margin-right:4px;"></i>หลังหักต้นทุน</span>
+          <span><i style="display:inline-block;width:9px;height:9px;background:#06C755;border-radius:2px;margin-right:4px;"></i>หลังหักรายจ่าย</span>
         </div>
         <svg viewBox="0 0 ${svgW} ${svgH}" width="100%" style="min-width:${Math.min(svgW, 320)}px; height:auto; display:block;">
           <line x1="8" y1="${baseLine}" x2="${svgW - 8}" y2="${baseLine}" stroke="#CBD5E1" stroke-width="1"/>
@@ -8486,7 +8498,7 @@
               ${formatVehicleInlineHtml(e.settingsSnapshot, true)}
             </div>
             <div style="text-align:right; flex-shrink:0;">
-              <div style="font-size:10px; font-weight:600; color:var(--text-muted); margin-bottom:2px;">${useGrossHist ? 'รายได้รวม (ยังไม่หัก)' : 'รายได้หลังหักต้นทุน'}</div>
+              <div style="font-size:10px; font-weight:600; color:var(--text-muted); margin-bottom:2px;">${useGrossHist ? 'รายได้รวม (ยังไม่หัก)' : 'รายได้หลังหักรายจ่าย'}</div>
               <span class="chip ${chipCls}" style="font-size:13px;">${histMainVal >= 0 ? '+' : ''}${fmtMoney(histMainVal, 2)}</span>
               <div><span class="hist-tap-hint">ดูรายละเอียด ›</span></div>
             </div>
@@ -8495,7 +8507,7 @@
             <div><div class="lbl">รายได้</div><div class="val" style="color:var(--ok);">${fmtMoney(ev.grossIncome, 2)}</div></div>
             <div><div class="lbl">ต้นทุนรวม</div><div class="val" style="color:var(--danger);">${fmtMoney(ev.totalAllCost, 2)}</div></div>
             <div><div class="lbl">ระยะทาง</div><div class="val">${ev.distance.toFixed(1)} กม.</div></div>
-            <div><div class="lbl">หักต้นทุน/กม.</div><div class="val">${fmtMoney(ev.netPerKm, 2)}</div></div>
+            <div><div class="lbl">หักรายจ่าย/กม.</div><div class="val">${fmtMoney(ev.netPerKm, 2)}</div></div>
           </div>
           ${(() => {
             const incItems = (e.incomes || []).filter(i => num(i.incentiveGross) > 0);
@@ -8656,7 +8668,7 @@
               </div>`;
             }).join('')}
             <div style="display:flex; justify-content:space-between; gap:8px; font-size:11.8px; border-top:1px dashed rgba(245,158,11,0.35); margin-top:6px; padding-top:6px;">
-              <span style="color:var(--text-muted);">รายได้หลังหักต้นทุน</span>
+              <span style="color:var(--text-muted);">รายได้หลังหักรายจ่าย</span>
               <span style="font-weight:800; color:var(--text);">${fmtMoney(ev.netProfit, 2)} → <span style="color:${evIfCurrent.netProfit < 0 ? 'var(--danger)' : 'var(--ok)'};">${fmtMoney(evIfCurrent.netProfit, 2)}</span></span>
             </div>
             <button type="button" class="btn btn-primary btn-sm" id="btnApplyCurrentSettingsToEntry" style="width:100%; margin-top:8px;">🔄 รับค่าตั้งค่าปัจจุบันกับรายการนี้</button>
@@ -8675,7 +8687,7 @@
 
       <div style="display:flex; align-items:center; justify-content:space-between; margin-top:10px; padding:10px 12px; border-radius:14px; background:var(--surface-2); border:1px solid var(--border);">
         <div>
-          <div style="font-size:11px; color:var(--text-muted);">รายได้หลังหักต้นทุน</div>
+          <div style="font-size:11px; color:var(--text-muted);">รายได้หลังหักรายจ่าย</div>
           <div style="font-size:20px; font-weight:900; color:${ev.netProfit >= 0 ? 'var(--ok)' : 'var(--danger)'};">${ev.netProfit >= 0 ? '+' : ''}${fmtMoney(ev.netProfit, 2)}</div>
         </div>
         <span class="chip ${chipCls}" style="font-size:12px;">${esc(ev.verdict.title || '')}</span>
@@ -8687,10 +8699,10 @@
           <div class="detail-kv"><div class="k">เวลาทำงาน</div><div class="v">${e.startTime && e.endTime ? `${e.startTime}–${e.endTime}` : '-'} (${formatDuration(ev.minutes)}${ev.commuteDeductHours > 0 ? ` • หักเดินทาง ${ev.commuteDeductHours} ชม.` : ''})</div></div>
           <div class="detail-kv"><div class="k">${snap.oilMode === 'odo' ? 'เลขไมล์ (ODO)' : 'เลขไมล์ (Trip)'}</div><div class="v">${e.startOdo || '-'} → ${e.endOdo || '-'}${ev.distInfo.rolledOver ? ' 🔄' : ''}</div></div>
           <div class="detail-kv"><div class="k">ระยะทางรวม</div><div class="v">${ev.distance.toFixed(1)} กม.${ev.commuteDeductKm > 0 ? ` <span style="font-size:11px; color:var(--text-muted); font-weight:600;">(หักเดินทาง ${ev.commuteDeductKm} กม.)</span>` : ''}</div></div>
-          <div class="detail-kv"><div class="k">รายได้/ชม. (หักต้นทุน)</div><div class="v">${fmtMoney(ev.netPerHr, 2)}</div></div>
+          <div class="detail-kv"><div class="k">รายได้/ชม. (หักรายจ่าย)</div><div class="v">${fmtMoney(ev.netPerHr, 2)}</div></div>
           <div class="detail-kv"><div class="k">รายได้รวม</div><div class="v" style="color:var(--ok);">${fmtMoney(ev.grossIncome, 2)}</div></div>
           <div class="detail-kv"><div class="k">ต้นทุนรวม</div><div class="v" style="color:var(--danger);">${fmtMoney(ev.totalAllCost, 2)}</div></div>
-          <div class="detail-kv"><div class="k">รายได้/กม. (หักต้นทุน)</div><div class="v">${fmtMoney(ev.netPerKm, 2)}</div></div>
+          <div class="detail-kv"><div class="k">รายได้/กม. (หักรายจ่าย)</div><div class="v">${fmtMoney(ev.netPerKm, 2)}</div></div>
           <div class="detail-kv"><div class="k">ค่าเสื่อม</div><div class="v">${fmtMoney(ev.deprCost, 2)}</div></div>
         </div>
       </div>
@@ -8744,7 +8756,7 @@
         });
         openConfirm(
           'รับค่าตั้งค่าปัจจุบัน?',
-          `อัปเดตรายการวันที่ ${fmtDateTh(e.date)} ให้ใช้ค่าตั้งค่าปัจจุบัน (${snapDiffs.length} จุด) — รายได้หลังหักต้นทุนจะเปลี่ยนจาก ${fmtMoney(ev.netProfit, 2)} เป็น ${fmtMoney(evIfCurrent.netProfit, 2)}`,
+          `อัปเดตรายการวันที่ ${fmtDateTh(e.date)} ให้ใช้ค่าตั้งค่าปัจจุบัน (${snapDiffs.length} จุด) — รายได้หลังหักรายจ่ายจะเปลี่ยนจาก ${fmtMoney(ev.netProfit, 2)} เป็น ${fmtMoney(evIfCurrent.netProfit, 2)}`,
           () => {
             const target = (state.entries || []).find(x => x.id === e.id);
             if (!target) return;
@@ -9179,7 +9191,7 @@
     const tVal = document.getElementById('homeTodayVal');
     const tMeta = document.getElementById('homeTodayMeta');
     const tChip = document.getElementById('homeTodayChip');
-    if (tLbl) tLbl.textContent = `${useGross ? 'รายได้รวมยังไม่หักรายจ่าย' : 'รายได้หลังหักต้นทุน'}เดือน ${fmtMonthTh(curMonth)}`;
+    if (tLbl) tLbl.textContent = `${useGross ? 'รายได้รวมยังไม่หักรายจ่าย' : 'รายได้หลังหักรายจ่าย'}เดือน ${fmtMonthTh(curMonth)}`;
     if (tVal) tVal.textContent = fmtMoney(mNet, 2);
     if (monthEntries.length > 0) {
       if (tMeta) tMeta.textContent = `${Object.keys(byDate).length} วัน • ${mKm.toFixed(1)} กม. • ${mHrs.toFixed(1)} ชม. • ${mJobsHero} ออเดอร์`;
@@ -9225,7 +9237,7 @@
         if (pct >= 100) fillBg = '#34D399';
         else if (pct >= 75) fillBg = '#38BDF8';
         else if (pct >= 40) fillBg = '#FBBF24';
-        document.getElementById('homeGoalTitle').textContent = `เป้าหมายเดือน ${fmtMonthTh(curMonth)}`;
+        document.getElementById('homeGoalTitle').textContent = `เป้าหมายเดือน ${fmtMonthTh(curMonth)}${useGross ? ' (ยังไม่หักรายจ่าย)' : ''}`;
         document.getElementById('homeGoalPct').textContent = `${Math.round(pct)}%`;
         const gf = document.getElementById('homeGoalFill');
         gf.style.width = `${Math.min(100, pct).toFixed(1)}%`;
@@ -9593,7 +9605,7 @@
       'ค่ายที่วิ่ง', 'รายได้รอบวิ่ง(บาท)', 'Incentiveก่อนหักภาษี(บาท)',
       'ภาษีณที่จ่าย(บาท)', 'Incentiveสุทธิ(บาท)', 'สถานะIncentive', 'รายได้รวมสุทธิ(บาท)',
       'ค่าน้ำมัน(บาท)', 'รายจ่ายอื่นๆ(บาท)', 'ค่าเสื่อม(บาท)',
-      'รายได้หลังหักต้นทุน(บาท)', 'รายได้/กม.', 'รายได้/กม.(หักต้นทุน)', 'รายได้/ชม.(หักต้นทุน)',
+      'รายได้หลังหักรายจ่าย(บาท)', 'รายได้/กม.', 'รายได้/กม.(หักรายจ่าย)', 'รายได้/ชม.(หักรายจ่าย)',
       'สรุปผล', 'โน้ต'
     ];
     const rows = [header];
@@ -10362,8 +10374,8 @@
           ${ev.incentiveGross > 0 ? `<div class="ck">Inc สุทธิ${hasPendingInc ? ' <span class="chip warn" style="font-size:9.5px; padding:0 4px;">รอเข้า</span>' : ''}</div><div class="cv" style="color:${hasPendingInc ? 'var(--warn)' : 'var(--ok)'};">${fmtMoney(ev.incentiveNet, 2)}${ev.incentiveWht > 0 ? ` <span style="font-size:10.5px; color:var(--text-muted); font-weight:500;">(หักภาษีแล้ว ${fmtMoney(ev.incentiveWht, 2)})</span>` : ''}</div>` : ''}
           <div class="ck">รายจ่าย / เสื่อม</div><div class="cv" style="color:var(--danger);">-${fmtMoney(ev.cashExpenses, 2)} / -${fmtMoney(ev.deprCost, 2)}</div>
           <div class="csep"></div>
-          <div class="ck" style="font-weight:700; color:var(--text);">หลังหักต้นทุน${ev.incentiveGross > 0 ? ' (รวม Inc)' : ''}</div><div class="cv" style="font-size:14.5px; color:${projectedNet >= 0 ? 'var(--ok)' : 'var(--danger)'};">${fmtMoney(projectedNet, 2)}</div>
-          ${hasPendingInc ? `<div class="ck" style="font-size:11px;">หลังหักต้นทุน (ไม่รวม Inc)</div><div class="cv" style="font-size:11px; color:var(--text-muted);">${fmtMoney(ev.netProfit, 2)}</div>` : ''}
+          <div class="ck" style="font-weight:700; color:var(--text);">หลังหักรายจ่าย${ev.incentiveGross > 0 ? ' (รวม Inc)' : ''}</div><div class="cv" style="font-size:14.5px; color:${projectedNet >= 0 ? 'var(--ok)' : 'var(--danger)'};">${fmtMoney(projectedNet, 2)}</div>
+          ${hasPendingInc ? `<div class="ck" style="font-size:11px;">หลังหักรายจ่าย (ไม่รวม Inc)</div><div class="cv" style="font-size:11px; color:var(--text-muted);">${fmtMoney(ev.netProfit, 2)}</div>` : ''}
           ${(() => {
             if (!hasPendingInc) {
               const vc = (ev.verdict.level === 'great' || ev.verdict.level === 'met') ? 'var(--ok)' : (ev.verdict.level === 'loss' ? 'var(--danger)' : 'var(--warn)');
@@ -10436,7 +10448,7 @@
             showToast('บันทึกการแก้ไขเรียบร้อยแล้ว');
           } else {
             state.entries.push(entry);
-            addAuditLog('CREATE', entry, `รายได้หลังหักต้นทุน ${fmtMoney(ev.netProfit, 2)}`);
+            addAuditLog('CREATE', entry, `รายได้หลังหักรายจ่าย ${fmtMoney(ev.netProfit, 2)}`);
             showToast(`บันทึกวันที่ ${fmtDateTh(entry.date)} แล้ว`);
           }
 
@@ -11439,8 +11451,8 @@
         ['setVehPlateProvince', !!plateProvVal, 'จังหวัดป้ายทะเบียน'],
         ['setDeprRate', deprRaw !== '' && !isNaN(Number(deprRaw)) && Number(deprRaw) >= 0, 'ค่าเสื่อมสภาพ (บาท/กม.)'],
         ['setMaxTrip', maxTripRaw !== '' && Number(maxTripRaw) >= 100, 'เพดาน Trip Meter (≥100 กม.)'],
-        ['setTargetKm', targetKmRaw !== '' && !isNaN(Number(targetKmRaw)) && Number(targetKmRaw) >= 0, 'เป้ารายได้หลังหักต้นทุน (บาท/กม.)'],
-        ['setTargetHr', targetHrRaw !== '' && !isNaN(Number(targetHrRaw)) && Number(targetHrRaw) >= 0, 'เป้ารายได้หลังหักต้นทุน (บาท/ชม.)'],
+        ['setTargetKm', targetKmRaw !== '' && !isNaN(Number(targetKmRaw)) && Number(targetKmRaw) >= 0, 'เป้ารายได้หลังหักรายจ่าย (บาท/กม.)'],
+        ['setTargetHr', targetHrRaw !== '' && !isNaN(Number(targetHrRaw)) && Number(targetHrRaw) >= 0, 'เป้ารายได้หลังหักรายจ่าย (บาท/ชม.)'],
         ['setTargetPassPct', targetPassRaw !== '' && Number(targetPassRaw) >= 50 && Number(targetPassRaw) <= 150, 'เกณฑ์ผ่านเป้าเฉลี่ย (50–150%)'],
         ['setIncentiveWht', whtRaw !== '' && Number(whtRaw) >= 0 && Number(whtRaw) <= 35, 'ภาษี ณ ที่จ่าย Incentive (0–35%)'],
         ['setKmPerLiter', kmPerLRaw !== '' && Number(kmPerLRaw) > 0, 'อัตราสิ้นเปลือง (กม./ลิตร)'],
@@ -11490,8 +11502,8 @@
         ['vehiclePlate', 'ป้ายทะเบียน', v => v || '-'],
         ['depreciationRate', 'ค่าเสื่อมสภาพ (บาท/กม.)', v => v],
         ['maxTrip', 'เพดาน Trip Meter (กม.)', v => v],
-        ['targetNetPerKm', 'เป้ารายได้หลังหักต้นทุน (บาท/กม.)', v => v],
-        ['targetNetPerHour', 'เป้ารายได้หลังหักต้นทุน (บาท/ชม.)', v => v],
+        ['targetNetPerKm', 'เป้ารายได้หลังหักรายจ่าย (บาท/กม.)', v => v],
+        ['targetNetPerHour', 'เป้ารายได้หลังหักรายจ่าย (บาท/ชม.)', v => v],
         ['targetPassPct', 'เกณฑ์ผ่านเป้าเฉลี่ย (%)', v => `${v}%`],
         ['incentiveWhtRate', 'ภาษี ณ ที่จ่าย Incentive (%)', v => `${v}%`],
         ['commuteDeductHours', 'หักเวลาเดินทาง (ชม.)', v => `${Number(v || 0)} ชม.`],
