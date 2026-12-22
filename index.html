@@ -706,6 +706,7 @@
   .chip.ok { background: var(--ok-bg); color: var(--ok); border-color: transparent; }
   .chip.warn { background: var(--warn-bg); color: var(--warn); border-color: transparent; }
   .chip.danger { background: var(--danger-bg); color: var(--danger); border-color: transparent; }
+  .chip.bad { background: var(--danger-bg); color: var(--danger); border: 1px solid rgba(220,38,38,0.28); }
 
   .inc-status-btn {
     display: inline-flex;
@@ -5097,7 +5098,7 @@
     <section class="card" id="appVersionCard">
       <div class="card-head">
         <h2 class="card-title">เวอร์ชันแอป & อัปเดต</h2>
-        <span class="chip ok" id="appVersionChip">v1.11</span>
+        <span class="chip ok" id="appVersionChip">v1.12</span>
       </div>
       <p style="font-size:12px; color:var(--text-muted); margin:0 0 10px; line-height:1.45;">
         หากอัปโหลด <code>index.html</code> ตัวใหม่แล้วหน้าจอบน iPhone ยังไม่เปลี่ยน กดปุ่มด้านล่างเพื่อดึงไฟล์ล่าสุดทันที (หากปิดแล้วเปิดใหม่ยังเด้งกลับเวอร์ชันเดิม ให้ลบไอคอนแล้วเพิ่มใหม่ หรือล้างข้อมูลเว็บไซต์เฉพาะโดเมนนี้ในตั้งค่า Safari)
@@ -12572,11 +12573,10 @@
       if (text) text.textContent = `ซิงค์ล่าสุด: ${lastStr}`;
       if (sub) sub.innerHTML = '<span class="cloud-dot ok"></span>ซิงค์ Google Sheet แล้ว';
     } else if (cloudState.status === 'needs_token') {
-      if (cloudState.pendingPush && !cloudState.statusMsg) cloudState.statusMsg = 'มีรายการบันทึกในเครื่องรอซิงค์ • แตะเชื่อม Google ใหม่'; 
-      if (badge) { badge.textContent = 'รอเชื่อมต่อใหม่'; badge.className = 'chip warn'; }
-      if (dot) dot.className = 'cloud-dot warn';
-      if (text) text.textContent = cloudState.statusMsg || `แตะ "ซิงค์เดี๋ยวนี้" เพื่อเชื่อมต่อใหม่ (ล่าสุด: ${lastStr})`;
-      if (sub) sub.innerHTML = '<span class="cloud-dot warn"></span>รอเชื่อมต่อ Google ใหม่';
+      if (badge) { badge.textContent = 'ต้องซิงค์ใหม่'; badge.className = 'chip bad'; }
+      if (dot) dot.className = 'cloud-dot err';
+      if (text) text.textContent = 'เซสชันหมดอายุ • กด "ซิงค์เดี๋ยวนี้" เพื่อเชื่อมต่อใหม่';
+      if (sub) sub.innerHTML = '<span class="cloud-dot err"></span>รอเชื่อมต่อ Google ใหม่';
     } else if (cloudState.status === 'error') {
       if (badge) { badge.textContent = 'ซิงค์ไม่สำเร็จ'; badge.className = 'chip bad'; }
       if (dot) dot.className = 'cloud-dot err';
@@ -12644,7 +12644,7 @@
       cloudTokenExpiresAt = 0;
       saveCloudMeta();
       cloudState.status = 'needs_token';
-      cloudState.statusMsg = 'เซสชันหมดอายุ แตะ "ซิงค์เดี๋ยวนี้" เพื่อต่ออายุ';
+      cloudState.statusMsg = 'เซสชันหมดอายุ • กด "ซิงค์เดี๋ยวนี้" เพื่อเชื่อมต่อใหม่';
       renderCloudUI();
       throw new Error('TOKEN_EXPIRED');
     }
@@ -13243,7 +13243,7 @@
     });
   }
 
-  const APP_VERSION = 'v1.11';
+  const APP_VERSION = 'v1.12';
   function bindForceReloadBtn() {
     const chip = document.getElementById('appVersionChip');
     if (chip) chip.textContent = APP_VERSION;
