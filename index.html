@@ -4506,7 +4506,7 @@
       <div class="hist-util-row">
         <span style="font-size:11.5px; color:var(--text-muted);">แตะการ์ดแต่ละวันเพื่อดูรายละเอียดทั้งหมด</span>
         <button type="button" class="trash-pill-btn" id="btnOpenTrash">
-          <span>🗑 ถังขยะ / Audit</span>
+          <span>🗑 ถังขยะ</span>
           <span id="trashCountBadge">(0)</span>
         </button>
       </div>
@@ -4844,6 +4844,42 @@
       </div>
     </details>
 
+    <details class="settings-acc" id="settingsAuditAcc">
+      <summary><span>Audit Log (ประวัติทั้งหมด) <span class="chip" id="settingsAuditCount" style="margin-left:6px;">0 รายการ</span></span></summary>
+      <div class="acc-body">
+        <div style="font-size:11.5px; color:var(--text-muted); margin-bottom:8px; line-height:1.4;">บันทึกทุกการเปลี่ยนแปลงที่เกิดขึ้นในแอป แยกวันและเวลาชัดเจน (สูงสุด 500 รายการล่าสุด)</div>
+        <div style="display:flex; flex-direction:column; gap:7px; margin-bottom:10px;">
+          <input type="search" id="auditSearchInput" class="input" placeholder="ค้นหารายละเอียด, ID, ประเภท, วันที่..." autocomplete="off">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:7px;">
+            <select id="auditActionFilter" class="select">
+              <option value="all">ทุกประเภท</option>
+              <option value="entry">บันทึกงาน (สร้าง/แก้/ลบ)</option>
+              <option value="settings">ตั้งค่า & ธีม</option>
+              <option value="maint">ดูแลรถ</option>
+              <option value="data">สำรอง / Sync / รีเซ็ต</option>
+            </select>
+            <select id="auditPeriodMode" class="select">
+              <option value="all">ทุกช่วงเวลา</option>
+              <option value="day">เฉพาะวัน</option>
+              <option value="month">เฉพาะเดือน</option>
+              <option value="year">เฉพาะปี</option>
+            </select>
+          </div>
+          <div id="auditPeriodValueWrap" style="display:none; gap:7px; align-items:center;">
+            <input type="date" id="auditFilterDay" class="input" style="display:none; flex:1;">
+            <input type="month" id="auditFilterMonth" class="input" style="display:none; flex:1;">
+            <select id="auditFilterYear" class="select" style="display:none; flex:1;"></select>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <span id="auditFilteredCount" style="font-size:11px; color:var(--text-muted); font-weight:600;">แสดง 0 / 0 รายการ</span>
+            <button type="button" class="btn btn-outline btn-sm" id="btnAuditClearFilters" style="padding:4px 10px; font-size:11px;">ล้างตัวกรอง</button>
+          </div>
+        </div>
+        <div id="settingsAuditList" style="display:flex; flex-direction:column; gap:7px; max-height:380px; overflow-y:auto;"></div>
+        <button type="button" class="btn btn-danger btn-sm" id="btnClearSettingsAuditLog" style="margin-top:10px; width:100%;">🧹 ล้าง Audit Log ทั้งหมด</button>
+      </div>
+    </details>
+
     <details class="settings-acc">
       <summary>สำรองข้อมูล & กู้คืน (JSON)</summary>
       <div class="acc-body">
@@ -4873,7 +4909,7 @@
     <section class="card" id="appVersionCard">
       <div class="card-head">
         <h2 class="card-title">เวอร์ชันแอป & อัปเดต</h2>
-        <span class="chip ok" id="appVersionChip">v1.0</span>
+        <span class="chip ok" id="appVersionChip">v1.1</span>
       </div>
       <p style="font-size:12px; color:var(--text-muted); margin:0 0 10px; line-height:1.45;">
         หากอัปโหลด <code>index.html</code> ตัวใหม่ขึ้น GitHub Pages แล้วหน้าจอบน iPhone ยังไม่เปลี่ยน กดปุ่มด้านล่างเพื่อดึงเวอร์ชันล่าสุดได้ทันทีโดยไม่ต้องลบไอคอน (ข้อมูลไม่หาย)
@@ -4922,19 +4958,15 @@
   <div class="detail-sheet" id="detailSheetContent"></div>
 </div>
 
-<!-- Trash & Audit Log Modal -->
+<!-- Trash Modal -->
 <div id="trashModal" class="detail-backdrop">
   <div class="detail-sheet">
     <div class="detail-head">
       <div>
-        <div style="font-size:16px; font-weight:800;">ถังขยะ &amp; ประวัติฐานข้อมูล</div>
-        <div style="font-size:11.5px; color:var(--text-muted);">รายการที่ลบจะถูกเก็บไว้ที่นี่เพื่อกู้คืนหรือตรวจสอบย้อนหลัง</div>
+        <div style="font-size:16px; font-weight:800;">🗑 ถังขยะ</div>
+        <div style="font-size:11.5px; color:var(--text-muted);">รายการที่ลบจะถูกเก็บไว้ที่นี่เพื่อกู้คืนหรือลบถาวร (ดู Audit Log ได้ที่หน้าตั้งค่า)</div>
       </div>
       <button type="button" class="detail-close" id="btnCloseTrashModal" aria-label="ปิด">×</button>
-    </div>
-    <div class="trash-tabs">
-      <button type="button" class="trash-tab active" data-trash-tab="trash" id="tabBtnTrash">ถังขยะ (0)</button>
-      <button type="button" class="trash-tab" data-trash-tab="audit" id="tabBtnAudit">Audit Log (0)</button>
     </div>
     <div id="trashModalBody"></div>
   </div>
@@ -5326,6 +5358,40 @@
     return `<span class="${cls}" style="width:${sz}px;height:${sz}px;">${svg}</span>`;
   }
 
+  const AUDIT_ACTION_META = {
+    CREATE:         { label: 'สร้างรายการ',       cat: 'entry',    bg: 'rgba(16,185,129,0.14)', color: '#059669' },
+    UPDATE:         { label: 'แก้ไขรายการ',       cat: 'entry',    bg: 'rgba(59,130,246,0.14)', color: '#2563EB' },
+    SOFT_DELETE:    { label: 'ย้ายไปถังขยะ',      cat: 'entry',    bg: 'rgba(245,158,11,0.16)', color: '#D97706' },
+    RESTORE:        { label: 'กู้คืนรายการ',       cat: 'entry',    bg: 'rgba(16,185,129,0.14)', color: '#059669' },
+    PURGE:          { label: 'ลบถาวร',           cat: 'entry',    bg: 'rgba(239,68,68,0.14)',  color: '#DC2626' },
+    INC_STATUS:     { label: 'สถานะ Inc',        cat: 'entry',    bg: 'rgba(168,85,247,0.14)', color: '#7C3AED' },
+    APPLY_SETTINGS: { label: 'รับค่าตั้งค่าใหม่',   cat: 'entry',    bg: 'rgba(14,165,233,0.14)', color: '#0284C7' },
+    SETTINGS:       { label: 'แก้ไขการตั้งค่า',    cat: 'settings', bg: 'rgba(59,130,246,0.14)', color: '#2563EB' },
+    SETTINGS_CLEAR: { label: 'ล้างประวัติตั้งค่า',  cat: 'settings', bg: 'rgba(245,158,11,0.16)', color: '#D97706' },
+    DARK_MODE:      { label: 'ธีมมืด/สว่าง',       cat: 'settings', bg: 'rgba(100,116,139,0.16)',color: '#475569' },
+    THEME:          { label: 'เปลี่ยนสีธีม',       cat: 'settings', bg: 'rgba(236,72,153,0.14)', color: '#DB2777' },
+    MAINT_RESET:    { label: 'รีเซ็ตดูแลรถ',       cat: 'maint',    bg: 'rgba(20,184,166,0.14)', color: '#0D9488' },
+    EXPORT_JSON:    { label: 'สำรองไฟล์ JSON',    cat: 'data',     bg: 'rgba(100,116,139,0.16)',color: '#475569' },
+    IMPORT_JSON:    { label: 'นำเข้าไฟล์ JSON',    cat: 'data',     bg: 'rgba(14,165,233,0.14)', color: '#0284C7' },
+    CLOUD_SYNC:     { label: 'Sync Google',      cat: 'data',     bg: 'rgba(16,185,129,0.14)', color: '#059669' },
+    RESET_ALL:      { label: 'ล้างข้อมูลทั้งหมด',   cat: 'data',     bg: 'rgba(239,68,68,0.14)',  color: '#DC2626' }
+  };
+
+  function splitAuditDateTime(isoStr) {
+    if (!isoStr) return { dateStr: '-', timeStr: '-', isoDate: '', isoMonth: '', isoYear: '' };
+    const d = new Date(isoStr);
+    if (isNaN(d.getTime())) return { dateStr: String(isoStr), timeStr: '-', isoDate: '', isoMonth: '', isoYear: '' };
+    const pad = n => String(n).padStart(2, '0');
+    const yyyy = d.getFullYear();
+    const mm = pad(d.getMonth() + 1);
+    const dd = pad(d.getDate());
+    const isoDate = `${yyyy}-${mm}-${dd}`;
+    const monthsTh = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+    const dateStr = `${d.getDate()} ${monthsTh[d.getMonth()]} ${yyyy + 543}`;
+    const timeStr = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())} น.`;
+    return { dateStr, timeStr, isoDate, isoMonth: `${yyyy}-${mm}`, isoYear: String(yyyy) };
+  }
+
   function addAuditLog(action, entry, detail) {
     if (!Array.isArray(state.auditLog)) state.auditLog = [];
     state.auditLog.unshift({
@@ -5335,8 +5401,11 @@
       date: entry && entry.date ? entry.date : '',
       detail: detail || ''
     });
-    if (state.auditLog.length > 250) {
-      state.auditLog = state.auditLog.slice(0, 250);
+    if (state.auditLog.length > 500) {
+      state.auditLog = state.auditLog.slice(0, 500);
+    }
+    if (typeof renderSettingsAuditLog === 'function' && document.getElementById('settingsAuditList')) {
+      renderSettingsAuditLog();
     }
   }
 
@@ -8767,6 +8836,7 @@
               at: target.updatedAt,
               changes: ['อัปเดตให้ใช้ค่าตั้งค่าปัจจุบัน: ' + diffSummary.join(', ')]
             });
+            addAuditLog('APPLY_SETTINGS', target, 'รับค่าตั้งค่าปัจจุบัน: ' + diffSummary.join(', '));
             saveState();
             renderHistoryView();
             if (typeof renderSummaryView === 'function') renderSummaryView();
@@ -8817,61 +8887,29 @@
 
   function renderTrashModal() {
     const deleted = Array.isArray(state.deletedEntries) ? state.deletedEntries : [];
-    const logs = Array.isArray(state.auditLog) ? state.auditLog : [];
-    document.getElementById('tabBtnTrash').textContent = `ถังขยะ (${deleted.length})`;
-    document.getElementById('tabBtnAudit').textContent = `Audit Log (${logs.length})`;
-    document.getElementById('tabBtnTrash').classList.toggle('active', currentTrashTab === 'trash');
-    document.getElementById('tabBtnAudit').classList.toggle('active', currentTrashTab === 'audit');
-
     const body = document.getElementById('trashModalBody');
-    if (currentTrashTab === 'trash') {
-      if (deleted.length === 0) {
-        body.innerHTML = `<div class="empty-hint" style="margin:8px 0;">ถังขยะว่างเปล่า — เมื่อลบรายการจะถูกย้ายมาเก็บที่นี่เพื่อกู้คืนได้</div>`;
-        return;
-      }
-      body.innerHTML = deleted.map(e => {
-        const ev = evaluateEntry(e, e.settingsSnapshot || state.settings);
-        return `<div class="trash-item">
-          <div style="display:flex; justify-content:space-between; gap:8px; align-items:flex-start;">
-            <div>
-              <div style="font-weight:800; font-size:13.5px;">${fmtDateTh(e.date)} <span style="font-size:10px; color:var(--text-muted); font-family:ui-monospace,monospace;">#${esc(formatShortId(e.id))}</span></div>
-              <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">ลบเมื่อ: ${esc(e.deletedAt ? fmtDateTimeTh(e.deletedAt) : '-')}</div>
-            </div>
-            <div style="font-weight:800; font-size:13px; color:${ev.netProfit >= 0 ? 'var(--ok)' : 'var(--danger)'};">${ev.netProfit >= 0 ? '+' : ''}${fmtMoney(ev.netProfit, 2)}</div>
-          </div>
-          <div style="display:flex; gap:6px; margin-top:8px;">
-            <button type="button" class="btn btn-outline btn-sm" style="flex:1;" data-trash-view="${esc(e.id)}">ดูรายละเอียด</button>
-            <button type="button" class="btn btn-primary btn-sm" style="flex:1;" data-trash-restore="${esc(e.id)}">↩ กู้คืน</button>
-            <button type="button" class="btn btn-danger btn-sm" data-trash-purge="${esc(e.id)}">ลบถาวร</button>
-          </div>
-        </div>`;
-      }).join('');
-    } else {
-      if (logs.length === 0) {
-        body.innerHTML = `<div class="empty-hint" style="margin:8px 0;">ยังไม่มีประวัติ Audit Log — ระบบจะเริ่มบันทึกอัตโนมัติเมื่อมีการสร้าง แก้ไข ลบ หรือกู้คืนรายการ</div>`;
-        return;
-      }
-      const actionLabels = {
-        CREATE: 'สร้างรายการ',
-        UPDATE: 'แก้ไขรายการ',
-        SOFT_DELETE: 'ย้ายไปถังขยะ',
-        RESTORE: 'กู้คืนรายการ',
-        PURGE: 'ลบถาวร'
-      };
-      body.innerHTML = `<div style="display:flex; justify-content:flex-end; margin-bottom:8px;">
-        <button type="button" class="btn btn-danger btn-sm" id="btnClearAuditLog">🧹 ล้าง Audit Log ทั้งหมด</button>
-      </div>` + logs.map(l => `
-        <div class="audit-item">
-          <div style="display:flex; justify-content:space-between; gap:8px; align-items:center;">
-            <span><span class="audit-badge ${esc(l.action)}">${esc(actionLabels[l.action] || l.action)}</span><strong>${l.date ? fmtDateTh(l.date) : '-'}</strong></span>
-            <span style="font-size:10.5px; color:var(--text-muted);">${esc(l.at ? fmtDateTimeTh(l.at) : '')}</span>
-          </div>
-          <div style="font-size:11px; color:var(--text-muted); margin-top:3px;">
-            ${l.recordId ? `<span style="font-family:ui-monospace,monospace;">${esc(l.recordId)}</span>` : ''}${l.detail ? ` • ${esc(l.detail)}` : ''}
-          </div>
-        </div>
-      `).join('');
+    if (!body) return;
+    if (deleted.length === 0) {
+      body.innerHTML = `<div class="empty-hint" style="margin:8px 0;">ถังขยะว่างเปล่า — เมื่อลบรายการจะถูกย้ายมาเก็บที่นี่เพื่อกู้คืนได้</div>`;
+      return;
     }
+    body.innerHTML = deleted.map(e => {
+      const ev = evaluateEntry(e, e.settingsSnapshot || state.settings);
+      return `<div class="trash-item">
+        <div style="display:flex; justify-content:space-between; gap:8px; align-items:flex-start;">
+          <div>
+            <div style="font-weight:800; font-size:13.5px;">${fmtDateTh(e.date)} <span style="font-size:10px; color:var(--text-muted); font-family:ui-monospace,monospace;">#${esc(formatShortId(e.id))}</span></div>
+            <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">ลบเมื่อ: ${esc(e.deletedAt ? fmtDateTimeTh(e.deletedAt) : '-')}</div>
+          </div>
+          <div style="font-weight:800; font-size:13px; color:${ev.netProfit >= 0 ? 'var(--ok)' : 'var(--danger)'};">${ev.netProfit >= 0 ? '+' : ''}${fmtMoney(ev.netProfit, 2)}</div>
+        </div>
+        <div style="display:flex; gap:6px; margin-top:8px;">
+          <button type="button" class="btn btn-outline btn-sm" style="flex:1;" data-trash-view="${esc(e.id)}">ดูรายละเอียด</button>
+          <button type="button" class="btn btn-primary btn-sm" style="flex:1;" data-trash-restore="${esc(e.id)}">↩ กู้คืน</button>
+          <button type="button" class="btn btn-danger btn-sm" data-trash-purge="${esc(e.id)}">ลบถาวร</button>
+        </div>
+      </div>`;
+    }).join('');
   }
 
   // Render Settings View
@@ -8896,6 +8934,7 @@
     applyIconStyleEverywhere();
     applyThemeUI();
     renderSettingsHistory();
+    renderSettingsAuditLog();
   }
 
   function renderSettingsHistory() {
@@ -8925,6 +8964,81 @@
         </div>
       </div>
     `).join('');
+  }
+
+  function renderSettingsAuditLog() {
+    const countEl = document.getElementById('settingsAuditCount');
+    const filteredEl = document.getElementById('auditFilteredCount');
+    const listEl = document.getElementById('settingsAuditList');
+    const yearSel = document.getElementById('auditFilterYear');
+    if (!listEl) return;
+
+    const logs = Array.isArray(state.auditLog) ? state.auditLog : [];
+    if (countEl) countEl.textContent = `${logs.length} รายการ`;
+
+    // Populate year dropdown cleanly
+    if (yearSel) {
+      const prevYear = yearSel.value;
+      const years = [...new Set(logs.map(l => splitAuditDateTime(l.at).isoYear).filter(Boolean))].sort((a, b) => b.localeCompare(a));
+      yearSel.innerHTML = '<option value="">-- เลือกปี --</option>' +
+        years.map(y => `<option value="${esc(y)}">${Number(y) + 543} (${esc(y)})</option>`).join('');
+      if (years.includes(prevYear)) yearSel.value = prevYear;
+    }
+
+    const q = (document.getElementById('auditSearchInput')?.value || '').trim().toLowerCase();
+    const cat = document.getElementById('auditActionFilter')?.value || 'all';
+    const pMode = document.getElementById('auditPeriodMode')?.value || 'all';
+    const fDay = document.getElementById('auditFilterDay')?.value || '';
+    const fMonth = document.getElementById('auditFilterMonth')?.value || '';
+    const fYear = yearSel?.value || '';
+
+    const pWrap = document.getElementById('auditPeriodValueWrap');
+    const elDay = document.getElementById('auditFilterDay');
+    const elMonth = document.getElementById('auditFilterMonth');
+    if (pWrap) pWrap.style.display = pMode === 'all' ? 'none' : 'flex';
+    if (elDay) elDay.style.display = pMode === 'day' ? 'block' : 'none';
+    if (elMonth) elMonth.style.display = pMode === 'month' ? 'block' : 'none';
+    if (yearSel) yearSel.style.display = pMode === 'year' ? 'block' : 'none';
+
+    const filtered = logs.filter(l => {
+      const meta = AUDIT_ACTION_META[l.action] || { label: l.action || '-', cat: 'data', bg: 'rgba(100,116,139,0.14)', color: '#475569' };
+      const dt = splitAuditDateTime(l.at);
+      if (cat !== 'all' && meta.cat !== cat) return false;
+      if (pMode === 'day' && fDay && dt.isoDate !== fDay) return false;
+      if (pMode === 'month' && fMonth && dt.isoMonth !== fMonth) return false;
+      if (pMode === 'year' && fYear && dt.isoYear !== fYear) return false;
+      if (q) {
+        const hay = `${meta.label} ${l.action || ''} ${l.detail || ''} ${l.recordId || ''} ${l.date || ''} ${dt.dateStr} ${dt.timeStr}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    if (filteredEl) filteredEl.textContent = `แสดง ${filtered.length} / ${logs.length} รายการ`;
+    if (filtered.length === 0) {
+      listEl.innerHTML = `<div class="empty-hint" style="margin:0;">${logs.length === 0 ? 'ยังไม่มีบันทึก Audit Log — ทุกการแก้ไขในแอปจะถูกบันทึกอัตโนมัติที่นี่' : 'ไม่พบรายการที่ตรงกับตัวกรอง'}</div>`;
+      return;
+    }
+
+    listEl.innerHTML = filtered.slice(0, 150).map(l => {
+      const meta = AUDIT_ACTION_META[l.action] || { label: l.action || '-', bg: 'rgba(100,116,139,0.14)', color: '#475569' };
+      const dt = splitAuditDateTime(l.at);
+      return `<div style="padding:8px 10px; border-radius:10px; background:var(--surface-2); border:1px solid var(--border); font-size:11.8px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:4px;">
+          <span style="display:inline-flex; align-items:center; gap:6px;">
+            <span style="padding:2px 7px; border-radius:999px; font-size:10.3px; font-weight:800; background:${meta.bg}; color:${meta.color};">${esc(meta.label)}</span>
+            ${l.date ? `<strong style="color:var(--text); font-size:11.5px;">${esc(fmtDateTh(l.date))}</strong>` : ''}
+          </span>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; font-size:10.8px; color:var(--text-muted); margin-bottom:${(l.detail || l.recordId) ? '4px' : '0'};">
+          <span>📅 <strong style="color:var(--text);">${esc(dt.dateStr)}</strong></span>
+          <span>⏰ <strong style="color:var(--text);">${esc(dt.timeStr)}</strong></span>
+        </div>
+        ${(l.recordId || l.detail) ? `<div style="font-size:11.2px; color:var(--text-muted); line-height:1.4; word-break:break-word;">
+          ${l.recordId ? `<span style="font-family:ui-monospace,monospace; opacity:0.85;">${esc(l.recordId)}</span>` : ''}${l.recordId && l.detail ? ' • ' : ''}${l.detail ? esc(l.detail) : ''}
+        </div>` : ''}
+      </div>`;
+    }).join('') + (filtered.length > 150 ? `<div style="text-align:center; font-size:11px; color:var(--text-muted); padding:4px 0;">แสดง 150 รายการแรก (ใช้ช่องค้นหาหรือตัวกรองเพื่อดูรายการเก่า)</div>` : '');
   }
 
   function ensureMaintenanceMigrated() {
@@ -9037,6 +9151,7 @@
     it.baseAckKm = 0;
     it.manualOdo = '';
     it.rolloverCount = 0;
+    addAuditLog('MAINT_RESET', { date: today }, `รีเซ็ต "${it.name}" เป็น 0 กม.`);
     saveState();
     renderThemeSwatchGrid(); applyAccentColorUI(state.settings.themeColor); renderSettingsMaintList();
     renderMaintListModal();
@@ -10573,6 +10688,7 @@
         const incItem = entry.incomes.find(i => i.id === incId);
         if (!incItem) return;
         incItem.incentiveStatus = incItem.incentiveStatus === 'paid' ? 'pending' : 'paid';
+        addAuditLog('INC_STATUS', entry, `${incItem.platformName}: ${incItem.incentiveStatus === 'paid' ? 'เปลี่ยนเป็นเข้าแล้ว' : 'เปลี่ยนเป็นพักรอ'}`);
         saveState();
         renderHistoryView();
         renderSummaryView();
@@ -11537,12 +11653,14 @@
             state.settingsUpdatedAt = nowIso;
             if (!Array.isArray(state.settingsHistory)) state.settingsHistory = [];
             state.settingsHistory.unshift({ updatedAt: nowIso, changes });
+            addAuditLog('SETTINGS', null, changes.map(c => `${c.label}: ${c.oldVal} → ${c.newVal}`).join(' • '));
           }
           settingsVehDraft.recState = 'idle';
           saveState();
           renderLogVehicleBar();
           renderVehicleSettingsControls(true);
           renderSettingsHistory();
+    renderSettingsAuditLog();
           renderLogView();
           showToast(changes.length > 0 ? 'บันทึกการตั้งค่าและเก็บประวัติแล้ว' : 'บันทึกการตั้งค่าเรียบร้อยแล้ว');
         },
@@ -11563,6 +11681,8 @@
         entries: state.entries
       }, null, 2);
       downloadFile(payload, `delivery_record_backup_${getTodayStr()}.json`, 'application/json');
+      addAuditLog('EXPORT_JSON', null, `สำรองไฟล์ ${state.entries.length} วัน`);
+      saveState();
       showToast('ดาวน์โหลดไฟล์สำรอง JSON แล้ว');
     });
 
@@ -11583,6 +11703,7 @@
             return en;
           }));
           ensureMaintenanceMigrated();
+          addAuditLog('IMPORT_JSON', null, `นำเข้าไฟล์ "${file.name}" (${state.entries.length} วัน)`);
           saveState();
           applyThemeUI();
           renderSettingsView();
@@ -11602,7 +11723,53 @@
     });
 
     const clearHistBtn = document.getElementById('btnClearSettingsHistory');
-    if (clearHistBtn) {
+    ['auditSearchInput', 'auditActionFilter', 'auditPeriodMode', 'auditFilterDay', 'auditFilterMonth', 'auditFilterYear'].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener(el.tagName === 'INPUT' && el.type === 'search' ? 'input' : 'change', () => {
+        renderSettingsAuditLog();
+      });
+    });
+    const auditClrFiltBtn = document.getElementById('btnAuditClearFilters');
+    if (auditClrFiltBtn) {
+      auditClrFiltBtn.addEventListener('click', () => {
+        ['auditSearchInput', 'auditFilterDay', 'auditFilterMonth'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.value = '';
+        });
+        const yEl = document.getElementById('auditFilterYear');
+        if (yEl) yEl.value = '';
+        const aEl = document.getElementById('auditActionFilter');
+        if (aEl) aEl.value = 'all';
+        const pEl = document.getElementById('auditPeriodMode');
+        if (pEl) pEl.value = 'all';
+        renderSettingsAuditLog();
+      });
+    }
+    const clearSettingsAuditBtn = document.getElementById('btnClearSettingsAuditLog');
+    if (clearSettingsAuditBtn) {
+      clearSettingsAuditBtn.addEventListener('click', () => {
+        if (!Array.isArray(state.auditLog) || state.auditLog.length === 0) {
+          showToast('ไม่มีรายการ Audit Log ให้ล้าง');
+          return;
+        }
+        openConfirm(
+          'ล้าง Audit Log ทั้งหมด?',
+          `บันทึกประวัติทั้งหมด ${state.auditLog.length} รายการจะถูกลบออก (ข้อมูลรายได้ การตั้งค่า และถังขยะไม่หาย)`,
+          () => {
+            state.auditLog = [];
+            saveState();
+            renderSettingsAuditLog();
+            if (typeof renderTrashAuditModal === 'function') renderTrashAuditModal();
+            if (typeof renderSettingsAuditLog === 'function') renderSettingsAuditLog();
+            showToast('ล้าง Audit Log แล้ว');
+          },
+          'ล้างทั้งหมด',
+          'btn-danger'
+        );
+      });
+    }
+        if (clearHistBtn) {
       clearHistBtn.addEventListener('click', () => {
         if (!Array.isArray(state.settingsHistory) || state.settingsHistory.length === 0) {
           showToast('ไม่มีประวัติการแก้ไขให้ล้าง');
@@ -11612,8 +11779,10 @@
           'ล้างประวัติการแก้ไขการตั้งค่า?',
           `ประวัติการแก้ไขทั้งหมด ${state.settingsHistory.length} รายการจะถูกลบออก (ค่าตั้งค่าปัจจุบันจะไม่ถูกลบ)`,
           () => {
+            const _clrCnt = state.settingsHistory.length;
             state.settingsHistory = [];
             state.settingsUpdatedAt = null;
+            addAuditLog('SETTINGS_CLEAR', null, `ล้างประวัติการแก้ไขการตั้งค่า ${_clrCnt} รายการ`);
             saveState();
             renderSettingsView();
             showToast('ล้างประวัติการแก้ไขการตั้งค่าแล้ว');
@@ -12502,7 +12671,7 @@
       if (state.activeTab === 'summary') renderSummaryView();
       if (state.activeTab === 'history') renderHistoryView();
       renderCloudUI();
-      if (!silent) showToast(`ดึงข้อมูลล่าสุดจาก Google Sheet แล้ว (${state.entries.length} รายการ)`);
+      if (!silent) { addAuditLog('CLOUD_SYNC', null, `ดึงข้อมูลจาก Google Sheet (${state.entries.length} รายการ)`); saveState(); showToast(`ดึงข้อมูลล่าสุดจาก Google Sheet แล้ว (${state.entries.length} รายการ)`); }
       return true;
     } catch (e) {
       if (e.message !== 'TOKEN_EXPIRED') {
@@ -12837,7 +13006,7 @@
     });
   }
 
-  const APP_VERSION = 'v1.0';
+  const APP_VERSION = 'v1.1';
   function bindForceReloadBtn() {
     const chip = document.getElementById('appVersionChip');
     if (chip) chip.textContent = APP_VERSION;
