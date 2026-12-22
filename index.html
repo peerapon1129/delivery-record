@@ -246,7 +246,7 @@
     gap: 10px;
     padding: 8px 10px;
     margin-bottom: 12px;
-    border-radius: 12px;
+    border-radius: 17px;
     background: var(--surface-2);
     border: 1px solid var(--border);
     transition: background .2s, border-color .2s;
@@ -2076,11 +2076,11 @@
   .bottom-nav {
     left: 12px !important;
     right: 12px !important;
-    bottom: calc(env(safe-area-inset-bottom, 0px) + 10px) !important;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 22px) !important;
     max-width: 520px;
     margin: 0 auto;
-    padding: 6px 8px !important;
-    border-radius: 16px !important;
+    padding: 4px !important;
+    border-radius: 22px !important;
     background: rgba(255, 255, 255, 0.68) !important;
     backdrop-filter: blur(26px) saturate(190%) !important;
     -webkit-backdrop-filter: blur(26px) saturate(190%) !important;
@@ -2100,7 +2100,7 @@
       inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
   }
   .bottom-nav .nav-btn {
-    border-radius: 12px !important;
+    border-radius: 17px !important;
     padding: 7px 4px !important;
     transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background 0.24s ease, color 0.2s ease !important;
   }
@@ -2126,7 +2126,7 @@
 
   /* Extra scroll clearance above floating dock */
   body {
-    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 102px) !important;
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 114px) !important;
   }
 
   /* Subtle view switch entrance */
@@ -3658,6 +3658,115 @@
     cursor: pointer;
     white-space: nowrap;
     flex-shrink: 0;
+  }
+
+  /* ===== Floating Dock Bottom Navigation (Credit Card Record Exact Match) ===== */
+  .bottom-nav {
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    z-index: 45 !important;
+    display: flex !important;
+    justify-content: center !important;
+    background: transparent !important;
+    border: none !important;
+    border-top: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    padding: 0 12px calc(env(safe-area-inset-bottom, 0px) + 22px) !important;
+    overflow: visible !important;
+    pointer-events: none !important;
+    touch-action: auto !important;
+  }
+  [data-theme="dark"] .bottom-nav {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+  .bottom-nav-inner {
+    pointer-events: auto !important;
+    width: 100% !important;
+    max-width: 532px !important;
+    height: 60px !important;
+    padding: 4px !important;
+    display: grid !important;
+    grid-template-columns: repeat(5, 1fr) !important;
+    gap: 0 !important;
+    align-items: center !important;
+    position: relative !important;
+    border-radius: 22px !important;
+    background: rgba(255, 255, 255, 0.96) !important;
+    border: 1px solid rgba(15, 23, 42, 0.08) !important;
+    box-shadow: 0 12px 32px -6px rgba(15, 23, 42, 0.16), 0 2px 6px rgba(15, 23, 42, 0.05) !important;
+    overflow: hidden !important;
+    touch-action: none;
+  }
+  [data-theme="dark"] .bottom-nav-inner {
+    background: rgba(15, 22, 35, 0.96) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55) !important;
+  }
+  .nav-glass-thumb {
+    position: absolute !important;
+    top: 4px !important;
+    bottom: 4px !important;
+    left: 4px !important;
+    width: calc((100% - 8px) / 5) !important;
+    height: auto !important;
+    border-radius: 17px !important;
+    z-index: 1 !important;
+    pointer-events: none !important;
+    background: linear-gradient(135deg, rgba(var(--primary-rgb), 0.18), rgba(var(--primary-rgb), 0.09)) !important;
+    border: 1px solid rgba(var(--primary-rgb), 0.25) !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    will-change: transform;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s !important;
+  }
+  [data-theme="dark"] .nav-glass-thumb {
+    background: linear-gradient(135deg, rgba(var(--primary-rgb), 0.24), rgba(var(--primary-rgb), 0.12)) !important;
+    border: 1px solid rgba(var(--primary-rgb), 0.35) !important;
+    box-shadow: none !important;
+  }
+  .bottom-nav .nav-btn {
+    position: relative !important;
+    z-index: 2 !important;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--text-muted) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 2px !important;
+    padding: 4px 2px !important;
+    border-radius: 17px !important;
+    font-size: 10.5px !important;
+    font-weight: 700 !important;
+    cursor: pointer;
+    transition: color 0.18s, transform 0.12s !important;
+  }
+  .bottom-nav .nav-btn:active { transform: scale(0.92); }
+  .bottom-nav .nav-btn svg { width: 20px !important; height: 20px !important; }
+  .bottom-nav .nav-btn.active {
+    color: var(--primary) !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  [data-theme="dark"] .bottom-nav .nav-btn.active {
+    color: var(--primary) !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  body {
+    padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 46px) !important;
   }
 </style>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -12792,20 +12901,18 @@
     if (!inner || !thumb) return;
     const btns = Array.from(inner.querySelectorAll('.nav-btn'));
     if (!btns.length) return;
-    const innerRect = inner.getBoundingClientRect();
-    if (innerRect.width <= 0) return;
-
-    const gap = 4;
-    const slotW = (innerRect.width - gap * (btns.length - 1)) / btns.length;
-    thumb.style.width = `${slotW}px`;
 
     if (typeof customX === 'number') {
-      const clamped = Math.max(-2, Math.min(innerRect.width - slotW + 2, customX));
+      const innerRect = inner.getBoundingClientRect();
+      if (innerRect.width <= 0) return;
+      const pad = 4;
+      const slotW = (innerRect.width - pad * 2) / btns.length;
+      const clamped = Math.max(0, Math.min(innerRect.width - pad * 2 - slotW, customX - pad));
       thumb.style.transform = `translate3d(${clamped}px, 0, 0)`;
     } else {
+      thumb.style.width = '';
       const idx = Math.max(0, NAV_ORDER.indexOf(tab || state.activeTab));
-      const x = idx * (slotW + gap);
-      thumb.style.transform = `translate3d(${x}px, 0, 0) scale(1)`;
+      thumb.style.transform = `translate3d(${idx * 100}%, 0, 0)`;
     }
   }
 
