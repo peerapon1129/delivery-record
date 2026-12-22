@@ -3775,6 +3775,8 @@
   body {
     padding-bottom: calc(var(--nav-h) + max(20px, calc(env(safe-area-inset-bottom, 0px) - 10px)) + 24px) !important;
   }
+  @keyframes spinOnce { to { transform: rotate(360deg); } }
+  .theme-icon-btn.is-spinning svg { animation: spinOnce 0.55s ease-in-out; }
 </style>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
@@ -3830,15 +3832,14 @@
       </div>
     </div>
     <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+      <button type="button" class="theme-icon-btn" id="topbarReloadBtn" aria-label="โหลดเวอร์ชันล่าสุด" title="โหลดเวอร์ชันล่าสุด">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+      </button>
       <button type="button" class="theme-icon-btn" id="themeToggleBtn" aria-label="สลับโหมดมืด/สว่าง" title="สลับโหมดมืด/สว่าง"></button>
       <button type="button" class="theme-icon-btn theme-palette-btn" id="themeColorTopBtn" aria-label="เปลี่ยนสีธีมแอป" title="เปลี่ยนสีธีมแอป">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/><circle cx="13.5" cy="6.5" r=".9" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".9" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".9" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".9" fill="currentColor"/></svg>
         <span class="palette-active-dot" id="themePaletteDot"></span>
       </button>
-      <div class="clock-pill" id="liveClockPill" aria-label="วันที่และเวลาปัจจุบัน" aria-live="off">
-        <span class="clock-date" id="liveClockDate">-- --- ----</span>
-        <span class="clock-time" id="liveClockTime">--:--:-- น.</span>
-      </div>
     </div>
     </div>
   </header>
@@ -4909,15 +4910,12 @@
     <section class="card" id="appVersionCard">
       <div class="card-head">
         <h2 class="card-title">เวอร์ชันแอป & อัปเดต</h2>
-        <span class="chip ok" id="appVersionChip">v1.4</span>
+        <span class="chip ok" id="appVersionChip">v1.7</span>
       </div>
       <p style="font-size:12px; color:var(--text-muted); margin:0 0 10px; line-height:1.45;">
-        หากอัปโหลด <code>index.html</code> ตัวใหม่ขึ้น GitHub Pages แล้วหน้าจอบน iPhone ยังไม่เปลี่ยน กดปุ่มด้านล่างเพื่อดึงเวอร์ชันล่าสุดได้ทันทีโดยไม่ต้องลบไอคอน (ข้อมูลไม่หาย)
+        หากอัปโหลด <code>index.html</code> ตัวใหม่แล้วหน้าจอบน iPhone ยังไม่เปลี่ยน กดปุ่มด้านล่างเพื่อดึงไฟล์ล่าสุดทันที (หากปิดแล้วเปิดใหม่ยังเด้งกลับเวอร์ชันเดิม ให้ลบไอคอนแล้วเพิ่มใหม่ หรือล้างข้อมูลเว็บไซต์เฉพาะโดเมนนี้ในตั้งค่า Safari)
       </p>
-      <div style="display:flex; gap:8px;">
-        <button type="button" class="btn btn-outline" style="flex:1;" id="btnForceReloadApp">🔄 โหลดเวอร์ชันล่าสุด</button>
-        <button type="button" class="btn btn-danger" style="flex:1;" id="btnExitClearCache">🚪 ออก &amp; ล้างแคช</button>
-      </div>
+      <button type="button" class="btn btn-outline btn-block" id="btnForceReloadApp">🔄 โหลดเวอร์ชันล่าสุด</button>
     </section>
   </main>
 </div>
@@ -12970,15 +12968,18 @@
     });
   }
 
-  const APP_VERSION = 'v1.4';
+  const APP_VERSION = 'v1.7';
   function bindForceReloadBtn() {
     const chip = document.getElementById('appVersionChip');
     if (chip) chip.textContent = APP_VERSION;
-    const btn = document.getElementById('btnForceReloadApp');
-    if (!btn) return;
-    btn.addEventListener('click', () => {
+    const runForceReloadLatest = (triggerEl) => {
+      if (triggerEl) {
+        triggerEl.classList.remove('is-spinning');
+        void triggerEl.offsetWidth;
+        triggerEl.classList.add('is-spinning');
+      }
       if (window.location.protocol !== 'https:' && window.location.protocol !== 'http:') {
-        showToast('ปุ่มนี้ใช้สำหรับเวอร์ชันที่เปิดผ่านเว็บ (เช่น GitHub Pages)');
+        showToast('ปุ่มนี้ใช้สำหรับเวอร์ชันที่เปิดผ่านเว็บ (เช่น GitHub Pages / Cloudflare Pages)');
         return;
       }
       showToast('กำลังโหลดเวอร์ชันล่าสุด...');
@@ -12986,7 +12987,11 @@
       setTimeout(() => {
         window.location.replace(`${base}?v=${Date.now()}`);
       }, 250);
-    });
+    };
+    const btn = document.getElementById('btnForceReloadApp');
+    if (btn) btn.addEventListener('click', () => runForceReloadLatest(btn));
+    const topReloadBtn = document.getElementById('topbarReloadBtn');
+    if (topReloadBtn) topReloadBtn.addEventListener('click', () => runForceReloadLatest(topReloadBtn));
 
     const dayPick = document.getElementById('sumDayPicker');
     if (dayPick) {
@@ -13005,37 +13010,6 @@
       });
     }
 
-    const runExitClearCache = () => {
-        openConfirm('ออกจากแอป & ล้างแคช?', 'ระบบจะล้างแคชไฟล์และเซสชันชั่วคราว (ข้อมูลรายได้ที่บันทึกไว้ในเครื่องและ Google Sheet จะไม่หาย)', async () => {
-          try {
-            if ('caches' in window) {
-              const keys = await caches.keys();
-              await Promise.all(keys.map(k => caches.delete(k)));
-            }
-            if ('serviceWorker' in navigator) {
-              const regs = await navigator.serviceWorker.getRegistrations();
-              await Promise.all(regs.map(r => r.unregister()));
-            }
-            sessionStorage.clear();
-          } catch (e) {}
-          const screen = document.createElement('div');
-          screen.className = 'exit-screen';
-          screen.innerHTML = `<div style="max-width:340px;">
-            <div style="font-size:44px; margin-bottom:10px;">👋</div>
-            <h2 style="margin:0 0 8px; font-size:20px;">ล้างแคชเรียบร้อยแล้ว</h2>
-            <p style="font-size:13px; color:var(--text-muted); line-height:1.5; margin:0 0 18px;">ข้อมูลทั้งหมดยังอยู่ปลอดภัยครับ<br>สามารถปัดปิดหน้าต่างนี้ได้เลย (iOS ไม่อนุญาตให้เว็บแอปปิดตัวเองอัตโนมัติ)</p>
-            <button type="button" class="btn btn-primary btn-block" id="btnReopenApp">เปิดแอปใหม่อีกครั้ง</button>
-          </div>`;
-          document.body.appendChild(screen);
-          document.getElementById('btnReopenApp').onclick = () => {
-            const base = window.location.origin + window.location.pathname;
-            window.location.replace(`${base}?v=${Date.now()}`);
-          };
-          try { window.close(); } catch (e) {}
-        }, 'ออก & ล้างแคช', 'btn-danger');
-    };
-    const exitBtn = document.getElementById('btnExitClearCache');
-    if (exitBtn) exitBtn.addEventListener('click', runExitClearCache);
   }
 
   // Draggable iOS Liquid Glass Bottom Nav Lens
@@ -13135,9 +13109,7 @@
   initAutoCloudSyncOnBoot();
   bindLiquidGlassNav();
   bindForceReloadBtn();
-  updateLiveClock();
-  if (liveClockTimer) clearInterval(liveClockTimer);
-  liveClockTimer = setInterval(updateLiveClock, 1000);
+
   ensureMaintenanceMigrated();
   bindEvents();
   renderLogView();
