@@ -4916,7 +4916,7 @@
     <section class="card" id="appVersionCard">
       <div class="card-head">
         <h2 class="card-title">เวอร์ชันแอป & อัปเดต</h2>
-        <span class="chip ok" id="appVersionChip">v1.2</span>
+        <span class="chip ok" id="appVersionChip">v1.3</span>
       </div>
       <p style="font-size:12px; color:var(--text-muted); margin:0 0 10px; line-height:1.45;">
         หากอัปโหลด <code>index.html</code> ตัวใหม่ขึ้น GitHub Pages แล้วหน้าจอบน iPhone ยังไม่เปลี่ยน กดปุ่มด้านล่างเพื่อดึงเวอร์ชันล่าสุดได้ทันทีโดยไม่ต้องลบไอคอน (ข้อมูลไม่หาย)
@@ -8983,25 +8983,33 @@
     const logs = Array.isArray(state.auditLog) ? state.auditLog : [];
     if (countEl) countEl.textContent = `${logs.length} รายการ`;
 
-    // Populate year dropdown cleanly
+    const todayIso = getTodayStr();
+    const curMonthIso = todayIso.slice(0, 7);
+    const curYearIso = todayIso.slice(0, 4);
+
+    // Populate year dropdown cleanly (always include current year)
     if (yearSel) {
       const prevYear = yearSel.value;
-      const years = [...new Set(logs.map(l => splitAuditDateTime(l.at).isoYear).filter(Boolean))].sort((a, b) => b.localeCompare(a));
-      yearSel.innerHTML = '<option value="">-- เลือกปี --</option>' +
-        years.map(y => `<option value="${esc(y)}">${Number(y) + 543} (${esc(y)})</option>`).join('');
-      if (years.includes(prevYear)) yearSel.value = prevYear;
+      const years = [...new Set([curYearIso, ...logs.map(l => splitAuditDateTime(l.at).isoYear).filter(Boolean)])].sort((a, b) => b.localeCompare(a));
+      yearSel.innerHTML = years.map(y => `<option value="${esc(y)}">${Number(y) + 543} (${esc(y)})</option>`).join('');
+      yearSel.value = years.includes(prevYear) ? prevYear : curYearIso;
     }
 
     const q = (document.getElementById('auditSearchInput')?.value || '').trim().toLowerCase();
     const cat = document.getElementById('auditActionFilter')?.value || 'all';
     const pMode = document.getElementById('auditPeriodMode')?.value || 'all';
-    const fDay = document.getElementById('auditFilterDay')?.value || '';
-    const fMonth = document.getElementById('auditFilterMonth')?.value || '';
-    const fYear = yearSel?.value || '';
 
     const pWrap = document.getElementById('auditPeriodValueWrap');
     const elDay = document.getElementById('auditFilterDay');
     const elMonth = document.getElementById('auditFilterMonth');
+    if (elDay && pMode === 'day' && !elDay.value) elDay.value = todayIso;
+    if (elMonth && pMode === 'month' && !elMonth.value) elMonth.value = curMonthIso;
+    if (yearSel && pMode === 'year' && !yearSel.value) yearSel.value = curYearIso;
+
+    const fDay = elDay?.value || '';
+    const fMonth = elMonth?.value || '';
+    const fYear = yearSel?.value || '';
+
     if (pWrap) pWrap.style.display = pMode === 'all' ? 'none' : 'flex';
     if (elDay) elDay.style.display = pMode === 'day' ? 'block' : 'none';
     if (elMonth) elMonth.style.display = pMode === 'month' ? 'block' : 'none';
@@ -13013,7 +13021,7 @@
     });
   }
 
-  const APP_VERSION = 'v1.2';
+  const APP_VERSION = 'v1.3';
   function bindForceReloadBtn() {
     const chip = document.getElementById('appVersionChip');
     if (chip) chip.textContent = APP_VERSION;
