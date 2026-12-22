@@ -3678,7 +3678,7 @@
     box-shadow: none !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
-    padding: 0 12px calc(env(safe-area-inset-bottom, 0px) + 22px) !important;
+    padding: 0 12px max(20px, calc(env(safe-area-inset-bottom, 0px) - 10px)) !important;
     overflow: visible !important;
     pointer-events: none !important;
     touch-action: auto !important;
@@ -3766,7 +3766,7 @@
     box-shadow: none !important;
   }
   body {
-    padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 46px) !important;
+    padding-bottom: calc(var(--nav-h) + max(20px, calc(env(safe-area-inset-bottom, 0px) - 10px)) + 24px) !important;
   }
 </style>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
