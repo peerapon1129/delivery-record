@@ -4022,13 +4022,6 @@
         <span class="chip" id="tripMaxBadge">วนรอบ 1,000 กม.</span>
       </div>
 
-      <div class="seg-mode-bar" id="logEntryModeBar" role="tablist" aria-label="รูปแบบการบันทึก">
-        <button type="button" class="seg-mode-btn active" id="btnLogModeFull">📝 บันทึกเต็ม (ไมล์/เวลา)</button>
-        <button type="button" class="seg-mode-btn" id="btnLogModeIncomeOnly">💰 เฉพาะยอดเงิน (เก่า)</button>
-      </div>
-      <div class="income-only-note" id="logIncomeOnlyNote" style="display:none;">
-        ℹ️ <strong>โหมดข้อมูลเก่า:</strong> กรอกเฉพาะวันที่ ยอดรายได้ และ Incentive (ไม่ต้องกรอกไมล์/เวลา) • ระบบจะ<strong>รวมยอดเงิน</strong> แต่<strong>ไม่นำไปหาร</strong>ค่าเฉลี่ยต่อ ชม./กม., วันผ่านเกณฑ์ หรือระยะดูแลรถ
-      </div>
       <div class="checkin-bar" id="checkinBar">
         <div class="checkin-status" id="checkinStatus"></div>
         <button type="button" class="checkin-btn" id="checkinActionBtn"></button>
@@ -4916,7 +4909,7 @@
     <section class="card" id="appVersionCard">
       <div class="card-head">
         <h2 class="card-title">เวอร์ชันแอป & อัปเดต</h2>
-        <span class="chip ok" id="appVersionChip">v1.3</span>
+        <span class="chip ok" id="appVersionChip">v1.4</span>
       </div>
       <p style="font-size:12px; color:var(--text-muted); margin:0 0 10px; line-height:1.45;">
         หากอัปโหลด <code>index.html</code> ตัวใหม่ขึ้น GitHub Pages แล้วหน้าจอบน iPhone ยังไม่เปลี่ยน กดปุ่มด้านล่างเพื่อดึงเวอร์ชันล่าสุดได้ทันทีโดยไม่ต้องลบไอคอน (ข้อมูลไม่หาย)
@@ -7388,20 +7381,17 @@
 
   function evaluateEntry(entry, settings) {
     const st = (entry && entry.settingsSnapshot) ? entry.settingsSnapshot : (settings || state.settings);
-    const incomeOnly = Boolean(entry && entry.incomeOnly);
     const noRoll = st.oilMode === 'odo' || Boolean(st.oilNoRollover);
-    const distInfo = incomeOnly
-      ? { valid: false, distance: 0, rolledOver: false, loops: 0 }
-      : calcDistanceInfo(entry.startOdo, entry.endOdo, entry.extraLoops, st.maxTrip, noRoll, st.oilMode === 'odo' ? st.odoMaxLimit : '');
-    const rawDistance = incomeOnly ? 0 : (distInfo.valid ? distInfo.distance : (num(entry.distance) || 0));
-    const commuteDeductKm = incomeOnly ? 0 : Math.max(0, num(st.commuteDeductKm) || 0);
-    const distance = incomeOnly ? 0 : Math.max(0, Math.round((rawDistance - commuteDeductKm) * 100) / 100);
-    const timeInfo = incomeOnly ? { valid: false, minutes: 0, overnight: false } : calcTimeInfo(entry.startTime, entry.endTime);
-    const rawMinutes = incomeOnly ? 0 : (timeInfo.valid ? timeInfo.minutes : Math.round((num(entry.hours) || 0) * 60));
+    const distInfo = calcDistanceInfo(entry.startOdo, entry.endOdo, entry.extraLoops, st.maxTrip, noRoll, st.oilMode === 'odo' ? st.odoMaxLimit : '');
+    const rawDistance = distInfo.valid ? distInfo.distance : (num(entry.distance) || 0);
+    const commuteDeductKm = Math.max(0, num(st.commuteDeductKm) || 0);
+    const distance = Math.max(0, Math.round((rawDistance - commuteDeductKm) * 100) / 100);
+    const timeInfo = calcTimeInfo(entry.startTime, entry.endTime);
+    const rawMinutes = timeInfo.valid ? timeInfo.minutes : Math.round((num(entry.hours) || 0) * 60);
     const rawHours = rawMinutes / 60;
-    const commuteDeductHours = incomeOnly ? 0 : Math.max(0, num(st.commuteDeductHours) || 0);
+    const commuteDeductHours = Math.max(0, num(st.commuteDeductHours) || 0);
     const commuteDeductMinutes = Math.round(commuteDeductHours * 60);
-    const minutes = incomeOnly ? 0 : Math.max(0, rawMinutes - commuteDeductMinutes);
+    const minutes = Math.max(0, rawMinutes - commuteDeductMinutes);
     const hours = minutes / 60;
 
     let baseIncome = 0;
@@ -7483,7 +7473,6 @@
     return {
       distInfo,
       timeInfo,
-      incomeOnly,
       rawDistance,
       commuteDeductKm,
       distance,
@@ -7587,28 +7576,8 @@
 
   // Render Log View
   function syncLogEntryModeUI() {
-    const isInc = Boolean(state.draft && state.draft.incomeOnly);
-    const bFull = document.getElementById('btnLogModeFull');
-    const bInc = document.getElementById('btnLogModeIncomeOnly');
-    const note = document.getElementById('logIncomeOnlyNote');
-    const chkBar = document.getElementById('checkinBar');
-    if (bFull) bFull.classList.toggle('active', !isInc);
-    if (bInc) bInc.classList.toggle('active', isInc);
-    if (note) note.style.display = isInc ? 'block' : 'none';
-    if (chkBar) chkBar.style.display = isInc ? 'none' : '';
-    const card = document.getElementById('odoTimeCard');
-    if (card) {
-      card.querySelectorAll('.grid-2, .calc-strip, .odo-range-alert').forEach(el => {
-        if (!el.closest('.date-input-wrap')) el.style.display = isInc ? 'none' : '';
-      });
-      const badge = document.getElementById('tripMaxBadge');
-      if (badge) badge.textContent = isInc ? 'โหมดเฉพาะยอดเงิน' : (state.settings.oilMode === 'odo' ? 'โหมดไมล์สะสม' : `วนรอบ ${num(state.settings.maxTrip || 1000).toLocaleString('th-TH')} กม.`);
-    }
-    const expCard = document.getElementById('expenseCard');
-    if (expCard) {
-      const req = expCard.querySelector('.req-star');
-      if (req) req.style.display = isInc ? 'none' : '';
-    }
+    const badge = document.getElementById('tripMaxBadge');
+    if (badge) badge.textContent = state.settings.oilMode === 'odo' ? 'โหมดไมล์สะสม' : `วนรอบ ${num(state.settings.maxTrip || 1000).toLocaleString('th-TH')} กม.`;
   }
 
   function renderLogView() {
@@ -7944,7 +7913,7 @@
 
     list.forEach(entry => {
       const ev = evaluateEntry(entry, state.settings);
-      if (!ev.incomeOnly) fullEntryCount++;
+      fullEntryCount++;
       totalGross += ev.grossIncome;
       totalBase += ev.baseIncome;
       totalIncNet += ev.incentiveNet;
@@ -8054,7 +8023,6 @@
       let passDays = 0, evalDayDenom = 0;
       list.forEach(en => {
         const ev = evaluateEntry(en, en.settingsSnapshot || state.settings);
-        if (ev.incomeOnly) return;
         evalDayDenom++;
         if (ev.verdict.level === 'great' || ev.verdict.level === 'met') passDays += 1;
       });
@@ -8551,7 +8519,7 @@
     el.innerHTML = filtered.map(e => {
       const ev = evaluateEntry(e, state.settings);
       const histMainVal = useGrossHist ? ev.grossIncome : ev.netProfit;
-      const chipCls = ev.incomeOnly ? '' : ((ev.verdict.level === 'great' || ev.verdict.level === 'met') ? 'ok' : (ev.verdict.level === 'loss' ? 'danger' : 'warn'));
+      const chipCls = (ev.verdict.level === 'great' || ev.verdict.level === 'met') ? 'ok' : (ev.verdict.level === 'loss' ? 'danger' : 'warn');
       const platBadges = [];
       const seen = {};
       (e.incomes || []).forEach(i => {
@@ -8567,7 +8535,7 @@
             <div>
               <div class="hist-date">${fmtDateTh(e.date)} <span style="font-size:10px; font-weight:600; color:var(--text-muted); opacity:0.8; margin-left:4px;">#${esc(formatShortId(e.id))}</span></div>
               <div style="font-size:11.5px; color:var(--text-muted);">
-                ${ev.incomeOnly ? '💰 เฉพาะยอดเงิน (ข้อมูลเก่า)' : (e.startTime && e.endTime ? `${e.startTime}–${e.endTime} (${formatDuration(ev.minutes)})` : formatDuration(ev.minutes))}
+                ${e.startTime && e.endTime ? `${e.startTime}–${e.endTime} (${formatDuration(ev.minutes)})` : formatDuration(ev.minutes)}
                 ${ev.distInfo.rolledOver ? ' • 🔄 วนรอบหน้าปัดไมล์' : ''}
                 ${ev.incentivePaidNet > 0 ? ` • 🎁 Inc เข้าแล้ว ${fmtMoney(ev.incentivePaidNet, 2)}` : ''}${ev.incentivePendingNet > 0 ? ` • ⏳ พักรอ ${fmtMoney(ev.incentivePendingNet, 2)}` : ''}
               </div>
@@ -8674,7 +8642,7 @@
           <div style="font-weight:800; color:var(--danger); white-space:nowrap;">-${fmtMoney(ev.fuelCost, 2)}</div>
         </div>`
       : '';
-    const deprDetailCard = (!ev.incomeOnly && ev.deprCost > 0)
+    const deprDetailCard = (ev.deprCost > 0)
       ? `<div class="detail-row-item">
           <div style="min-width:0;">
             <div style="font-weight:700;">🔧 ค่าเสื่อมสภาพ</div>
@@ -9132,7 +9100,7 @@
   function buildMaintDistByDate() {
     const map = {};
     (state.entries || []).forEach(e => {
-      if (!e || !e.date || e.incomeOnly) return;
+      if (!e || !e.date) return;
       const ev = evaluateEntry(e, e.settingsSnapshot || state.settings);
       const dist = ev.rawDistance > 0 ? ev.rawDistance : ev.distance;
       map[e.date] = (map[e.date] || 0) + dist;
@@ -9154,7 +9122,7 @@
     const st = calcMaintenanceItemStatus(it);
     let sameDayKm = 0;
     (state.entries || []).forEach(e => {
-      if (e.date === today && !e.incomeOnly) { const _em = evaluateEntry(e, e.settingsSnapshot || state.settings); sameDayKm += (_em.rawDistance > 0 ? _em.rawDistance : _em.distance); }
+      if (e.date === today) { const _em = evaluateEntry(e, e.settingsSnapshot || state.settings); sameDayKm += (_em.rawDistance > 0 ? _em.rawDistance : _em.distance); }
     });
     if (state.settings.oilMode === 'odo' && st.estOdo > 0) {
       it.startOdo = Math.round(st.estOdo * 10) / 10;
@@ -9305,16 +9273,13 @@
       const ev = getEv(e);
       const val = pickAmt(ev);
       mNet += val;
-      if (!byDate[e.date]) byDate[e.date] = { net: 0, km: 0, hrs: 0, hasFull: false };
+      if (!byDate[e.date]) byDate[e.date] = { net: 0, km: 0, hrs: 0 };
       byDate[e.date].net += val;
-      if (!ev.incomeOnly) {
-        mKm += ev.distance;
-        mHrs += ev.hours;
-        mJobsHero += ev.totalJobs;
-        byDate[e.date].km += ev.distance;
-        byDate[e.date].hrs += ev.hours;
-        byDate[e.date].hasFull = true;
-      }
+      mKm += ev.distance;
+      mHrs += ev.hours;
+      mJobsHero += ev.totalJobs;
+      byDate[e.date].km += ev.distance;
+      byDate[e.date].hrs += ev.hours;
     });
 
     const tLbl = document.getElementById('homeTodayLbl');
@@ -9348,7 +9313,6 @@
     const mDays = Object.keys(byDate);
     mDays.forEach(dk => {
       const dd = byDate[dk];
-      if (!dd.hasFull) return;
       mFullDaysCount++;
       const pKm = dd.km > 0 ? dd.net / dd.km : 0;
       const pHr = dd.hrs > 0 ? dd.net / dd.hrs : 0;
@@ -9387,7 +9351,7 @@
     document.getElementById('homeKpiKmVal').textContent = fmtMoney(avgKm, 1);
     document.getElementById('homeKpiKmSub').textContent = `เป้า ${fmtMoney(tKm, 1)}/กม.`;
 
-    const mJobs = monthEntries.reduce((sum, e) => { const _ev = getEv(e); return sum + (_ev.incomeOnly ? 0 : _ev.totalJobs); }, 0);
+    const mJobs = monthEntries.reduce((sum, e) => sum + getEv(e).totalJobs, 0);
     const avgJph = mHrs > 0 ? (mJobs / mHrs) : 0;
     const jphValEl = document.getElementById('homeKpiJphVal');
     const jphSubEl = document.getElementById('homeKpiJphSub');
@@ -9666,9 +9630,9 @@
           const vSnap = e.settingsSnapshot || state.settings;
           const vName = [vSnap.vehicleBrand, vSnap.vehicleModel].filter(Boolean).join(' ') || 'ไม่ระบุรถ';
           const rVal = pickAmt(ev);
-          const cCls = ev.incomeOnly ? '' : (rVal < 0 ? 'danger' : (ev.verdict && (ev.verdict.level === 'great' || ev.verdict.level === 'met') ? 'ok' : 'warn'));
-          const cTxt = ev.incomeOnly ? 'เฉพาะยอดเงิน' : (rVal < 0 ? 'ติดลบ' : (ev.verdict ? ev.verdict.title : '-'));
-          const rMeta = ev.incomeOnly ? 'ข้อมูลเก่า • ไม่คิดไมล์/เวลา' : `${esc(vName)} • ${ev.distance.toFixed(1)} กม. • ${ev.totalJobs} ออเดอร์`;
+          const cCls = rVal < 0 ? 'danger' : (ev.verdict && (ev.verdict.level === 'great' || ev.verdict.level === 'met') ? 'ok' : 'warn');
+          const cTxt = rVal < 0 ? 'ติดลบ' : (ev.verdict ? ev.verdict.title : '-');
+          const rMeta = `${esc(vName)} • ${ev.distance.toFixed(1)} กม. • ${ev.totalJobs} ออเดอร์`;
           return `<div class="home-recent-row" data-home-entry-id="${esc(e.id)}">
             <div>
               <div style="font-weight:700; color:var(--text); font-size:13px;">${esc(fmtDateTh(e.date))}</div>
@@ -10359,13 +10323,12 @@
       const missing = [];
       let firstEl = null;
 
-      const isIncOnly = Boolean(state.draft.incomeOnly);
-      if (!isIncOnly && (state.draft.startOdo === '' || state.draft.startOdo == null)) {
+      if (state.draft.startOdo === '' || state.draft.startOdo == null) {
         setFieldError('startOdo', 'errStartOdo');
         missing.push('ไมล์เริ่ม');
         if (!firstEl) firstEl = document.getElementById('startOdo');
       }
-      if (!isIncOnly && (state.draft.endOdo === '' || state.draft.endOdo == null)) {
+      if (state.draft.endOdo === '' || state.draft.endOdo == null) {
         setFieldError('endOdo', 'errEndOdo');
         missing.push('ไมล์จบ');
         if (!firstEl) firstEl = document.getElementById('endOdo');
@@ -11215,20 +11178,6 @@
     if (bHistNetBtn) bHistNetBtn.addEventListener('click', () => setGrossMode(false));
     if (bHistGrossBtn) bHistGrossBtn.addEventListener('click', () => setGrossMode(true));
 
-    const bLogFull = document.getElementById('btnLogModeFull');
-    const bLogInc = document.getElementById('btnLogModeIncomeOnly');
-    if (bLogFull) bLogFull.addEventListener('click', () => {
-      state.draft.incomeOnly = false;
-      saveState();
-      syncLogEntryModeUI();
-      renderLogView();
-    });
-    if (bLogInc) bLogInc.addEventListener('click', () => {
-      state.draft.incomeOnly = true;
-      saveState();
-      syncLogEntryModeUI();
-      renderLogView();
-    });
     const homeTrendCard = document.getElementById('homeTrendCard');
     if (homeTrendCard) homeTrendCard.addEventListener('click', () => { state.summaryPeriod = 'month'; switchTab('summary'); });
     const homePlatCard = document.getElementById('homePlatChartCard');
@@ -13021,7 +12970,7 @@
     });
   }
 
-  const APP_VERSION = 'v1.3';
+  const APP_VERSION = 'v1.4';
   function bindForceReloadBtn() {
     const chip = document.getElementById('appVersionChip');
     if (chip) chip.textContent = APP_VERSION;
