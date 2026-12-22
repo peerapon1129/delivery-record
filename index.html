@@ -1146,6 +1146,13 @@
   .btn-dark { background: var(--accent); color: var(--surface); }
   .btn-outline { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
   .btn-danger { background: var(--danger-bg); color: var(--danger); border: 1px solid rgba(220,38,38,0.2); }
+  .btn-soft-danger {
+    background: var(--danger-bg);
+    color: var(--danger);
+    border: 1px solid rgba(220, 38, 38, 0.22);
+    font-weight: 800;
+  }
+  .btn-soft-danger:active { transform: scale(0.98); }
   .btn-sm { min-height: 36px; padding: 6px 10px; font-size: 12.5px; border-radius: 10px; }
 
   .quick-chips {
@@ -3777,6 +3784,138 @@
   }
   @keyframes spinOnce { to { transform: rotate(360deg); } }
   .theme-icon-btn.is-spinning svg { animation: spinOnce 0.55s ease-in-out; }
+
+  /* ===== Topbar 100% Parity with Credit Card Record ===== */
+  .app-shell {
+    padding-top: calc(env(safe-area-inset-top, 0px) + 67px) !important;
+  }
+  .topbar {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: auto !important;
+    z-index: 40 !important;
+    padding: calc(env(safe-area-inset-top, 0px) + 10px) 14px 10px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    background: rgba(255, 255, 255, 0.90) !important;
+    border-bottom: 1px solid var(--border) !important;
+    box-shadow: 0 4px 20px -6px rgba(15, 23, 42, 0.06) !important;
+    box-sizing: border-box !important;
+  }
+  [data-theme="dark"] .topbar {
+    background: rgba(15, 22, 35, 0.90) !important;
+    border-bottom: 1px solid var(--border) !important;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3) !important;
+  }
+  .topbar-inner {
+    width: 100% !important;
+    max-width: 532px !important;
+    height: auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+  }
+  .topbar .brand {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+  }
+  .topbar .brand-badge {
+    width: 38px !important;
+    height: 38px !important;
+    border-radius: 13px !important;
+    flex-shrink: 0 !important;
+    box-shadow: 0 6px 16px -4px rgba(var(--primary-rgb), 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+  }
+  .topbar .brand h1 {
+    margin: 0 !important;
+    font-size: 16.5px !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.01em !important;
+    line-height: 1.15 !important;
+  }
+  .topbar .brand-th-sub {
+    font-size: 11px !important;
+    color: var(--text-muted) !important;
+    font-weight: 500 !important;
+    line-height: 1.25 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  .topbar .brand-sub {
+    font-size: 10.5px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    margin-top: 1px !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+  }
+  .topbar .theme-icon-btn {
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+    border-radius: 12px !important;
+    background: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+    color: var(--text) !important;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+  }
+  .topbar .theme-icon-btn svg {
+    width: 18px !important;
+    height: 18px !important;
+  }
+  .view {
+    padding-top: 10px !important;
+  }
+  /* ===== Topbar 3-Button Animations (100% Parity with Credit Card Record) ===== */
+  .topbar .theme-icon-btn {
+    position: relative;
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease !important;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .topbar .theme-icon-btn:active {
+    transform: scale(0.86) !important;
+  }
+  .topbar .theme-icon-btn svg {
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes topSpin360 {
+    0%   { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  @keyframes topThemePop {
+    0%   { transform: scale(1) rotate(0deg); }
+    40%  { transform: scale(0.8) rotate(-25deg); }
+    75%  { transform: scale(1.18) rotate(12deg); }
+    100% { transform: scale(1) rotate(0deg); }
+  }
+  @keyframes topPaletteBounce {
+    0%   { transform: scale(1) rotate(0deg); }
+    35%  { transform: scale(0.84) rotate(-14deg); }
+    70%  { transform: scale(1.14) rotate(8deg); }
+    100% { transform: scale(1) rotate(0deg); }
+  }
+  .topbar .theme-icon-btn.anim-spin svg {
+    animation: topSpin360 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .topbar .theme-icon-btn.anim-theme svg {
+    animation: topThemePop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+  .topbar .theme-icon-btn.anim-palette svg {
+    animation: topPaletteBounce 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
 </style>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
@@ -3831,7 +3970,7 @@
         <div class="brand-sub" id="topbarSyncSub"><span class="offline-dot"></span>ในเครื่อง • ยังไม่เชื่อม Google</div>
       </div>
     </div>
-    <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+    <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
       <button type="button" class="theme-icon-btn" id="topbarReloadBtn" aria-label="โหลดเวอร์ชันล่าสุด" title="โหลดเวอร์ชันล่าสุด">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
       </button>
@@ -4566,7 +4705,7 @@
         </div>
         <div style="display:flex; gap:8px; margin-top:8px;">
           <button type="button" class="btn btn-outline btn-sm" id="btnCloudPull" style="flex:1;">ดึงข้อมูลล่าสุดจาก Sheet</button>
-          <button type="button" class="btn btn-danger-outline btn-sm" id="btnGoogleSignOut" style="flex:1;">ออกจากระบบ</button>
+          <button type="button" class="btn btn-soft-danger btn-sm" id="btnGoogleSignOut" style="flex:1;">ออกจากระบบ</button>
         </div>
         <button type="button" class="btn btn-outline btn-sm" id="btnChooseModeAgainSigned" style="width:100%; margin-top:8px;">
           กลับไปหน้าเลือกโหมดใช้งาน
@@ -4910,7 +5049,7 @@
     <section class="card" id="appVersionCard">
       <div class="card-head">
         <h2 class="card-title">เวอร์ชันแอป & อัปเดต</h2>
-        <span class="chip ok" id="appVersionChip">v1.7</span>
+        <span class="chip ok" id="appVersionChip">v1.10</span>
       </div>
       <p style="font-size:12px; color:var(--text-muted); margin:0 0 10px; line-height:1.45;">
         หากอัปโหลด <code>index.html</code> ตัวใหม่แล้วหน้าจอบน iPhone ยังไม่เปลี่ยน กดปุ่มด้านล่างเพื่อดึงไฟล์ล่าสุดทันที (หากปิดแล้วเปิดใหม่ยังเด้งกลับเวอร์ชันเดิม ให้ลบไอคอนแล้วเพิ่มใหม่ หรือล้างข้อมูลเว็บไซต์เฉพาะโดเมนนี้ในตั้งค่า Safari)
@@ -12968,15 +13107,14 @@
     });
   }
 
-  const APP_VERSION = 'v1.7';
+  const APP_VERSION = 'v1.10';
   function bindForceReloadBtn() {
     const chip = document.getElementById('appVersionChip');
     if (chip) chip.textContent = APP_VERSION;
     const runForceReloadLatest = (triggerEl) => {
       if (triggerEl) {
-        triggerEl.classList.remove('is-spinning');
-        void triggerEl.offsetWidth;
-        triggerEl.classList.add('is-spinning');
+        if (triggerEl.id === 'topbarReloadBtn') triggerIconAnim('topbarReloadBtn', 'anim-spin', 700);
+        else { triggerEl.classList.remove('is-spinning'); void triggerEl.offsetWidth; triggerEl.classList.add('is-spinning'); }
       }
       if (window.location.protocol !== 'https:' && window.location.protocol !== 'http:') {
         showToast('ปุ่มนี้ใช้สำหรับเวอร์ชันที่เปิดผ่านเว็บ (เช่น GitHub Pages / Cloudflare Pages)');
@@ -13034,6 +13172,20 @@
       thumb.style.transform = `translate3d(${idx * 100}%, 0, 0)`;
     }
   }
+
+  function triggerIconAnim(btnId, animClass, durationMs) {
+    const el = document.getElementById(btnId);
+    if (!el) return;
+    el.classList.remove(animClass);
+    void el.offsetWidth;
+    el.classList.add(animClass);
+    clearTimeout(el._animTimer);
+    el._animTimer = setTimeout(() => el.classList.remove(animClass), durationMs || 500);
+  }
+  document.addEventListener('click', e => {
+    if (e.target.closest('#themeToggleBtn')) triggerIconAnim('themeToggleBtn', 'anim-theme', 440);
+    if (e.target.closest('#themeColorTopBtn')) triggerIconAnim('themeColorTopBtn', 'anim-palette', 470);
+  }, true);
 
   function bindLiquidGlassNav() {
     const inner = document.getElementById('bottomNavInner');
