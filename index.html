@@ -3670,6 +3670,29 @@
     color: #FDE68A;
   }
 
+  .brand-title-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .topbar-ver {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--text-muted);
+    background: rgba(148, 163, 184, 0.13);
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    padding: 1px 5px;
+    border-radius: 999px;
+    line-height: 1.25;
+    flex-shrink: 0;
+  }
+  [data-theme="dark"] .topbar-ver {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+
   .sync-lock-banner {
     display: none;
     align-items: center;
@@ -4003,7 +4026,7 @@
         <img src="" data-brand-logo="1" alt="Delivery Record" style="width:100%; height:100%; object-fit:cover; display:block;">
       </div>
       <div>
-        <h1>Delivery Record</h1>
+        <h1 class="brand-title-row">Delivery Record <span class="topbar-ver" id="topbarVersionBadge">v1.14</span></h1>
         <div class="brand-th-sub">บันทึกรายได้งานเดลิเวอรี่</div>
         <div class="brand-sub" id="topbarSyncSub"><span class="offline-dot"></span>ในเครื่อง • ยังไม่เชื่อม Google</div>
       </div>
@@ -5098,7 +5121,7 @@
     <section class="card" id="appVersionCard">
       <div class="card-head">
         <h2 class="card-title">เวอร์ชันแอป & อัปเดต</h2>
-        <span class="chip ok" id="appVersionChip">v1.12</span>
+        <span class="chip ok" id="appVersionChip">v1.14</span>
       </div>
       <p style="font-size:12px; color:var(--text-muted); margin:0 0 10px; line-height:1.45;">
         หากอัปโหลด <code>index.html</code> ตัวใหม่แล้วหน้าจอบน iPhone ยังไม่เปลี่ยน กดปุ่มด้านล่างเพื่อดึงไฟล์ล่าสุดทันที (หากปิดแล้วเปิดใหม่ยังเด้งกลับเวอร์ชันเดิม ให้ลบไอคอนแล้วเพิ่มใหม่ หรือล้างข้อมูลเว็บไซต์เฉพาะโดเมนนี้ในตั้งค่า Safari)
@@ -5480,20 +5503,21 @@
     const usedIds = new Set(existingAll.map(x => x && x.id));
     const sameDayCount = existingAll.filter(x => x && x.date === baseDate).length;
     let seq = sameDayCount + 1;
-    let candidate = `${modeTag}-${yymmdd}-${String(seq).padStart(2, '0')}`;
+    let candidate = `DR-${modeTag}-${yymmdd}-${String(seq).padStart(2, '0')}`;
     while (usedIds.has(candidate)) {
       seq += 1;
-      candidate = `${modeTag}-${yymmdd}-${String(seq).padStart(2, '0')}`;
+      candidate = `DR-${modeTag}-${yymmdd}-${String(seq).padStart(2, '0')}`;
     }
     return candidate;
   }
 
   function formatShortId(id) {
     const sId = String(id || '');
+    if (/^DR-(ON|OF)-\d{6}-\d+$/.test(sId)) return sId;
     if (/^(ON|OF)-\d{6}-\d+$/.test(sId)) return sId;
     const mOld = sId.match(/^DR-(ON|OF)-\d{2}(\d{6})-\d{6}-(\d+)$/);
-    if (mOld) return `${mOld[1]}-${mOld[2]}-${mOld[3]}`;
-    return sId.slice(-10) || '-';
+    if (mOld) return `DR-${mOld[1]}-${mOld[2]}-${mOld[3]}`;
+    return sId.slice(-13) || '-';
   }
 
   function getActiveStorageKey() {
@@ -13243,10 +13267,12 @@
     });
   }
 
-  const APP_VERSION = 'v1.12';
+  const APP_VERSION = 'v1.14';
   function bindForceReloadBtn() {
     const chip = document.getElementById('appVersionChip');
     if (chip) chip.textContent = APP_VERSION;
+    const topVer = document.getElementById('topbarVersionBadge');
+    if (topVer) topVer.textContent = APP_VERSION;
     const runForceReloadLatest = (triggerEl) => {
       if (triggerEl) {
         if (triggerEl.id === 'topbarReloadBtn') triggerIconAnim('topbarReloadBtn', 'anim-spin', 700);
