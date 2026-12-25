@@ -4061,7 +4061,7 @@
         <img src="" data-brand-logo="1" alt="Delivery Record" style="width:100%; height:100%; object-fit:cover; display:block;">
       </div>
       <div>
-        <h1 class="brand-title-row">Delivery Record <span class="topbar-ver" id="topbarVersionBadge">v1.23</span></h1>
+        <h1 class="brand-title-row">Delivery Record <span class="topbar-ver" id="topbarVersionBadge">v1.24</span></h1>
         <div class="brand-th-sub">บันทึกรายได้งานเดลิเวอรี่</div>
         <div class="brand-sub" id="topbarSyncSub"><span class="offline-dot"></span>ในเครื่อง • ยังไม่เชื่อม Google</div>
       </div>
@@ -5156,7 +5156,7 @@
     <section class="card" id="appVersionCard">
       <div class="card-head">
         <h2 class="card-title">เวอร์ชันแอป & อัปเดต</h2>
-        <span class="chip ok" id="appVersionChip">v1.23</span>
+        <span class="chip ok" id="appVersionChip">v1.24</span>
       </div>
       <p style="font-size:12px; color:var(--text-muted); margin:0 0 10px; line-height:1.45;">
         หากอัปโหลด <code>index.html</code> ตัวใหม่แล้วหน้าจอบน iPhone ยังไม่เปลี่ยน กดปุ่มด้านล่างเพื่อดึงไฟล์ล่าสุดทันที (หากปิดแล้วเปิดใหม่ยังเด้งกลับเวอร์ชันเดิม ให้ลบไอคอนแล้วเพิ่มใหม่ หรือล้างข้อมูลเว็บไซต์เฉพาะโดเมนนี้ในตั้งค่า Safari)
@@ -5644,7 +5644,14 @@
     SETTINGS_CLEAR: { label: 'ล้างประวัติตั้งค่า',  cat: 'settings', bg: 'rgba(245,158,11,0.16)', color: '#D97706' },
     DARK_MODE:      { label: 'ธีมมืด/สว่าง',       cat: 'settings', bg: 'rgba(100,116,139,0.16)',color: '#475569' },
     THEME:          { label: 'เปลี่ยนสีธีม',       cat: 'settings', bg: 'rgba(236,72,153,0.14)', color: '#DB2777' },
+    LOGO_MODE:      { label: 'โลโก้ยี่ห้อ/ค่าย',    cat: 'settings', bg: 'rgba(99,102,241,0.14)', color: '#4F46E5' },
+    DISPLAY_MODE:   { label: 'มุมมองรายได้',       cat: 'settings', bg: 'rgba(14,165,233,0.14)', color: '#0284C7' },
+    MAINT_ADD:      { label: 'เพิ่มดูแลรถ',        cat: 'maint',    bg: 'rgba(16,185,129,0.14)', color: '#059669' },
+    MAINT_EDIT:     { label: 'แก้ไขดูแลรถ',        cat: 'maint',    bg: 'rgba(59,130,246,0.14)', color: '#2563EB' },
+    MAINT_DEL:      { label: 'ลบดูแลรถ',          cat: 'maint',    bg: 'rgba(239,68,68,0.14)',  color: '#DC2626' },
     MAINT_RESET:    { label: 'รีเซ็ตดูแลรถ',       cat: 'maint',    bg: 'rgba(20,184,166,0.14)', color: '#0D9488' },
+    CLOUD_SIGNIN:   { label: 'เข้าสู่ระบบ Google',  cat: 'data',     bg: 'rgba(16,185,129,0.14)', color: '#059669' },
+    CLOUD_SIGNOUT:  { label: 'ออกจากระบบ Google',  cat: 'data',     bg: 'rgba(245,158,11,0.16)', color: '#D97706' },
     EXPORT_JSON:    { label: 'สำรองไฟล์ JSON',    cat: 'data',     bg: 'rgba(100,116,139,0.16)',color: '#475569' },
     IMPORT_JSON:    { label: 'นำเข้าไฟล์ JSON',    cat: 'data',     bg: 'rgba(14,165,233,0.14)', color: '#0284C7' },
     CLOUD_SYNC:     { label: 'Sync Google',      cat: 'data',     bg: 'rgba(16,185,129,0.14)', color: '#059669' },
@@ -9506,6 +9513,7 @@
       if (!target) return;
       openConfirm(`ลบรายการ "${target.name}"?`, 'ข้อมูลรอบเปลี่ยนของรายการนี้จะถูกลบออก', () => {
         state.settings.maintenanceItems = state.settings.maintenanceItems.filter(x => x.id !== id);
+        addAuditLog('MAINT_DEL', null, `ลบรายการดูแลรถ "${target.name}"`);
         saveState();
         renderSettingsMaintList();
         renderHomeView();
@@ -11154,12 +11162,14 @@
         tb.blur();
         setTimeout(() => tb.classList.remove('is-spinning'), 420);
       state.settings.darkMode = !state.settings.darkMode;
+      addAuditLog('DARK_MODE', null, `สลับโหมดกลางคืน: ${state.settings.darkMode ? 'เปิด' : 'ปิด'}`);
       applyThemeUI();
       saveState();
     });
 
     document.getElementById('setShowLogos')?.addEventListener('change', e => {
       state.settings.showBrandPlatformLogos = e.target.checked;
+      addAuditLog('LOGO_MODE', null, `แสดงโลโก้ยี่ห้อรถและค่ายที่ขับ: ${e.target.checked ? 'เปิด' : 'ปิด'}`);
       applyThemeUI();
       renderVehicleBrandGrid();
       renderLogVehicleBar();
@@ -11170,6 +11180,7 @@
 
     document.getElementById('setDarkMode').addEventListener('change', e => {
       state.settings.darkMode = e.target.checked;
+      addAuditLog('DARK_MODE', null, `สลับโหมดกลางคืน: ${e.target.checked ? 'เปิด' : 'ปิด'}`);
       applyThemeUI();
       if (!useBrandPlatformLogos()) {
         renderVehicleBrandGrid();
@@ -11468,8 +11479,9 @@
       themePicker.addEventListener('change', () => {
         const hx = normalizeHexColor(themePicker.value);
         state.settings.themeColor = hx;
+        addAuditLog('THEME', null, `กำหนดสีธีมแอปเองเป็น ${hx}`);
         applyAccentColorUI(hx);
-        saveData();
+        saveState();
         showToast(`บันทึกสีธีม ${hx} แล้ว`);
       });
     }
@@ -11477,13 +11489,18 @@
     if (resetThemeBtn) {
       resetThemeBtn.addEventListener('click', () => {
         state.settings.themeColor = '#2563EB';
+        addAuditLog('THEME', null, 'คืนค่าสีธีมแอปเป็นค่าเริ่มต้น (#2563EB)');
         applyAccentColorUI('#2563EB');
-        saveData();
+        saveState();
         showToast('คืนค่าสีธีมเริ่มต้น (น้ำเงิน) แล้ว');
       });
     }
     const setGrossMode = val => {
-      state.settings.showGrossMode = Boolean(val);
+      const nextVal = Boolean(val);
+      if (Boolean(state.settings.showGrossMode) !== nextVal) {
+        addAuditLog('DISPLAY_MODE', null, `เปลี่ยนมุมมองเป็น: ${nextVal ? 'ยังไม่หักรายจ่าย' : 'หักรายจ่ายแล้ว'}`);
+      }
+      state.settings.showGrossMode = nextVal;
       saveState();
       renderHomeView();
       if (typeof renderSummaryView === 'function') renderSummaryView();
@@ -11622,8 +11639,13 @@
         }
       }
       const idx = state.settings.maintenanceItems.findIndex(x => x.id === id);
-      if (idx >= 0) state.settings.maintenanceItems[idx] = rec;
-      else state.settings.maintenanceItems.push(rec);
+      if (idx >= 0) {
+        state.settings.maintenanceItems[idx] = rec;
+        addAuditLog('MAINT_EDIT', null, `แก้ไขรายการดูแลรถ "${name}" (รอบทุก ${rec.intervalKm} กม.)`);
+      } else {
+        state.settings.maintenanceItems.push(rec);
+        addAuditLog('MAINT_ADD', null, `เพิ่มรายการดูแลรถ "${name}" (รอบทุก ${rec.intervalKm} กม.)`);
+      }
       saveState();
       document.getElementById('maintEditModal').style.display = 'none';
       renderSettingsMaintList();
@@ -12122,6 +12144,7 @@
         state.entries = [];
         state.deletedEntries = [];
         state.auditLog = [];
+        addAuditLog('RESET_ALL', null, 'ล้างข้อมูลที่บันทึกและคืนค่าเริ่มต้นทั้งหมด');
         state.settings = Object.assign({}, DEFAULT_SETTINGS);
         state.settingsUpdatedAt = null;
         state.settingsHistory = [];
@@ -12292,10 +12315,11 @@
     grid.querySelectorAll('.theme-swatch-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const hx = normalizeHexColor(btn.dataset.hex);
-        state.settings.themeColor = hx;
-        applyAccentColorUI(hx);
-        saveData();
         const preset = THEME_COLOR_PRESETS.find(p => p.hex === hx);
+        state.settings.themeColor = hx;
+        addAuditLog('THEME', null, `เปลี่ยนสีธีมแอปเป็น ${preset ? preset.name : hx} (${hx})`);
+        applyAccentColorUI(hx);
+        saveState();
         showToast(`เปลี่ยนสีธีมเป็น "${preset ? preset.name : hx}" แล้ว`);
       });
     });
@@ -12908,7 +12932,7 @@
       cloudState.pendingPush = false;
       saveCloudMeta();
       renderCloudUI();
-      if (!silent) showToast('ซิงค์ขึ้น Google Sheet สำเร็จแล้ว');
+      if (!silent) { addAuditLog('CLOUD_SYNC', null, `อัปโหลดข้อมูลขึ้น Google Sheet (${state.entries.length} รายการ)`); saveState(); showToast('ซิงค์ขึ้น Google Sheet สำเร็จแล้ว'); }
     } catch (e) {
       if (e.message !== 'TOKEN_EXPIRED') {
         cloudState.status = 'error';
@@ -13302,7 +13326,7 @@
     });
   }
 
-  const APP_VERSION = 'v1.23';
+  const APP_VERSION = 'v1.24';
   function bindForceReloadBtn() {
     const chip = document.getElementById('appVersionChip');
     if (chip) chip.textContent = APP_VERSION;
